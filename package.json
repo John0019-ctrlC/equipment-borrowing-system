@@ -24,7 +24,8 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
     "mysql2": "^3.27.0",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "three": "0.128.0"
   },
   "keywords": [],
   "author": "",

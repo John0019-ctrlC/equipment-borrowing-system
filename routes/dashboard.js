@@ -71,7 +71,25 @@ router.get('/dashboard', requireLogin, (req, res) => {
       ).length;
     }
   }
-  res.render('dashboard', { title: 'Dashboard', announcements, upcoming, stats, active: 'Dashboard' });
+  const reactions = db.all('announcementReactions');
+  const { isStoredCover } = require('../services/images');
+  const feed = announcements.map(entry => {
+    const likes = reactions.filter(row => row.announcementId === entry.id);
+    return { ...entry, likeCount: likes.length, liked: likes.some(row => row.userId === u.id),
+      author: db.byId('users', entry.authorId)?.name || 'BorrowBuddy',
+      cover: isStoredCover(entry.coverImage, 'announcement-covers') ? entry.coverImage : '' };
+  });
+  const updates = [];
+  if (u.role === 'member') {
+    for (const row of db.all('equipmentUpdates').slice().reverse()) {
+      const item = db.byId('equipment', row.equipmentId);
+      if (!item) continue;
+      updates.push({ ...row, item,
+        cover: isStoredCover(item.coverImage, 'equipment') ? item.coverImage : '' });
+      if (updates.length === 5) break;
+    }
+  }
+  res.render('dashboard', { title: 'Dashboard', updates, announcements: feed, upcoming, stats, active: 'Dashboard' });
 });
 
 module.exports = router;

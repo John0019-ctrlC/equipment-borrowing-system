@@ -83,13 +83,23 @@
         <div class="announcement-list">
           <% announcements.forEach(function(announcement){ %>
             <a class="announcement-row" href="/announcements/<%= announcement.id %>">
+              <% if (announcement.cover) { %>
+                <img src="<%= announcement.cover %>" width="36" height="36" alt="" style="object-fit:cover">
+              <% } else { %>
               <span class="announcement-row__marker" aria-hidden="true">✦</span>
+              <% } %>
               <span class="announcement-row__content">
                 <strong><%= announcement.title %></strong>
-                <small><%= announcement.createdAt.slice(0, 10) %> · <%= announcement.audience || 'All members' %></small>
+                <small><%= announcement.author %> · <%= announcement.createdAt.slice(0, 10) %> · <%= announcement.audience || 'All members' %></small>
               </span>
               <span class="announcement-row__arrow" aria-hidden="true">→</span>
             </a>
+            <% if (user.role === 'member') { %>
+              <form class="feed-like" method="post" action="/announcements/<%= announcement.id %>/like">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button type="submit" aria-pressed="<%= announcement.liked %>"><%= announcement.liked ? 'Unlike' : 'Like' %> · <%= announcement.likeCount %></button>
+              </form>
+            <% } %>
           <% }) %>
         </div>
       <% } %>
@@ -120,6 +130,21 @@
     </div>
   </section>
 </div>
+  <% if (updates.length) { %>
+    <section class="dash-card" aria-labelledby="stock-heading">
+      <div class="dash-card__header"><h2 id="stock-heading" class="dash-card__title">Inventory updates</h2></div>
+      <div class="dash-card__body">
+        <% for (const row of updates) { %>
+          <a class="announcement-row" href="/equipment?category=<%= encodeURIComponent(row.item.category) %>&amp;q=<%= encodeURIComponent(row.item.name) %>">
+            <% if (row.cover) { %><img width="36" height="36" src="<%= row.cover %>" alt="" style="object-fit:cover"><% } %>
+            <span class="announcement-row__content"><strong><%= row.item.name %></strong>
+              <small><%= row.type === 'new' ? 'New item' : 'Restocked' %> · <%= row.quantity %> added · <%= row.item.available %> available now</small>
+            </span>
+          </a>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
   <section class="dash-card" aria-labelledby="dashboard-events-title">
     <div class="dash-card__header">
       <div class="dash-card__title-group">

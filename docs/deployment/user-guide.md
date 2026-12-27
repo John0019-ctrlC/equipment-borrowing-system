@@ -5,7 +5,7 @@
 Create a student account.
 
 1. Choose Create one on the sign-in page.
-2. Enter invented name Ana Test, ID LAB021, BSIT, organization, email and a private password. Choose Create account.
+2. Enter invented name Ana Test, ID LAB021, BSIT, organization, email and a private password. Review the draft Terms & Conditions, check the agreement box, then choose Create account.
 
 The student dashboard opens.
 

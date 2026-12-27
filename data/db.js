@@ -9,7 +9,7 @@ const LEGACY_FILE = path.join(__dirname, 'store.json');
 const COLLECTIONS = [
   'orgs',
   'users',
-  'announcements',
+  'announcements', 'announcementReactions', 'equipmentUpdates',
   'approvals',
   'equipment',
   'borrowings',

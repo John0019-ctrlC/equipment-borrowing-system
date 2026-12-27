@@ -100,7 +100,13 @@ GET /approvals | Officer, adviser or administrator
 
 Approved host pending. Use npm ci and npm start with a managed MySQL database and stable environment settings. Apply reviewed schema changes once after backup. Check hosting logs and [turnover procedure](docs/deployment/turnover.md) before rollback. [Database](docs/schema.md) · [Architecture](docs/architecture.md) · [Guide](docs/deployment/user-guide.md).
 
+## Student dashboard and registration
+
+Students can like a published announcement, remove their own like and see recent inventory additions and restocks. The Terms dialog is available from the landing page and registration forms. The terms remain a draft for institutional review. The 3D homepage loads Three.js from the locked npm dependency. Run npm ci after updating this branch.
+
 ## Testing evidence
+
+[Pre-merge tests](docs/testing/pre-merge.txt) cover the student dashboard changes, terms dialog and local preview.
 
 [Integration run](docs/testing/integration.txt) covers the combined application, synthetic database copy and browser role scenarios. The lab records below document the earlier ZIP runs.
 

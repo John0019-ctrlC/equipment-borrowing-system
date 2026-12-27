@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Complete your account · BorrowBuddy</title>
   <link rel="stylesheet" href="/css/signup.css">
+  <link rel="stylesheet" href="/css/terms-dialog.css">
 </head>
 <body>
   <main class="auth-card">
@@ -24,9 +25,15 @@
           <option value="<%= org.id %>" <%= form.orgId === org.id ? 'selected' : '' %>><%= org.name %></option>
         <% }); %>
       </select>
+      <div class="terms-consent">
+        <input id="termsAccepted" name="termsAccepted" type="checkbox" value="1" <%= form.termsAccepted === '1' ? 'checked' : '' %> required>
+        <span><label for="termsAccepted" style="display:inline">I have reviewed and agree to the</label>
+          <a id="open-terms" href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> (draft).</span>
+      </div>
       <button type="submit">Create member account</button>
     </form>
     <p class="alt"><a href="/login">Cancel and return to sign in</a></p>
   </main>
+  <%- include('partials/terms-dialog') %>
 </body>
 </html>

@@ -291,6 +291,10 @@ router.post(['/requests/:id/confirm-return','/requests/:id/returned'], requireRo
     req.flash('error', 'Check the inspection result and affected unit counts.');
     return res.redirect('/operations');
   }
+  const usable = b.quantity - damaged - lost;
+  if (item.available === 0 && usable > 0) {
+    require('../services/equipment-updates').recordEquipmentUpdate(item, 'restocked', usable);
+  }
   db.update('equipment', item.id, {
     available: item.available + b.quantity - damaged - lost,
     total: item.total - lost, maintenance: (item.maintenance || 0) + damaged,

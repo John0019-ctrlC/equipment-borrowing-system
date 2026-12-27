@@ -12,6 +12,7 @@
       }
     </script>
   <% } %>
+  <link rel="stylesheet" href="/css/terms-dialog.css">
 </head>
 <body>
   <main class="auth-card">
@@ -48,6 +49,11 @@
       <input id="email" name="email" type="email" value="<%= form.email || '' %>" required>
       <label for="password">Password (min. 8 characters)</label>
       <input id="password" name="password" type="password" minlength="8" required>
+      <div class="terms-consent">
+        <input id="termsAccepted" name="termsAccepted" type="checkbox" value="1" <%= form.termsAccepted === '1' ? 'checked' : '' %> required>
+        <span><label for="termsAccepted" style="display:inline">I have reviewed and agree to the</label>
+          <a id="open-terms" href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> (draft).</span>
+      </div>
       <% if (recaptchaSiteKey) { %>
         <div class="g-recaptcha" data-theme="light" data-size="normal" data-sitekey="<%= recaptchaSiteKey %>"></div>
       <% } %>
@@ -56,5 +62,6 @@
     <% if (recaptchaSiteKey) { %><script src="https://www.google.com/recaptcha/api.js?hl=en" async defer></script><% } %>
     <p class="alt">Already registered? <a href="/login">Sign in</a></p>
   </main>
+  <%- include('partials/terms-dialog') %>
 </body>
 </html>

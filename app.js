@@ -19,6 +19,10 @@ app.get('/health',(req,res)=>res.json({status:'ok'}));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'Public')));
+const threeBuild = path.dirname(require.resolve('three'));
+app.get('/vendor/three.min.js', (req,res) => res.sendFile(path.join(threeBuild,'three.min.js')));
+app.get('/vendor/OrbitControls.js', (req,res) =>
+  res.sendFile(path.resolve(threeBuild,'../examples/js/controls/OrbitControls.js')));
 app.use(
   session({
     secret: process.env.SESSION_SECRET,

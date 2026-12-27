@@ -101,6 +101,7 @@ router.post('/signup', asyncRoute(async (req, res) => {
   const captchaMessage = await captchaError(req);
   const fail = (error, status = 400) => renderSignup(res, error, form, status);
   if (captchaMessage) return fail(captchaMessage.message, captchaMessage.status);
+  if (form.termsAccepted !== '1') return fail('Please review and agree to the Terms & Conditions.');
 
   const gaps = missing(form, [
     ['name', 'Full name'],
@@ -226,6 +227,7 @@ router.post('/google/complete', (req, res) => {
     profile,
     orgs: db.all('orgs'),
   });
+  if (form.termsAccepted !== '1') return fail('Please review and agree to the Terms & Conditions.');
   const gaps = missing(form, [
     ['schoolId', 'School ID'],
     ['course', 'Department / Course'],

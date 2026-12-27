@@ -23,7 +23,7 @@ beforeAll(async()=>{
  await conn.query(fs.readFileSync('db/schema.sql','utf8'));
  await db.load();require('../data/seed')();await db.flush();
  for(const [agent,n] of [[a,1],[b,2]]){
-  const result=await post(agent,'/signup',{name:'Ana Test '+n,email:'ana'+n+'@example.test',schoolId:'LAB00'+n,course:'BSIT',password:'SampleMember12!',orgId:db.all('orgs')[0].id});
+  const result=await post(agent,'/signup',{termsAccepted:'1',name:'Ana Test '+n,email:'ana'+n+'@example.test',schoolId:'LAB00'+n,course:'BSIT',password:'SampleMember12!',orgId:db.all('orgs')[0].id});
   expect(result.status).toBe(302);
  }
  await post(admin,'/login',{email:'admin@ccs.edu',password:'password123'});
@@ -69,8 +69,11 @@ test('TC-25 inventory add, edit and remove',async()=>{
  await upload('/equipment',fields);
  const tripod=db.find('equipment',e=>e.name===fields.name);
  expect(tripod.available).toBe(2);
+ expect((await a.get('/dashboard')).text).toContain('Demo tripod');
+ await upload('/equipment/'+tripod.id+'/edit',{...fields,total:'0'});
  await upload('/equipment/'+tripod.id+'/edit',{...fields,total:'3'});
  expect(db.byId('equipment',tripod.id).available).toBe(3);
+ expect((await a.get('/dashboard')).text).toContain('Restocked');
  await post(admin,'/equipment/'+tripod.id+'/delete',{});
  expect(db.byId('equipment',tripod.id)).toBeUndefined();
  evidence(25,'Multipart inventory creation 2, edit 3, deletion verified');
@@ -150,7 +153,7 @@ for(const [id,size,status] of [[33,7,400],[34,8,302],[35,72,302],[36,73,400]]){
   test('TC-'+id+' signup password boundary '+size,async()=>{
     const email='boundary'+id+'@example.test';
     const response=await post(request.agent(app),'/signup',{
-      name:"  Peña O'Brien  ",schoolId:'BOUND'+id,course:'BSIT',email,
+      termsAccepted:'1',name:"  Peña O'Brien  ",schoolId:'BOUND'+id,course:'BSIT',email,
       password:'x'.repeat(size),orgId:db.all('orgs')[0].id
     });
     expect(response.status).toBe(status);
@@ -227,4 +230,24 @@ test('legacy relational copy previews safely, preserves IDs and refuses overwrit
     await conn.query('DROP DATABASE ??',[target]);
     for(const def of Object.values(schema)) await conn.query('DROP TEMPORARY TABLE IF EXISTS ??',[def.table]);
   }
+});
+
+test('Signup displays the terms and rejects missing consent',async()=>{
+  const guest=request.agent(app);
+  expect((await guest.get('/signup')).text).toContain('id="terms-dialog"');
+  const res=await post(guest,'/signup',{name:'Example',schoolId:'CHECK123',course:'BSIT',
+    email:'check123@example.test',password:'exampleTest123',orgId:db.all('orgs')[0].id});
+  expect(res.status).toBe(400);
+  expect(res.text).toContain('Please review and agree');
+  expect(db.find('users',u=>u.schoolId==='CHECK123')).toBeFalsy();
+});
+
+test('Member can toggle a visible announcement reaction',async()=>{
+  const entry=db.find('announcements',x=>x.title==='Lab notice');
+  const link='/announcements/'+entry.id+'/like';
+  expect((await post(a,link,{})).status).toBe(302);
+  expect((await a.get('/dashboard')).text).toContain('Unlike');
+  expect((await post(admin,link,{})).status).toBe(403);
+  expect((await post(a,link,{})).status).toBe(302);
+  expect(db.filter('announcementReactions',r=>r.announcementId===entry.id)).toHaveLength(0);
 });

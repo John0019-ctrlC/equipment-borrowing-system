@@ -604,3 +604,7 @@
 
 .stock-summary {padding:1rem;border:1px solid #8196ae66;border-radius:12px;line-height:1.8}
 .stock-summary a {color:inherit;text-decoration:underline}
+
+.feed-like { margin:0 0 .4rem; text-align:right; }
+.feed-like button { border:1px solid currentColor; color:inherit; background:transparent; padding:.35rem .8rem; cursor:pointer; border-radius:1rem; }
+.feed-like button[aria-pressed=true] { background:#174da1; color:white; }

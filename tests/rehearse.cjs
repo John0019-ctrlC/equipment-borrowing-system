@@ -18,7 +18,7 @@ async function run(){
  const snap=(p,n)=>p.screenshot({path:dir+n+'.png',fullPage:true});
  const s=await page();await s.goto(url+'/signup');
  for(const [k,v] of Object.entries({name:'Ana Test',email:'ana@example.test',password:'SampleMember12!',schoolId:'LAB021',course:'BSIT'}))await s.fill('#'+k,v);
- await s.selectOption('#orgId',{index:1});await s.click('button[type=submit]');await s.waitForURL('**/dashboard');await snap(s,'signup');
+ await s.selectOption('#orgId',{index:1});await s.check('#termsAccepted');await s.click('button[type=submit]');await s.waitForURL('**/dashboard');await snap(s,'signup');
  await stop();await start();await s.reload();assert(s.url().endsWith('/dashboard'));await snap(s,'restart');
  async function login(role){
  const p=await page();await p.goto(url+'/login');await p.fill('#email',role+'@ccs.edu');await p.fill('#password','password123');await p.press('#password','Enter');await p.waitForURL('**/dashboard');await snap(p,role);return p}

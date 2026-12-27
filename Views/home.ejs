@@ -9,8 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/landing.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="/vendor/three.min.js"></script>
+  <script src="/vendor/OrbitControls.js"></script>
+  <link rel="stylesheet" href="/css/terms-dialog.css">
 </head>
 <body id="page-body" class="landing-page hero-bg">
   <header class="site-header">
@@ -244,10 +245,11 @@
     <p>Shared resources, handled with care.</p>
     <nav class="site-footer-links" aria-label="Support and policies">
       <a href="/help">Help &amp; Support</a>
-      <a href="/terms">Terms &amp; Conditions</a>
+      <a id="open-terms" href="/terms">Terms &amp; Conditions</a>
     </nav>
     <span>© <%= new Date().getFullYear() %> BorrowBuddy</span>
   </footer>
   <script src="/js/landing-3d.js"></script>
+  <%- include('partials/terms-dialog') %>
 </body>
 </html>

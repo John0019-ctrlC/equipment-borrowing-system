@@ -91,7 +91,7 @@ router.post('/', requireRole('admin'), receiveCover('/equipment'), asyncRoute(as
     ? await storeCover(req.file, req.imageExtension, 'equipment')
     : '';
   try {
-    db.insert('equipment', {
+    const added = db.insert('equipment', {
       name: req.body.name.trim(),
       category: req.body.category.trim(),
       total: qty,
@@ -100,6 +100,7 @@ router.post('/', requireRole('admin'), receiveCover('/equipment'), asyncRoute(as
       maxDays: 7,
       coverImage,
     });
+    require('../services/equipment-updates').recordEquipmentUpdate(added, 'new', qty);
   } catch (error) {
     if (coverImage) await removeCover(coverImage, 'equipment');
     throw error;
@@ -125,6 +126,7 @@ router.post('/:id/edit', requireRole('admin'), receiveCover('/equipment'), async
   const coverImage = req.file
     ? await storeCover(req.file, req.imageExtension, 'equipment')
     : item.coverImage;
+  const previousAvailable = item.available;
   db.update('equipment', item.id, {
     name,
     category,
@@ -132,6 +134,9 @@ router.post('/:id/edit', requireRole('admin'), receiveCover('/equipment'), async
     available: total - out,
     coverImage,
   });
+  if (previousAvailable === 0 && item.available > 0) {
+    require('../services/equipment-updates').recordEquipmentUpdate(item, 'restocked', item.available);
+  }
   if (req.file && item.coverImage) await removeCover(item.coverImage, 'equipment');
   res.redirect('/equipment');
 }));

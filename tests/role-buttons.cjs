@@ -25,6 +25,22 @@ async function run(){
  }
  async function login(role){
  const p=await open();await p.goto('/login');await p.fill('#email',role+'@ccs.edu');await p.fill('#password','password123');await p.click('button[type=submit]');await p.waitForURL('**/dashboard');return p}
+ const guest=await open();
+ for(const route of ['/', '/signup']){
+  await guest.goto(route);
+  if(route==='/') {
+    assert(await guest.evaluate(()=>Boolean(window.THREE?.OrbitControls)));
+    if (await guest.locator('#canvas-container canvas').count()) {
+      await guest.click('#carousel-dots button[data-index="2"]');
+      await guest.waitForSelector('#carousel-dots button.is-active[data-index="2"]');
+    } else assert.match(await guest.locator('#viewport-frame').innerText(), /unavailable/);
+  }
+  await guest.click('#open-terms');
+  await guest.waitForSelector('#terms-dialog[open]');
+  await guest.click('#close-terms');
+  assert.equal(await guest.locator('#terms-dialog').isVisible(),false);
+ }
+ await guest.close();
  const [a,s,o,v]=await Promise.all(['admin','member','officer','adviser'].map(login));
  const text=async(p,t)=>p.locator('main').getByText(t,{exact:false}).first().waitFor();
  const click=async(p,q)=>p.locator(q).first().click();
