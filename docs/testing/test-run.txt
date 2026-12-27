@@ -1,0 +1,78 @@
+◇ injected env (10) from .env.test
+
+ RUN  v5.1.2 C:/xampppp/htdocs/equipment_borrowing_system/equipment_borrowing_system
+
+stderr | tests/routes.test.js
+◇ injected env (3) from .env
+◇ injected env (0) from .env
+
+ ✓ tests/routes.test.js > public and anonymous access > GET /health reports ok 50ms
+ ✓ tests/routes.test.js > public and anonymous access > redirects an anonymous user away from their borrowings 12ms
+ ✓ tests/routes.test.js > borrow form as member s1 > rejects too high a quantity with 422 and keeps what was typed 29ms
+ ✓ tests/routes.test.js > borrow form as member s1 > saves a valid request and redirects with 303 15ms
+ ✓ tests/routes.test.js > borrow form as member s1 > refuses a POST without a CSRF token 6ms
+ ✓ tests/routes.test.js > ownership and roles > member s2 cannot request an extension on borrowing 7, which belongs to s1 97ms
+ ✓ tests/routes.test.js > ownership and roles > member s1 sees their own borrowing but not another member's 95ms
+ ✓ tests/routes.test.js > ownership and roles > a member is refused the admin requests page with 403 90ms
+ ✓ tests/routes.test.js > ownership and roles > an admin can open the requests page 118ms
+ ✓ tests/validation.test.js > validateBorrow > accepts a valid request 3ms
+ ✓ tests/validation.test.js > validateBorrow > quantity 0 (below minimum) -> valid: false 0ms
+ ✓ tests/validation.test.js > validateBorrow > quantity 1 (exact minimum) -> valid: true 0ms
+ ✓ tests/validation.test.js > validateBorrow > quantity 3 (exact available) -> valid: true 0ms
+ ✓ tests/validation.test.js > validateBorrow > quantity 4 (above available) -> valid: false 0ms
+ ✓ tests/validation.test.js > validateBorrow > return date same day -> valid: true 0ms
+ ✓ tests/validation.test.js > validateBorrow > return date 7 days (exact maximum) -> valid: true 0ms
+ ✓ tests/validation.test.js > validateBorrow > return date 8 days (above maximum) -> valid: false 0ms
+ ✓ tests/validation.test.js > validateBorrow > return date before the date needed -> valid: false 1ms
+ ✓ tests/validation.test.js > validateBorrow > rejects a decimal quantity 0ms
+ ✓ tests/validation.test.js > validateBorrow > rejects a purpose that is only spaces 0ms
+ ✓ tests/validation.test.js > validateBorrow > requires the rules to be acknowledged 0ms
+ ✓ tests/validation.test.js > validateBorrow > handles a missing body without throwing 0ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  00:28:56
+   Duration  5.07s (import 60%, tests 33%, transform 5%, worker 2%)
+
+    Isolate  2 workers spawned · ~589ms startup each (spawn + environment, per file)
+             at least ~589ms faster with isolate: false — reuses workers across files instead of one per file
+
+◇ injected env (10) from .env.test
+
+ RUN  v5.1.2 C:/xampppp/htdocs/equipment_borrowing_system/equipment_borrowing_system
+
+stderr | tests/routes.test.js
+◇ injected env (3) from .env
+◇ injected env (0) from .env
+
+ ✓ tests/routes.test.js > public and anonymous access > GET /health reports ok 35ms
+ ✓ tests/routes.test.js > public and anonymous access > redirects an anonymous user away from their borrowings 7ms
+ ✓ tests/routes.test.js > borrow form as member s1 > rejects too high a quantity with 422 and keeps what was typed 23ms
+ ✓ tests/routes.test.js > borrow form as member s1 > saves a valid request and redirects with 303 16ms
+ ✓ tests/routes.test.js > borrow form as member s1 > refuses a POST without a CSRF token 6ms
+ ✓ tests/routes.test.js > ownership and roles > member s2 cannot request an extension on borrowing 7, which belongs to s1 170ms
+ ✓ tests/routes.test.js > ownership and roles > member s1 sees their own borrowing but not another member's 207ms
+ ✓ tests/routes.test.js > ownership and roles > a member is refused the admin requests page with 403 173ms
+ ✓ tests/routes.test.js > ownership and roles > an admin can open the requests page 246ms
+ ✓ tests/validation.test.js > validateBorrow > accepts a valid request 10ms
+ ✓ tests/validation.test.js > validateBorrow > quantity 0 (below minimum) -> valid: false 1ms
+ ✓ tests/validation.test.js > validateBorrow > quantity 1 (exact minimum) -> valid: true 0ms
+ ✓ tests/validation.test.js > validateBorrow > quantity 3 (exact available) -> valid: true 1ms
+ ✓ tests/validation.test.js > validateBorrow > quantity 4 (above available) -> valid: false 0ms
+ ✓ tests/validation.test.js > validateBorrow > return date same day -> valid: true 1ms
+ ✓ tests/validation.test.js > validateBorrow > return date 7 days (exact maximum) -> valid: true 1ms
+ ✓ tests/validation.test.js > validateBorrow > return date 8 days (above maximum) -> valid: false 0ms
+ ✓ tests/validation.test.js > validateBorrow > return date before the date needed -> valid: false 1ms
+ ✓ tests/validation.test.js > validateBorrow > rejects a decimal quantity 1ms
+ ✓ tests/validation.test.js > validateBorrow > rejects a purpose that is only spaces 0ms
+ ✓ tests/validation.test.js > validateBorrow > requires the rules to be acknowledged 0ms
+ ✓ tests/validation.test.js > validateBorrow > handles a missing body without throwing 0ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  00:29:04
+   Duration  4.14s (import 47%, tests 47%, worker 3%, transform 3%)
+
+    Isolate  2 workers spawned · ~422ms startup each (spawn + environment, per file)
+             at least ~422ms faster with isolate: false — reuses workers across files instead of one per file
+
