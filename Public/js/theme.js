@@ -6,6 +6,9 @@
   const accountMenu = document.querySelector('[data-account-menu]');
   const accountToggle = document.querySelector('[data-account-toggle]');
   const accountLogout = document.getElementById('account-logout');
+  const notificationMenu = document.querySelector('[data-notification-menu]');
+  const notificationToggle = document.querySelector('[data-notification-toggle]');
+  const notificationDropdown = document.querySelector('[data-notification-dropdown]');
 
   function applyTheme(mode) {
     const isDark = mode === 'dark';
@@ -30,6 +33,28 @@
         localStorage.setItem('theme-mode', nextMode);
       } catch (error) {
         console.error('Unable to save the theme preference.', error);
+      }
+    });
+  }
+
+  if (notificationMenu && notificationToggle && notificationDropdown) {
+    function setNotificationOpen(isOpen) {
+      notificationDropdown.hidden = !isOpen;
+      notificationToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    notificationToggle.addEventListener('click', function () {
+      setNotificationOpen(notificationDropdown.hidden);
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!notificationMenu.contains(event.target)) setNotificationOpen(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !notificationDropdown.hidden) {
+        setNotificationOpen(false);
+        notificationToggle.focus();
       }
     });
   }

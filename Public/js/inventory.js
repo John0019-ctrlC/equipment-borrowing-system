@@ -29,7 +29,7 @@
       button.hidden = true;
       document.querySelector('[data-save-equipment="' + id + '"]').hidden = false;
       document.querySelector('[data-cancel-equipment="' + id + '"]').hidden = false;
-      form.querySelector('input[name="name"]').focus();
+      form.elements.namedItem('name').focus();
     });
   });
 

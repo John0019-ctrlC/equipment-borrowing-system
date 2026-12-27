@@ -1,0 +1,58 @@
+<%- include('partials/head', { title: title }) %>
+<div class="content-page-header">
+  <div>
+    <p class="content-page-kicker">We’re here to help</p>
+    <h1>Help &amp; Support</h1>
+    <p class="muted">Quick guidance for borrowing equipment and using BorrowBuddy.</p>
+  </div>
+</div>
+
+<div class="help-layout">
+  <section class="content-panel help-faq" aria-labelledby="help-faq-title">
+    <div class="content-panel__header">
+      <div>
+        <h2 id="help-faq-title">Frequently asked questions</h2>
+        <p>Find an answer to common account and borrowing questions.</p>
+      </div>
+    </div>
+    <div class="help-faq__list">
+      <details><summary>Can I cancel or extend a loan?</summary><p>Cancel before staff record handover. After confirming receipt, request one to seven extra days under Active. Keep the original deadline until staff approve the new date.</p></details>
+      <details><summary>What if something is missing or damaged?</summary><p>Contact the office immediately. Open My Borrowings, choose Active or Overdue and report the condition, quantities and incident details. Staff review the report before closing the loan.</p></details>
+      <details><summary>How do I reset my password?</summary><p>Show your campus ID at the office. Choose Forgot password on the sign-in screen and enter your one-time code within 15 minutes.</p></details>
+      <details>
+        <summary>How do I request equipment?</summary>
+        <p>Sign in, browse the equipment catalog, select an item, and submit the dates, quantity, and purpose. A request is not approved until its status changes in your account.</p>
+      </details>
+      <details>
+        <summary>Where can I check my request?</summary>
+        <p>Open My Borrowings or Notifications to see the latest status. Pending requests are still waiting for review.</p>
+      </details>
+      <details>
+        <summary>What happens after my request is approved?</summary>
+        <p>Follow the handover instructions from the equipment office. If the system asks you to confirm receipt, do so after you have received the equipment.</p>
+      </details>
+      <details>
+        <summary>How do I report a return?</summary>
+        <p>Open My Borrowings and report the item as returned. The equipment administrator must confirm receipt before the return is complete in the system.</p>
+      </details>
+      <details>
+        <summary>Where can I find borrowing rules and updates?</summary>
+        <p>Review current announcements and the borrowing instructions shown when you submit a request. Contact the equipment office if you are unsure about a specific item.</p>
+      </details>
+      <details>
+        <summary>I cannot sign in or my account information is incorrect. What should I do?</summary>
+        <p>Contact CCS support using the address on this page. Do not send your password by email.</p>
+      </details>
+    </div>
+  </section>
+
+  <aside class="content-panel help-contact" aria-labelledby="help-contact-title">
+    <div class="help-contact__icon" aria-hidden="true">✉</div>
+    <p class="content-page-kicker">Need more help?</p>
+    <h2 id="help-contact-title">Contact CCS support</h2>
+    <p>Include your school email and a short description of the issue. Never include your password.</p>
+    <a class="content-contact-link" href="mailto:ccs@cspc.edu.ph">ccs@cspc.edu.ph</a>
+    <a class="content-secondary-link" href="/terms">Read Terms &amp; Conditions <span aria-hidden="true">→</span></a>
+  </aside>
+</div>
+<%- include('partials/foot') %>

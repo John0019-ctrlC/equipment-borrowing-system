@@ -24,6 +24,14 @@
       </span>
       <small>Waiting for approval</small>
     </a>
+    <a class="my-borrowing-stat <%= tab === 'action' ? 'is-active' : '' %>" href="/borrowing/mine?tab=action" <%= tab === 'action' ? 'aria-current="page"' : '' %>>
+      <span class="my-borrowing-stat__label">Action needed</span>
+      <strong><%= lists.action.length %></strong>
+      <span class="my-borrowing-stat__icon my-borrowing-stat__icon--pending" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v9l6 3"></path><circle cx="12" cy="12" r="9"></circle></svg>
+      </span>
+      <small>Pickup or return confirmations</small>
+    </a>
     <a class="my-borrowing-stat <%= tab === 'returned' ? 'is-active' : '' %>" href="/borrowing/mine?tab=returned" <%= tab === 'returned' ? 'aria-current="page"' : '' %>>
       <span class="my-borrowing-stat__label">Returned</span>
       <strong><%= lists.returned.length %></strong>
@@ -39,14 +47,15 @@
       </span>
     </a>
   </nav>
+  <p><a href="/borrowing/mine?tab=closed" <%= tab==='closed'?'aria-current=page':'' %>>Declined and cancelled requests (<%= lists.closed.length %>)</a></p>
 
   <% if (!lists[tab].length) { %>
     <div class="my-borrowing-empty" role="status">
       <span class="my-borrowing-empty__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M8 4h8l4 4v12H4V4h4Z"></path><path d="M8 4v5h8V4M8 14h8"></path></svg>
       </span>
-      <h2>No <%= tab %> borrowings</h2>
-      <p>Your <%= tab %> equipment requests will appear here.</p>
+      <h2><%= tab === 'action' ? 'No actions needed' : 'No ' + tab + ' borrowings' %></h2>
+      <p><%= tab === 'action' ? 'Pickup and return confirmations will appear here.' : 'Your ' + tab + ' equipment requests will appear here.' %></p>
     </div>
   <% } %>
 
@@ -59,7 +68,7 @@
           </span>
           <div class="my-borrowing-card__details">
             <p class="my-borrowing-card__category"><%= b.item.category || 'Equipment' %></p>
-            <h2><%= b.equipment %></h2>
+            <h2><a href="/borrowing/mine/<%= b.id %>"><%= b.code %></a> · <%= b.equipment %></h2>
             <div class="my-borrowing-card__metadata">
               <% if (b.item.spec) { %><span><%= b.item.spec %></span><% } %>
               <span>Qty <%= b.quantity %></span>
@@ -73,16 +82,40 @@
             <div><span>Due date</span><strong class="my-borrowing-card__due-date"><%= b.returnDate %></strong></div>
           </div>
           <div class="my-borrowing-card__actions">
-            <span class="my-borrowing-status my-borrowing-status--<%= b.status2 %>"><%= b.status2 %></span>
-            <% if (b.status === 'approved') { %>
+            <span class="my-borrowing-status my-borrowing-status--<%= b.status2 %>"><%= b.status2.replace(/-/g, ' ') %></span>
+            <% if (['pending','awaiting-handover'].includes(b.status2)) { %>
+              <form method="post" action="/borrowing/<%= b.id %>/cancel" onsubmit="return confirm('Cancel this request?')"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="my-borrowing-extension">Cancel request</button></form>
+            <% } %>
+            <% if(b.returnConfirmedAt){ %><p>Inspection · <%= b.damaged||0 %> damaged · <%= b.lost||0 %> lost</p><% } %>
+            <% if(b.status==='rejected' && b.adminComment){ %><p>Reason: <%= b.adminComment %></p><% } %>
+            <% if (b.extensionResult) { %><p>Extension <%= b.extensionResult %></p><% } %>
+            <% if (b.status2 === 'awaiting-handover') { %>
+              <p class="handoff-note">Approved. Waiting for the equipment administrator to record the handover.</p>
+            <% } else if (b.status2 === 'awaiting-receipt') { %>
+              <form method="post" action="/borrowing/<%= b.id %>/confirm-receipt" onsubmit="return confirm('Confirm that you received this equipment?');"><input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button class="my-borrowing-action my-borrowing-action--primary" type="submit">Confirm equipment received</button>
+              </form>
+            <% } else if (b.status2 === 'return-pending') { %>
+              <p class="handoff-note">Report submitted. Waiting for staff inspection.</p>
+            <% } else if (b.status2 === 'active' || b.status2 === 'overdue') { %>
+              <% if (!b.returnReportedAt) { %>
+                <form method="post" action="/borrowing/<%= b.id %>/report-return" onsubmit="return confirm('Submit this return or incident report for staff review?');"><input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <label>Condition <select name="condition"><option value="good">Returned in good order</option><option value="damaged">Damaged</option><option value="lost">Lost or missing</option></select></label>
+                  <label>Incident details <input name="incident" maxlength="500" placeholder="Units affected and details"></label>
+                  <button class="my-borrowing-action" type="submit">Report return or incident</button>
+                </form>
+              <% } %>
+            <% } %>
+            <% if (b.status2 === 'active') { %>
               <% if (b.extensionRequested) { %>
                 <span class="extension-pending" aria-label="Extension request pending">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
                   Extension Pending
                 </span>
               <% } else { %>
-                <form method="post" action="/borrowing/<%= b.id %>/extension">
-                  <button class="my-borrowing-extension" type="submit">Request Extension</button>
+                <form method="post" action="/borrowing/<%= b.id %>/extension"><input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <label>New due date (1–7 extra days) <input type="date" name="until" required></label>
+                  <button class="my-borrowing-extension"  type="submit">Request Extension</button>
                 </form>
               <% } %>
             <% } %>

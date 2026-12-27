@@ -18,7 +18,7 @@
 
 <details class="card">
   <summary><strong>+ Add member</strong></summary>
-  <form method="post" action="/members" class="grid-form">
+  <form method="post" action="/members" class="grid-form"><input type="hidden" name="_csrf" value="<%= csrf %>">
     <div><label for="name">Full name</label><input id="name" name="name" required></div>
     <div><label for="schoolId">School ID</label><input id="schoolId" name="schoolId" required></div>
     <div><label for="course">Course</label><input id="course" name="course" required></div>
@@ -33,29 +33,29 @@
   </form>
 </details>
 
-<table class="table card">
+<div class="records-wrap"><table class="table card records-grid">
   <thead><tr><th>School ID</th><th>Name</th><th>Course</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
   <tbody>
     <% if (!members.length) { %><tr><td colspan="6" class="muted center">No members found.</td></tr><% } %>
     <% members.forEach(function(m){ %>
       <tr>
-        <td><%= m.schoolId %></td>
-        <td><input form="m-<%= m.id %>" name="name" value="<%= m.name %>" aria-label="Name" disabled required></td>
-        <td><input form="m-<%= m.id %>" name="course" value="<%= m.course %>" aria-label="Course" disabled required></td>
-        <td><select form="m-<%= m.id %>" name="role" aria-label="Role" disabled><% roles.forEach(function(r){ %><option <%= m.role === r ? 'selected' : '' %>><%= r %></option><% }) %></select></td>
-        <td><span class="badge <%= m.active ? 'badge-approved' : 'badge-returned' %>"><%= m.active ? 'Active' : 'Removed' %></span></td>
-        <td>
-          <form id="m-<%= m.id %>" method="post" action="/members/<%= m.id %>/update" class="inline"></form>
+        <td data-label="School ID"><%= m.schoolId %></td>
+        <td data-label="Name"><input form="m-<%= m.id %>" name="name" value="<%= m.name %>" aria-label="Name" disabled required></td>
+        <td data-label="Course"><input form="m-<%= m.id %>" name="course" value="<%= m.course %>" aria-label="Course" disabled required></td>
+        <td data-label="Role"><select form="m-<%= m.id %>" name="role" aria-label="Role" disabled><% roles.forEach(function(r){ %><option <%= m.role === r ? 'selected' : '' %>><%= r %></option><% }) %></select></td>
+        <td data-label="Status"><span class="badge <%= m.active ? 'badge-approved' : 'badge-returned' %>"><%= m.active ? 'Active' : 'Removed' %></span></td>
+        <td data-label="Actions"><div class="member-actions">
+          <form id="m-<%= m.id %>" method="post" action="/members/<%= m.id %>/update" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"></form>
           <button class="btn btn-sm" type="button" data-edit-member="<%= m.id %>">Edit</button>
           <button class="btn btn-primary btn-sm" type="submit" form="m-<%= m.id %>" data-save-member="<%= m.id %>" hidden>Save</button>
           <button class="btn btn-sm" type="button" data-cancel-member="<%= m.id %>" hidden>Cancel</button>
           <% if (m.active && m.id !== user.id) { %>
-            <form method="post" action="/members/<%= m.id %>/remove" class="inline" onsubmit="return confirm('Remove this member?')"><button class="btn btn-danger btn-sm" type="submit">Remove</button></form>
+            <form method="post" action="/members/<%= m.id %>/remove" class="inline" onsubmit="return confirm('Remove this member?')"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-danger btn-sm" type="submit">Remove</button></form>
           <% } %>
-        </td>
+        </div></td>
       </tr>
     <% }) %>
   </tbody>
-</table>
+</table></div>
 <script src="/js/members.js"></script>
 <%- include('partials/foot') %>

@@ -1,0 +1,1 @@
+export default {test:{include:['tests/*.spec.mjs'],testTimeout:20000}};

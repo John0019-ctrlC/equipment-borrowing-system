@@ -1,24 +1,45 @@
 {
-  "name": "equipment-borrowing-system-ui",
+  "name": "ccs-orghub",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-   "scripts": {
-    "start": "node app.js",
-    "dev": "node --watch app.js",
+  "description": "CCS OrgHub - Student Organization Management (with equipment borrowing module)",
+  "main": "app.js",
+  "scripts": {
+    "demo": "node demo.js",
+    "start": "node server.js",
+    "test": "vitest run --reporter=verbose && node --test tests/workflow.test.js",
+    "dev": "node --watch server.js",
+    "test:watch": "vitest",
     "db:check": "node scripts/db-check.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.0",
+    "google-auth-library": "^11.4.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "mysql2": "^3.27.0",
+    "qrcode": "^1.5.4"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "dotenv": "^18.0.9",
-    "ejs": "^7.0.2",
-    "express": "^5.3.0",
-    "express-session": "^1.19.0",
-    "mysql2": "^3.24.6",
-    "qrcode": "^1.5.4"
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "express-mysql-session": {
+      "mysql2": "3.27.0"
+    }
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

@@ -1,19 +1,19 @@
 <%- include('partials/head', { title: title }) %>
 <h1>Borrowing Records</h1>
-<p class="muted">Manage available equipment in the system</p>
+<p class="muted">Review past and overdue loans. <a href="/operations#report">Print or export all records</a></p>
 
-<table class="table card table-navy">
+<div class="records-wrap"><table class="table card records-grid table-navy">
   <thead><tr><th>Request ID</th><th>Borrower Name</th><th>Department / Course</th><th>Equipment</th><th>Date Needed</th><th>Return Date</th><th>Status</th><th>Action</th></tr></thead>
   <tbody>
     <% if (!records.length) { %><tr><td colspan="8" class="muted center">No records yet.</td></tr><% } %>
     <% records.forEach(function(b){ %>
       <tr>
-        <td><%= b.code %></td><td><%= b.borrower %></td><td><%= b.course %></td><td><%= b.equipment %></td>
-        <td><%= b.dateNeeded %></td><td><%= b.returnDate %></td>
-        <td><span class="badge badge-<%= b.status2 %>"><%= b.status2 %></span></td>
-        <td><a class="btn btn-sm" href="/borrowing/requests/<%= b.id %>">View</a></td>
+        <td data-label="Request ID"><%= b.code %></td><td data-label="Borrower Name"><%= b.borrower %></td><td data-label="Department / Course"><%= b.course %></td><td data-label="Equipment"><%= b.equipment %></td>
+        <td data-label="Date Needed"><%= b.dateNeeded %></td><td data-label="Return Date"><%= b.returnDate %></td>
+        <td data-label="Status"><span class="badge badge-<%= b.status2 %>"><%= b.status2 %></span></td>
+        <td data-label="Action"><a class="btn btn-sm" href="/borrowing/requests/<%= b.id %>">View</a></td>
       </tr>
     <% }) %>
   </tbody>
-</table>
+</table></div>
 <%- include('partials/foot') %>

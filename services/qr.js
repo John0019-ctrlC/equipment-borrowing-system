@@ -2,7 +2,7 @@
 const crypto = require('crypto');
 const QRCode = require('qrcode');
 
-const SECRET = process.env.QR_SECRET || 'ccs-orghub-qr-secret';
+const SECRET = process.env.QR_SECRET || process.env.SESSION_SECRET;
 
 function sign(payload) {
   return crypto.createHmac('sha256', SECRET).update(payload).digest('hex').slice(0, 12);

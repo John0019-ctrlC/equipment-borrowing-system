@@ -1,7 +1,7 @@
-<%- include('partials/head', { title: title }) %>
+<%- include('partials/head', { title: title, styles: ['/css/borrowing-requests.css'] }) %>
 <p class="crumb"><a href="/borrowing/requests">Borrowing Requests</a> &gt; <%= b.code %></p>
 <h1>Request Details</h1>
-<p><strong><%= b.code %></strong> <span class="badge badge-<%= b.status2 %>"><%= b.status2 %></span></p>
+<p><strong><%= b.code %></strong> <span class="request-status request-status--<%= b.status2 %>"><%= b.status2.replace(/-/g, ' ') %></span></p>
 
 <section class="card">
   <h2>Requester Information</h2>
@@ -13,12 +13,39 @@
     <dt>Date Needed</dt><dd><%= b.dateNeeded %></dd>
     <dt>Return Date</dt><dd><%= b.returnDate %></dd>
     <dt>Purpose</dt><dd><%= b.purpose %></dd>
+    <% if(b.condition){ %><dt>Reported condition</dt><dd><%= b.condition %> · <%= b.incident %></dd><% } %>
+    <% if(b.returnConfirmedAt){ %><dt>Inspection</dt><dd><%= b.damaged || 0 %> damaged · <%= b.lost || 0 %> lost</dd><% } %>
   </dl>
   <p><span class="badge <%= b.item.available >= b.quantity ? 'badge-approved' : 'badge-overdue' %>">Item Availability</span>
     <%= b.item.available %> of <%= b.item.total %> available in stock</p>
 
+  <section class="request-custody" aria-labelledby="request-custody-title">
+    <h3 id="request-custody-title">Handover &amp; return confirmations</h3>
+    <ol>
+      <li><span>Admin recorded handover</span><strong><%= b.handoverAt ? b.handoverAt.slice(0, 16).replace('T', ' ') + ' · ' + b.handoverByName : 'Not recorded' %></strong></li>
+      <li><span>Requester confirmed receipt</span><strong><%= b.receivedAt ? b.receivedAt.slice(0, 16).replace('T', ' ') + ' · ' + b.receivedByName : 'Not confirmed' %></strong></li>
+      <li><span>Requester reported return</span><strong><%= b.returnReportedAt ? b.returnReportedAt.slice(0, 16).replace('T', ' ') + ' · ' + b.returnReportedByName : 'Not reported' %></strong></li>
+      <li><span>Admin confirmed return</span><strong><%= b.returnConfirmedAt ? b.returnConfirmedAt.slice(0, 16).replace('T', ' ') + ' · ' + b.returnConfirmedByName : 'Not confirmed' %></strong></li>
+    </ol>
+  </section>
+
+  <% if (b.status === 'approved' && b.handoverRequired !== true && !b.returnReportedAt) { %>
+    <form method="post" action="/borrowing/requests/<%= b.id %>/returned">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn btn-primary" type="submit">Mark legacy loan returned in good condition</button>
+    </form>
+  <% } %>
+  <% if (b.status === 'approved' && b.handoverRequired === true && !b.handoverAt) { %>
+    <form method="post" action="/borrowing/requests/<%= b.id %>/handover" class="request-handover-form" onsubmit="return confirm('Record that this equipment has been handed to the requester?');"><input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn btn-primary" type="submit">Confirm handover to requester</button>
+    </form>
+  <% } %>
+  <% if (b.status === 'approved' && b.returnReportedAt) { %>
+    <div><a href="/operations#inspection">Inspect return or incident in Operations →</a></div>
+  <% } %>
+
   <% if (b.status === 'pending') { %>
-    <form method="post" action="/borrowing/requests/<%= b.id %>/decision">
+    <form method="post" action="/borrowing/requests/<%= b.id %>/decision"><input type="hidden" name="_csrf" value="<%= csrf %>">
       <label for="comment">Admin Comments</label>
       <textarea id="comment" name="comment" rows="3" placeholder="Add your comments (optional)..."></textarea>
       <div class="actions">

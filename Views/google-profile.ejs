@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complete your account · BorrowBuddy</title>
+  <link rel="stylesheet" href="/css/signup.css">
+</head>
+<body>
+  <main class="auth-card">
+    <div class="auth-brand"><span class="brand-mark" aria-hidden="true">◈</span> BorrowBuddy</div>
+    <h1>Complete your account</h1>
+    <p class="muted">Google verified <strong><%= profile.email %></strong>. Add your campus details to finish creating your member account.</p>
+    <% if (error) { %><div class="error" role="alert"><%= error %></div><% } %>
+    <form method="post" action="/google/complete"><input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label for="schoolId">School ID</label>
+      <input id="schoolId" name="schoolId" value="<%= form.schoolId || '' %>" required>
+      <label for="course">Department / Course</label>
+      <input id="course" name="course" value="<%= form.course || '' %>" placeholder="e.g. BSIT" required>
+      <label for="orgId">Organization</label>
+      <select id="orgId" name="orgId" required>
+        <option value="">Select organization</option>
+        <% orgs.forEach(function(org) { %>
+          <option value="<%= org.id %>" <%= form.orgId === org.id ? 'selected' : '' %>><%= org.name %></option>
+        <% }); %>
+      </select>
+      <button type="submit">Create member account</button>
+    </form>
+    <p class="alt"><a href="/login">Cancel and return to sign in</a></p>
+  </main>
+</body>
+</html>

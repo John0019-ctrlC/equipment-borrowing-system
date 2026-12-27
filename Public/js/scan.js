@@ -14,7 +14,7 @@
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, _csrf: document.getElementById('manual-form').dataset.csrf }),
       });
       const data = await res.json();
       statusEl.textContent = data.message;

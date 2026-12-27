@@ -11,16 +11,16 @@
   <div class="actions">
     <% if ((user.role === 'member' || user.role === 'officer') && event.isRegistered) { %>
       <a class="btn btn-primary" href="/attendance/my-qr/<%= event.id %>">Show my QR</a>
-      <form method="post" action="/events/<%= event.id %>/cancel" class="inline"><button class="btn" type="submit">Cancel registration</button></form>
+      <form method="post" action="/events/<%= event.id %>/cancel" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn" type="submit">Cancel registration</button></form>
     <% } else if (user.role === 'member' || user.role === 'officer') { %>
-      <form method="post" action="/events/<%= event.id %>/register" class="inline">
+      <form method="post" action="/events/<%= event.id %>/register" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>">
         <button class="btn btn-primary" type="submit" <%= (event.isFull || event.status !== 'open') ? 'disabled' : '' %>>Register</button>
       </form>
     <% } %>
     <% if (user.role === 'officer' || user.role === 'admin') { %>
       <a class="btn" href="/attendance/<%= event.id %>">Open attendance</a>
       <% if (event.status !== 'completed') { %>
-        <form method="post" action="/events/<%= event.id %>/complete" class="inline"><button class="btn" type="submit">Mark completed</button></form>
+        <form method="post" action="/events/<%= event.id %>/complete" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn" type="submit">Mark completed</button></form>
       <% } %>
     <% } %>
   </div>

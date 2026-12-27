@@ -1,0 +1,128 @@
+
+> ccs-orghub@1.0.0 test
+> vitest run --reporter=verbose && node --test tests/workflow.test.js
+
+
+ RUN  v5.1.2 <home>/APP DEV/extracted/equipment_borrowing_system
+
+stderr | tests/lab.spec.mjs
+◇ injected env (5) from .env.test
+
+ ✓ tests/lab.spec.mjs > TC-1 purpose 4 chars 2ms
+ ✓ tests/lab.spec.mjs > TC-2 purpose 5 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-3 purpose 255 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-4 purpose 256 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-5 purpose 0 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-6 purpose 1 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-7 purpose 1 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-8 purpose 7 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-9 purpose 7 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-10 purpose 9 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-11 health 5ms
+ ✓ tests/lab.spec.mjs > TC-12 valid submission 15ms
+ ✓ tests/lab.spec.mjs > TC-13 invalid retained 13ms
+ ✓ tests/lab.spec.mjs > TC-14 anonymous 6ms
+ ✓ tests/lab.spec.mjs > TC-15 other student 5ms
+ ✓ tests/lab.spec.mjs > TC-16 admin only 8ms
+ ✓ tests/lab.spec.mjs > TC-17 own record 7ms
+ ✓ tests/lab.spec.mjs > TC-18 missing token 4ms
+ ✓ tests/lab.spec.mjs > TC-19 export 6ms
+ ✓ tests/lab.spec.mjs > TC-20 inventory 9ms
+ ✓ tests/lab.spec.mjs > TC-21 bad quantity 12ms
+ ✓ tests/lab.spec.mjs > TC-22 admin review 9ms
+ ✓ tests/lab.spec.mjs > TC-24 invalid login 123ms
+ ✓ tests/lab.spec.mjs > TC-25 inventory add, edit and remove 44ms
+ ✓ tests/lab.spec.mjs > TC-26 declined request visible to owner without reserving units 26ms
+ ✓ tests/lab.spec.mjs > TC-27 officer and adviser review 222ms
+ ✓ tests/lab.spec.mjs > TC-28 announcement and notifications 28ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  11:53:18
+   Duration  1.78s (tests 64%, import 33%, transform 3%)
+
+◇ injected env (6) from .env.test
+▶ Equipment borrowing integration
+  ✔ initial staff account and organization without demo mode (292.4656ms)
+  ✔ views and access controls (166.9518ms)
+  ✔ invalid dates and amounts (94.9536ms)
+  ✔ pending and reserved cancellations (123.0046ms)
+Save failed: intentional rollback
+  ✔ second SQL write failure rolls back approval and stock (117.6191ms)
+  ✔ approval, handover, receipt and extension decisions (240.9328ms)
+  ✔ daily overdue reminders (2.2439ms)
+  ✔ inspection, duplicate confirmation, repairs and export (238.1851ms)
+  ✔ one-time password recovery revokes prior sessions (731.5569ms)
+✔ Equipment borrowing integration (2445.6383ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2810.3662
+
+> ccs-orghub@1.0.0 test
+> vitest run --reporter=verbose && node --test tests/workflow.test.js
+
+
+ RUN  v5.1.2 <home>/APP DEV/extracted/equipment_borrowing_system
+
+stderr | tests/lab.spec.mjs
+◇ injected env (5) from .env.test
+
+ ✓ tests/lab.spec.mjs > TC-1 purpose 4 chars 2ms
+ ✓ tests/lab.spec.mjs > TC-2 purpose 5 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-3 purpose 255 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-4 purpose 256 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-5 purpose 0 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-6 purpose 1 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-7 purpose 1 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-8 purpose 7 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-9 purpose 7 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-10 purpose 9 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-11 health 4ms
+ ✓ tests/lab.spec.mjs > TC-12 valid submission 12ms
+ ✓ tests/lab.spec.mjs > TC-13 invalid retained 13ms
+ ✓ tests/lab.spec.mjs > TC-14 anonymous 6ms
+ ✓ tests/lab.spec.mjs > TC-15 other student 5ms
+ ✓ tests/lab.spec.mjs > TC-16 admin only 8ms
+ ✓ tests/lab.spec.mjs > TC-17 own record 7ms
+ ✓ tests/lab.spec.mjs > TC-18 missing token 5ms
+ ✓ tests/lab.spec.mjs > TC-19 export 5ms
+ ✓ tests/lab.spec.mjs > TC-20 inventory 8ms
+ ✓ tests/lab.spec.mjs > TC-21 bad quantity 13ms
+ ✓ tests/lab.spec.mjs > TC-22 admin review 9ms
+ ✓ tests/lab.spec.mjs > TC-24 invalid login 74ms
+ ✓ tests/lab.spec.mjs > TC-25 inventory add, edit and remove 36ms
+ ✓ tests/lab.spec.mjs > TC-26 declined request visible to owner without reserving units 22ms
+ ✓ tests/lab.spec.mjs > TC-27 officer and adviser review 182ms
+ ✓ tests/lab.spec.mjs > TC-28 announcement and notifications 29ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  11:53:34
+   Duration  1.38s (tests 74%, import 25%, transform 1%)
+
+◇ injected env (6) from .env.test
+▶ Equipment borrowing integration
+  ✔ initial staff account and organization without demo mode (295.4899ms)
+  ✔ views and access controls (169.4649ms)
+  ✔ invalid dates and amounts (138.3255ms)
+  ✔ pending and reserved cancellations (139.752ms)
+Save failed: intentional rollback
+  ✔ second SQL write failure rolls back approval and stock (132.4876ms)
+  ✔ approval, handover, receipt and extension decisions (296.5594ms)
+  ✔ daily overdue reminders (2.3769ms)
+  ✔ inspection, duplicate confirmation, repairs and export (194.5015ms)
+  ✔ one-time password recovery revokes prior sessions (736.4947ms)
+✔ Equipment borrowing integration (2520.2873ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2880.6868

@@ -4,6 +4,13 @@ const db = require('../data/db');
 const { requireLogin, requireRole } = require('../middleware/auth');
 const { missing } = require('../services/validate');
 const { audienceGroup, canView, displayStatus } = require('../services/announcements');
+const {
+  receiveCover,
+  storeCover,
+  removeCover,
+  isStoredCover,
+} = require('../services/images');
+const asyncRoute = require('../services/async-route');
 
 const router = express.Router();
 
@@ -72,6 +79,9 @@ function managementItem(announcement, now) {
     title: String(announcement.title || 'Untitled announcement'),
     message: String(announcement.message || ''),
     audience: String(announcement.audience || 'All members'),
+    coverImage: isStoredCover(announcement.coverImage, 'announcement-covers')
+      ? announcement.coverImage
+      : '',
     createdAt,
     author: (db.byId('users', announcement.authorId) || {}).name || 'Unknown',
     displayStatus: displayStatus(announcement, now),
@@ -117,17 +127,34 @@ router.get('/', requireLogin, (req, res) => {
   }
 
   const q = String(req.query.q || '').trim().toLowerCase();
-  const items = allItems
+  const filter = ['all', 'pinned', 'urgent'].includes(req.query.filter) ? req.query.filter : 'all';
+  const visibleItems = allItems
     .filter((announcement) => canView(announcement, u, now))
     .filter((announcement) => announcement.audience !== 'Officers only'
-      || ['officer', 'adviser'].includes(u.role))
+      || ['officer', 'adviser'].includes(u.role));
+  const stats = {
+    total: visibleItems.length,
+    pinned: visibleItems.filter((announcement) => announcement.pinned).length,
+    urgent: visibleItems.filter((announcement) => announcement.priority === 'urgent').length,
+  };
+  const items = visibleItems
+    .filter((announcement) => filter === 'all'
+      || (filter === 'pinned' ? announcement.pinned : announcement.priority === 'urgent'))
     .filter((announcement) => !q || [
       announcement.title,
       announcement.message,
       announcement.author,
       announcement.audience,
     ].some((value) => String(value || '').toLowerCase().includes(q)));
-  res.render('announcements', { title: 'Announcements', items, q: req.query.q || '', active: 'Announcements' });
+  res.render('announcements', {
+    title: 'Announcements',
+    items,
+    stats,
+    q: req.query.q || '',
+    filter,
+    active: 'Announcements',
+    styles: ['/css/announcement-feed.css'],
+  });
 });
 
 router.post('/', requireRole('officer', 'admin'), (req, res) => {
@@ -150,7 +177,7 @@ router.post('/', requireRole('officer', 'admin'), (req, res) => {
   res.redirect('/announcements');
 });
 
-router.post('/manage', requireRole('admin'), (req, res) => {
+router.post('/manage', requireRole('admin'), receiveCover('/announcements'), asyncRoute(async (req, res) => {
   const gaps = missing(req.body, [['title', 'Title'], ['message', 'Content']]);
   const allowedAudiences = ['All Users', 'Students', 'Faculty'];
   const allowedPriorities = ['normal', 'important', 'urgent'];
@@ -167,21 +194,30 @@ router.post('/manage', requireRole('admin'), (req, res) => {
       : 'Check the audience, priority, publish date, and attachment URL.');
     return res.redirect('/announcements');
   }
-  db.insert('announcements', {
-    orgId: null,
-    title: req.body.title.trim(),
-    message: req.body.message.trim(),
-    audience: req.body.audience,
-    priority: req.body.priority,
-    pinned: req.body.pinned === 'on',
-    status: state,
-    publishAt: publishAt ? publishAt.toISOString() : null,
-    attachmentUrl,
-    authorId: req.user.id,
-  });
+  const coverImage = req.file
+    ? await storeCover(req.file, req.imageExtension, 'announcement-covers')
+    : '';
+  try {
+    db.insert('announcements', {
+      orgId: null,
+      title: req.body.title.trim(),
+      message: req.body.message.trim(),
+      audience: req.body.audience,
+      priority: req.body.priority,
+      pinned: req.body.pinned === 'on',
+      status: state,
+      publishAt: publishAt ? publishAt.toISOString() : null,
+      attachmentUrl,
+      coverImage,
+      authorId: req.user.id,
+    });
+  } catch (error) {
+    if (coverImage) await removeCover(coverImage, 'announcement-covers');
+    throw error;
+  }
   req.flash('success', state === 'live' ? 'Announcement published.' : 'Announcement saved as a draft.');
   res.redirect('/announcements');
-});
+}));
 
 function isSafeUrl(value) {
   try {
@@ -191,7 +227,7 @@ function isSafeUrl(value) {
   }
 }
 
-router.post('/manage/:id', requireRole('admin'), (req, res) => {
+router.post('/manage/:id', requireRole('admin'), receiveCover('/announcements'), asyncRoute(async (req, res) => {
   const announcement = db.byId('announcements', req.params.id);
   if (!announcement) {
     req.flash('error', 'Announcement not found.');
@@ -212,6 +248,9 @@ router.post('/manage/:id', requireRole('admin'), (req, res) => {
       : 'Check the audience, priority, publish date, and attachment URL.');
     return res.redirect('/announcements');
   }
+  const coverImage = req.file
+    ? await storeCover(req.file, req.imageExtension, 'announcement-covers')
+    : announcement.coverImage;
   db.update('announcements', announcement.id, {
     title: req.body.title.trim(),
     message: req.body.message.trim(),
@@ -221,10 +260,14 @@ router.post('/manage/:id', requireRole('admin'), (req, res) => {
     status: state,
     publishAt: publishAt ? publishAt.toISOString() : null,
     attachmentUrl,
+    coverImage,
   });
+  if (req.file && announcement.coverImage) {
+    await removeCover(announcement.coverImage, 'announcement-covers');
+  }
   req.flash('success', state === 'live' ? 'Announcement published.' : 'Announcement saved as a draft.');
   res.redirect('/announcements');
-});
+}));
 
 router.post('/:id/pin', requireRole('admin'), (req, res) => {
   const announcement = db.byId('announcements', req.params.id);
@@ -251,10 +294,19 @@ router.post('/:id/archive', requireRole('admin'), (req, res) => {
 router.get('/:id/edit', requireRole('admin'), (req, res) => {
   const announcement = db.byId('announcements', req.params.id);
   if (!announcement) return res.status(404).render('error', { title: 'Not found', message: 'Announcement not found.' });
-  res.render('announcement-edit', { title: 'Edit announcement', announcement, active: 'Announcements' });
+  res.render('announcement-edit', {
+    title: 'Edit announcement',
+    announcement: {
+      ...announcement,
+      coverImage: isStoredCover(announcement.coverImage, 'announcement-covers')
+        ? announcement.coverImage
+        : '',
+    },
+    active: 'Announcements',
+  });
 });
 
-router.post('/:id/edit', requireRole('admin'), (req, res) => {
+router.post('/:id/edit', requireRole('admin'), receiveCover('/announcements'), asyncRoute(async (req, res) => {
   const announcement = db.byId('announcements', req.params.id);
   if (!announcement) return res.status(404).render('error', { title: 'Not found', message: 'Announcement not found.' });
 
@@ -263,14 +315,21 @@ router.post('/:id/edit', requireRole('admin'), (req, res) => {
     req.flash('error', `Please fill in: ${gaps.join(', ')}.`);
     return res.redirect(`/announcements/${announcement.id}/edit`);
   }
+  const coverImage = req.file
+    ? await storeCover(req.file, req.imageExtension, 'announcement-covers')
+    : announcement.coverImage;
   db.update('announcements', announcement.id, {
     title: req.body.title.trim(),
     message: req.body.message.trim(),
     audience: req.body.audience || 'All members',
+    coverImage,
   });
+  if (req.file && announcement.coverImage) {
+    await removeCover(announcement.coverImage, 'announcement-covers');
+  }
   req.flash('success', 'Announcement updated.');
   res.redirect('/announcements');
-});
+}));
 
 router.get('/:id', requireLogin, (req, res) => {
   const announcement = db.byId('announcements', req.params.id);
@@ -285,13 +344,17 @@ router.get('/:id', requireLogin, (req, res) => {
       contentHtml: formatAnnouncementMessage(announcement.message),
     },
     active: 'Announcements',
+    styles: ['/css/announcement-feed.css'],
   });
 });
 
-router.post('/:id/delete', requireRole('officer', 'admin'), (req, res) => {
+router.post('/:id/delete', requireRole('officer', 'admin'), asyncRoute(async (req, res) => {
   const a = db.byId('announcements', req.params.id);
-  if (a && (req.user.role === 'admin' || a.orgId === req.user.orgId)) db.remove('announcements', a.id);
+  if (a && (req.user.role === 'admin' || a.orgId === req.user.orgId)) {
+    db.remove('announcements', a.id);
+    await removeCover(a.coverImage, 'announcement-covers');
+  }
   res.redirect('/announcements');
-});
+}));
 
 module.exports = router;

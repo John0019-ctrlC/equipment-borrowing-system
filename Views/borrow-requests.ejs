@@ -12,9 +12,36 @@
   <% var requestCards = [
     { key: '', label: 'All Requests', count: stats.total, description: 'Every borrowing request', icon: 'all' },
     { key: 'pending', label: 'Pending', count: stats.pending, description: 'Waiting for review', icon: 'pending' },
+    { key: 'awaiting-handover', label: 'Awaiting Handover', count: stats.awaitingHandover, description: 'Admin to record handover', icon: 'pending' },
+    { key: 'awaiting-receipt', label: 'Awaiting Receipt', count: stats.awaitingReceipt, description: 'Requester to confirm receipt', icon: 'pending' },
+    { key: 'return-pending', label: 'Return Confirmation', count: stats.returnPending, description: 'Admin to confirm returned item', icon: 'approved' },
     { key: 'overdue', label: 'Overdue', count: stats.overdue, description: 'Past their return date', icon: 'overdue' },
     { key: 'approved-today', label: 'Approved Today', count: stats.approvedToday, description: 'Approved on this date', icon: 'approved' }
   ]; %>
+  <% var listTitle = {
+    pending: 'Pending Requests',
+    'awaiting-handover': 'Awaiting Administrator Handover',
+    'awaiting-receipt': 'Awaiting Requester Receipt Confirmation',
+    'return-pending': 'Returns Awaiting Confirmation',
+    overdue: 'Overdue Returns',
+    'approved-today': 'Approved Today'
+  }[status] || 'All Requests'; %>
+  <% var emptyHeading = {
+    pending: 'No pending requests',
+    'awaiting-handover': 'No handovers to record',
+    'awaiting-receipt': 'No receipt confirmations pending',
+    'return-pending': 'No returns awaiting confirmation',
+    overdue: 'No overdue requests',
+    'approved-today': 'No approved requests today'
+  }[status] || 'No borrowing requests yet'; %>
+  <% var emptyMessage = {
+    pending: 'There are no requests waiting for review.',
+    'awaiting-handover': 'Approved requests will appear here until you record the equipment handover.',
+    'awaiting-receipt': 'No requesters are waiting to confirm receipt.',
+    'return-pending': 'No requesters have reported a return that needs your confirmation.',
+    overdue: 'There are no equipment requests past their return date.',
+    'approved-today': 'No borrowing requests have been approved today.'
+  }[status] || 'New borrowing requests will appear here.'; %>
   <nav class="request-summary-cards" aria-label="Filter borrowing requests">
     <% requestCards.forEach(function(card) { %>
       <a class="request-summary-card request-summary-card--<%= card.icon %> <%= status === card.key ? 'is-active' : '' %>"
@@ -43,7 +70,7 @@
   <section class="request-list-panel" aria-labelledby="request-list-title">
     <div class="request-list-panel__header">
       <div>
-        <h2 id="request-list-title"><%= status === 'pending' ? 'Pending Requests' : status === 'overdue' ? 'Overdue Returns' : status === 'approved-today' ? 'Approved Today' : 'All Requests' %></h2>
+        <h2 id="request-list-title"><%= listTitle %></h2>
         <p><%= list.length %> request<%= list.length === 1 ? '' : 's' %><%= q ? ' matching your search' : '' %></p>
       </div>
       <form class="request-search" method="get" action="/borrowing/requests" role="search">
@@ -60,8 +87,8 @@
         <span class="request-empty-state__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M8 4h8l4 4v12H4V4h4Z"></path><path d="M8 4v5h8V4M8 14h8M8 17h5"></path></svg>
         </span>
-        <h3><%= q ? 'No matching requests' : status === 'pending' ? 'No pending requests' : status === 'overdue' ? 'No overdue requests' : status === 'approved-today' ? 'No approved requests today' : 'No borrowing requests yet' %></h3>
-        <p><%= q ? 'Try another search term.' : status === 'pending' ? 'There are no requests waiting for review.' : status === 'overdue' ? 'There are no equipment requests past their return date.' : status === 'approved-today' ? 'No borrowing requests have been approved today.' : 'New borrowing requests will appear here.' %></p>
+        <h3><%= q ? 'No matching requests' : emptyHeading %></h3>
+        <p><%= q ? 'Try another search term.' : emptyMessage %></p>
       </div>
     <% } else { %>
       <div class="request-table-scroll">
@@ -76,7 +103,7 @@
                 <td><%= b.equipment || 'Unknown item' %> × <%= b.quantity %></td>
                 <td><%= b.dateNeeded %></td>
                 <td><%= b.returnDate %></td>
-                <td><span class="request-status request-status--<%= b.status2 %>"><%= b.status2 %></span></td>
+                <td><span class="request-status request-status--<%= b.status2 %>"><%= b.status2.replace(/-/g, ' ') %></span></td>
                 <td>
                   <div class="request-row-actions">
                     <button class="btn btn-sm <%= b.status === 'pending' ? 'btn-primary' : '' %>" type="button"
@@ -85,6 +112,15 @@
                       data-code="<%= b.code %>"
                       data-status="<%= b.status %>"
                       data-display-status="<%= b.status2 %>"
+                      data-handover-required="<%= b.handoverRequired === true %>"
+                      data-handover-at="<%= b.handoverAt || '' %>"
+                      data-handover-by="<%= b.handoverByName || '' %>"
+                      data-received-at="<%= b.receivedAt || '' %>"
+                      data-received-by="<%= b.receivedByName || '' %>"
+                      data-return-reported-at="<%= b.returnReportedAt || '' %>"
+                      data-return-reported-by="<%= b.returnReportedByName || '' %>"
+                      data-return-confirmed-at="<%= b.returnConfirmedAt || '' %>"
+                      data-return-confirmed-by="<%= b.returnConfirmedByName || '' %>"
                       data-borrower="<%= b.borrower || 'Unknown' %>"
                       data-school-id="<%= b.schoolId || 'Not provided' %>"
                       data-course="<%= b.course || 'Not provided' %>"
@@ -134,7 +170,17 @@
       </dl>
       <p class="request-availability" id="request-dialog-availability"></p>
       <p class="request-admin-comment" id="request-dialog-admin-comment" hidden></p>
-      <form class="request-decision-form" id="request-decision-form" method="post">
+      <section class="request-custody" aria-labelledby="request-custody-title">
+        <h3 id="request-custody-title">Handover &amp; return confirmations</h3>
+        <ol>
+          <li><span>Admin recorded handover</span><strong id="request-handover-confirmation">Not recorded</strong></li>
+          <li><span>Requester confirmed receipt</span><strong id="request-receipt-confirmation">Not confirmed</strong></li>
+          <li><span>Requester reported return</span><strong id="request-return-report">Not reported</strong></li>
+          <li><span>Admin confirmed return</span><strong id="request-return-confirmation">Not confirmed</strong></li>
+        </ol>
+      </section>
+      <p class="request-stage-message" id="request-stage-message" role="status"></p>
+      <form class="request-decision-form" id="request-decision-form" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>">
         <label for="request-admin-comment-input">Admin Comments <span>(optional)</span></label>
         <textarea id="request-admin-comment-input" name="comment" rows="3" placeholder="Add your comments..."></textarea>
         <div class="request-detail-dialog__actions">
@@ -142,9 +188,10 @@
           <button class="btn btn-primary" type="submit" name="decision" value="approve">Approve Request</button>
         </div>
       </form>
-      <form class="request-return-form" id="request-return-form" method="post" onsubmit="return confirm('Mark this borrowing request as returned?');">
-        <button class="btn btn-primary" type="submit">Mark as Returned</button>
+      <form class="request-handover-form" id="request-handover-form" method="post" onsubmit="return confirm('Record that this equipment has been handed to the requester?');" hidden><input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="btn btn-primary" type="submit">Confirm handover to requester</button>
       </form>
+      <div id="request-return-form" hidden><a href="/operations#inspection">Inspect return or incident in Operations →</a></div>
     </div>
     <footer class="request-detail-dialog__footer">
       <button class="btn" type="button" data-close-request>Close</button>

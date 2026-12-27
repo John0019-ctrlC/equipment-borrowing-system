@@ -1,0 +1,5 @@
+2026-12-27T08:05:29.303Z 159.0.4402.78
+Sign in with Google http://localhost:3001/login 1440 [ 78, 78, 0, 'visible' ]
+Sign in with Google http://localhost:3001/login 320 [ 78, 78, 0, 'visible' ]
+Sign up with Google http://localhost:3001/signup 1440 [ 78, 78, 0, 'visible' ]
+Sign up with Google http://localhost:3001/signup 320 [ 78, 78, 0, 'visible' ]

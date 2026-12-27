@@ -1,191 +1,178 @@
-// MySQL/MariaDB data layer.
-//
-// Same API the routes always used (all/find/byId/filter/insert/update/remove/nextCode),
-// so no route had to change. Design:
-//   - load()  reads every table from MySQL into memory once at startup.
-//   - reads   are served from memory (fast, synchronous).
-//   - writes  update memory immediately AND are queued to MySQL in order (write-through).
-// MySQL is the permanent store. Memory is only a cache of it.
-require('dotenv').config();
-const mysql = require('mysql2/promise');
-const schema = require('./schema');
+// MySQL-backed collection store. The in-memory API keeps existing route logic
+// synchronous while persisting each collection to the configured database.
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { promisePool } = require('./mysql');
 
-const COLLECTIONS = Object.keys(schema);
-const pool = mysql.createPool({
-  host: process.env.DB_HOST || '127.0.0.1',
-  port: Number(process.env.DB_PORT) || 3306,
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'equipment_borrowing_system_db',
-  waitForConnections: true,
-  connectionLimit: 5,
-  dateStrings: true,     // DATE/TIMESTAMP come back as strings, not JS Date objects
-  decimalNumbers: true,  // DECIMAL columns come back as numbers
-});
-// Keep every connection in UTC so timestamps read/write consistently.
-pool.on('connection', (c) => c.query("SET time_zone = '+00:00'"));
+const LEGACY_FILE = path.join(__dirname, 'store.json');
+const COLLECTIONS = [
+  'orgs',
+  'users',
+  'announcements',
+  'approvals',
+  'equipment',
+  'borrowings',
+  'events',
+  'registrations',
+  'attendance',
+  'reports', 'audit',
+];
 
-let data = {};
-const nextIds = {};
-let chain = Promise.resolve();
-let writeErrors = 0;
+const context = new (require('node:async_hooks').AsyncLocalStorage)();
+let committed = {};
+const data = new Proxy({}, { get: (_, key) => (context.getStore()?.draft || committed)[key],
+  set: (_, key, value) => { (context.getStore()?.draft || committed)[key] = value; return true; } });
+const startup = new Set();
+let queue = Promise.resolve();
 
-// ---------- value conversion (MySQL <-> app) ----------
-const toIso = (v) => (v instanceof Date ? v.toISOString() : new Date(String(v).replace(' ', 'T') + 'Z').toISOString());
-const toSqlTs = (v) => new Date(v).toISOString().slice(0, 19).replace('T', ' ');
-const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1).toLowerCase();
-
-function fromSql(type, v) {
-  if (v === null || v === undefined) return null;
-  switch (type) {
-    case 'id': return String(v);
-    case 'num': return Number(v);
-    case 'bool': return !!Number(v);
-    case 'date': return String(v).slice(0, 10);
-    case 'ts': return toIso(v);
-    case 'enumCap': return String(v).toLowerCase();
-    case 'category': {
-      const c = (data.categories || []).find((x) => x.id === String(v));
-      return c ? c.name : null;
-    }
-    default: return v;
-  }
+async function ensureTable() {
+  await promisePool.execute(`
+    CREATE TABLE IF NOT EXISTS app_state (
+      collection_name VARCHAR(64) NOT NULL PRIMARY KEY,
+      payload LONGTEXT NOT NULL,
+      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+  `);
 }
 
-function toSql(type, v) {
-  if (v === null || v === undefined || v === '') return type === 'str' && v === '' ? '' : null;
-  switch (type) {
-    case 'id': return Number(v);
-    case 'bool': return v ? 1 : 0;
-    case 'ts': return toSqlTs(v);
-    case 'enumCap': return cap(v);
-    case 'category': {
-      const c = data.categories.find((x) => x.name === v);
-      return c ? Number(c.id) : null;
-    }
-    default: return v;
-  }
-}
-
-function rowToRec(def, row) {
-  const rec = { id: String(row[def.pk]) };
-  for (const [field, [col, type]] of Object.entries(def.fields)) rec[field] = fromSql(type, row[col]);
-  return rec;
-}
-
-// Columns/values to write for the given fields of a record.
-function toColumns(def, rec, fieldNames) {
-  const cols = {};
-  for (const f of fieldNames) {
-    if (!def.fields[f]) continue; // cache-only field (e.g. createdAt on categories)
-    const [col, type] = def.fields[f];
-    cols[col] = toSql(type, rec[f]);
-  }
-  if (def.extra) Object.assign(cols, def.extra(rec));
-  return cols;
-}
-
-function ensureCategory(name) {
-  const categoryName = String(name || '').trim();
-  if (!categoryName) return '';
-
-  const existing = data.categories.find((category) => category.name.toLowerCase() === categoryName.toLowerCase());
-  if (existing) return existing.name;
-
-  const def = schema.categories;
-  const rec = { id: String(nextIds.categories++), name: categoryName, createdAt: new Date().toISOString() };
-  data.categories.push(rec);
-  const cols = toColumns(def, rec, ['name']);
-  cols[def.pk] = Number(rec.id);
-  const names = Object.keys(cols);
-  enqueue(
-    `INSERT INTO ${q(def.table)} (${names.map(q).join(', ')}) VALUES (${names.map(() => '?').join(', ')})`,
-    names.map((column) => cols[column])
+async function writeCollection(connection, collection, payload) {
+  await connection.execute(
+    `INSERT INTO app_state (collection_name, payload)
+     VALUES (?, ?)
+     ON DUPLICATE KEY UPDATE payload = VALUES(payload)`,
+    [collection, payload]
   );
-  return rec.name;
 }
 
-// ---------- ordered write queue ----------
-function enqueue(sql, params) {
-  chain = chain
-    .then(() => pool.query(sql, params))
-    .catch((err) => {
-      writeErrors++;
-      console.error('[db] WRITE FAILED:', err.message, '\n  SQL:', sql);
-    });
-}
-
-const q = (id) => `\`${id}\``;
-
-// ---------- public API ----------
 async function load() {
-  data = {};
-  for (const c of COLLECTIONS) {
-    const def = schema[c];
-    const [rows] = await pool.query(`SELECT * FROM ${q(def.table)}`);
-    data[c] = rows.map((r) => rowToRec(def, r));
-    nextIds[c] = rows.reduce((m, r) => Math.max(m, Number(r[def.pk])), 0) + 1;
+  await ensureTable();
+  const [rows] = await promisePool.execute(
+    'SELECT collection_name, payload FROM app_state'
+  );
+
+  if (!rows.length) {
+    const [legacy] = await promisePool.query(
+      "SELECT 1 FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='borrow_requests'");
+    if (legacy.length) throw Error('Legacy tables found. Follow MIGRATION.md before starting BorrowBuddy.');
+  }
+
+  COLLECTIONS.forEach((collection) => {
+    data[collection] = [];
+  });
+
+  rows.forEach((row) => {
+    try {
+      data[row.collection_name] = JSON.parse(row.payload);
+    } catch (error) {
+      throw new Error(`Invalid JSON in MySQL app_state collection "${row.collection_name}".`);
+    }
+  });
+
+  if (rows.length === 0 && process.env.IMPORT_LEGACY === "1" && fs.existsSync(LEGACY_FILE)) {
+    const legacy = JSON.parse(fs.readFileSync(LEGACY_FILE, 'utf8'));
+    COLLECTIONS.forEach((collection) => {
+      data[collection] = Array.isArray(legacy[collection]) ? legacy[collection] : [];
+    });
+    await saveAll();
+    console.log('Imported existing data/store.json into MySQL app_state.');
   }
 }
 
-const flush = () => chain;
-const failures = () => writeErrors;
-const close = async () => { await chain; await pool.end(); };
+function save(collection) {
+  (context.getStore()?.dirty || startup).add(collection);
+}
+
+async function persist(state, names) {
+  if (!names.size) return;
+  const conn = await promisePool.getConnection();
+  try {
+    await conn.beginTransaction();
+    for (const name of names) await writeCollection(conn, name, JSON.stringify(state[name]));
+    await conn.commit();
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally { conn.release(); }
+}
+
+async function flush() {
+  await persist(committed, startup);
+  startup.clear();
+}
+function saveAll() { COLLECTIONS.forEach(save); return flush(); }
+
+// Mutation routes redirect on success. Discard drafts on errors or validation renders.
+// A second writer based on a stale snapshot must retry instead of overwriting stock.
+function unitOfWork(req, res, next) {
+  if (req.method !== 'POST' && req.path !== '/auth/google/callback') return next();
+  const base = committed;
+  const tx = { draft: structuredClone(base), dirty: new Set() };
+  const redirect = res.redirect.bind(res);
+  const json = res.json.bind(res);
+  res.redirect = (...args) => commitResponse(() => redirect(...args));
+  res.json = body => body?.ok === true && res.statusCode < 400
+    ? commitResponse(() => json(body)) : json(body);
+  function commitResponse(send) {
+    if (!tx.dirty.size) return send();
+    if (req.user?.role === 'admin') {
+      tx.draft.audit.unshift({ at: new Date().toISOString(), actor: req.user.name,
+        actorId: req.user.id, path: req.originalUrl.split('?')[0],
+        decision: ['approve','reject','good','damaged','lost','maintenance','restore'].includes(req.body.decision) ? req.body.decision : '' });
+      tx.draft.audit.length = Math.min(1000, tx.draft.audit.length);
+      tx.dirty.add('audit');
+    }
+    queue = queue.then(async () => {
+      if (base !== committed) throw Object.assign(new Error('Concurrent update'), { conflict: true });
+      await persist(tx.draft, tx.dirty);
+      committed = tx.draft;
+      send();
+    }).catch(err => {
+      console.error('Save failed:', err.message);
+      if (req.session) { delete req.session.flash; delete req.session.activation; delete req.session.userId; }
+      res.status(err.conflict ? 409 : 503).send('Changes were not saved. Sign in again and retry.');
+    });
+  };
+  context.run(tx, next);
+}
+
+const newId = () => crypto.randomBytes(5).toString('hex');
 
 module.exports = {
-  load, flush, failures, close,
-  all: (c) => data[c],
-  find: (c, fn) => data[c].find(fn),
-  byId: (c, id) => data[c].find((r) => r.id === id),
-  filter: (c, fn) => data[c].filter(fn),
-
-  insert(c, obj) {
-    const def = schema[c];
-    if (c === 'equipment') obj = { ...obj, category: ensureCategory(obj.category) };
-    const rec = { id: String(nextIds[c]++), createdAt: new Date().toISOString(), ...obj };
-    data[c].push(rec);
-    const cols = toColumns(def, rec, Object.keys(rec).filter((k) => k !== 'id'));
-    cols[def.pk] = Number(rec.id);
-    const names = Object.keys(cols);
-    enqueue(
-      `INSERT INTO ${q(def.table)} (${names.map(q).join(', ')}) VALUES (${names.map(() => '?').join(', ')})`,
-      names.map((n) => cols[n])
-    );
-    return rec;
+  load, unitOfWork,
+  save() {
+    return saveAll();
   },
-
-  update(c, id, patch) {
-    const def = schema[c];
-    const rec = data[c].find((r) => r.id === id);
-    if (!rec) return null;
-    if (c === 'equipment' && Object.prototype.hasOwnProperty.call(patch, 'category')) {
-      patch = { ...patch, category: ensureCategory(patch.category) };
-    }
-    Object.assign(rec, patch, { updatedAt: new Date().toISOString() });
-    const cols = toColumns(def, rec, [...Object.keys(patch), 'updatedAt']);
-    const names = Object.keys(cols);
-    enqueue(
-      `UPDATE ${q(def.table)} SET ${names.map((n) => `${q(n)} = ?`).join(', ')} WHERE ${q(def.pk)} = ?`,
-      [...names.map((n) => cols[n]), Number(id)]
-    );
-    return rec;
+  saveAll,
+  flush,
+  all: (collection) => data[collection],
+  find: (collection, predicate) => data[collection].find(predicate),
+  byId: (collection, id) => data[collection].find((record) => record.id === id),
+  filter: (collection, predicate) => data[collection].filter(predicate),
+  insert(collection, values) {
+    const record = { id: newId(), createdAt: new Date().toISOString(), ...values };
+    data[collection] = data[collection] || [];
+    data[collection].push(record);
+    save(collection);
+    return record;
   },
-
-  remove(c, id) {
-    const def = schema[c];
-    const i = data[c].findIndex((r) => r.id === id);
-    if (i === -1) return false;
-    data[c].splice(i, 1);
-    enqueue(`DELETE FROM ${q(def.table)} WHERE ${q(def.pk)} = ?`, [Number(id)]);
-    // MySQL cascades deletes; mirror that in the cache so both stay identical.
-    for (const [child, field] of def.cascade || []) data[child] = data[child].filter((r) => r[field] !== id);
+  update(collection, id, patch) {
+    const record = data[collection].find((item) => item.id === id);
+    if (!record) return null;
+    Object.assign(record, patch, { updatedAt: new Date().toISOString() });
+    save(collection);
+    return record;
+  },
+  remove(collection, id) {
+    const index = data[collection].findIndex((record) => record.id === id);
+    if (index === -1) return false;
+    data[collection].splice(index, 1);
+    save(collection);
     return true;
   },
-
-  // Next unused code like BR-0007. Uses the highest existing number (not the row count),
-  // so codes are never reused even after rows are deleted.
-  nextCode(c, prefix, field = 'code') {
-    const max = data[c].reduce((m, r) => Math.max(m, parseInt(String(r[field] || '').split('-')[1], 10) || 0), 0);
-    return `${prefix}-${String(max + 1).padStart(4, '0')}`;
+  nextCode(collection, prefix) {
+    const number = data[collection].length + 1;
+    return `${prefix}-${String(number).padStart(4, '0')}`;
   },
 };

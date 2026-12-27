@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %> · CCS OrgHub</title>
+  <title><%= title %> · BorrowBuddy</title>
   <script>
     try {
       const savedMode = localStorage.getItem('theme-mode');
@@ -23,6 +23,7 @@
   <% if (typeof styles !== 'undefined') { styles.forEach(function(style) { %>
     <link rel="stylesheet" href="<%= style %>">
   <% }); } %>
+  <link rel="stylesheet" href="/css/layout.css">
 </head>
 <body class="<%= user && user.role === 'member' ? 'theme-light' : 'theme-dark' %>">
 <script>
@@ -32,10 +33,11 @@
 </script>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="shell">
+  <% if (user) { %>
   <aside class="sidebar" aria-label="Main navigation">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">◈</span>
-      <span class="brand-name">CCS OrgHub<small>Student Organization Management</small></span>
+      <span class="brand-name">BorrowBuddy<small>Equipment borrowing</small></span>
       <button class="sidebar-toggle" type="button" aria-label="Collapse navigation" aria-expanded="true" aria-controls="primary-navigation" title="Collapse navigation">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M4 6h16M4 12h16M4 18h16"></path>
@@ -54,15 +56,15 @@
                 <path d="M4 14V9a1 1 0 0 1 1-1h3l9-4v14l-9-4H5a1 1 0 0 1-1-1Z"></path><path d="m8 14 2 6h4l-2.5-5.3M20 9a4 4 0 0 1 0 5"></path>
               <% } else if (item.label === 'Events') { %>
                 <rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"></path>
-              <% } else if (item.label === 'Members') { %>
-                <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
               <% } else if (item.label === 'Reports') { %>
                 <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>
-              <% } else if (item.label === 'Approvals') { %>
-                <circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path>
               <% } else if (item.label === 'Compliance') { %>
                 <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path>
-              <% } else if (item.label === 'Equipments' || item.label === 'Equipments Inventory') { %>
+              <% } else if (item.label === 'Members') { %>
+                <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+              <% } else if (item.label === 'Approvals') { %>
+                <circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path>
+              <% } else if (item.label === 'Equipment' || item.label === 'Equipment Inventory') { %>
                 <path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5M12 8v5"></path>
               <% } else if (item.label === 'My Borrowings' || item.label === 'Borrowing Request' || item.label === 'Borrowing Records') { %>
                 <path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M8 11h8M8 15h8"></path>
@@ -81,7 +83,7 @@
         <span class="user-meta"><strong><%= user.name %></strong><small><%= user.role %></small></span>
         <svg class="user-account-chevron" aria-hidden="true" viewBox="0 0 20 20"><path d="m5 7 5 5 5-5"></path></svg>
       </button>
-      <form class="account-logout" id="account-logout" method="post" action="/logout" hidden>
+      <form class="account-logout" id="account-logout" method="post" action="/logout" hidden><input type="hidden" name="_csrf" value="<%= csrf %>">
         <button class="account-logout__button" type="submit">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3"></path><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path></svg>
           <span>Log out</span>
@@ -89,10 +91,52 @@
       </form>
     </div>
   </aside>
-  <div class="content">
+  <% } %>
+  <div class="content <%= user ? '' : 'content-public' %>">
     <header class="topbar">
       <div class="topbar-actions">
-        <span class="bell" aria-label="Notifications">🔔</span>
+        <% if (user) { %>
+          <div class="notification-menu" data-notification-menu>
+            <button class="notification-toggle" data-notification-toggle type="button" aria-expanded="false" aria-controls="notification-dropdown" aria-label="Notifications<%= unreadNotificationCount ? ', ' + unreadNotificationCount + ' unread' : '' %>" title="Notifications">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                <path d="M10 21h4"></path>
+              </svg>
+              <% if (unreadNotificationCount) { %>
+                <span class="notification-toggle__badge" aria-hidden="true"><%= unreadNotificationCount > 99 ? '99+' : unreadNotificationCount %></span>
+              <% } %>
+            </button>
+            <section class="notification-dropdown" id="notification-dropdown" data-notification-dropdown aria-label="Recent notifications" hidden>
+              <div class="notification-dropdown__header">
+                <div>
+                  <strong>Notifications</strong>
+                  <small>Recent updates for you</small>
+                </div>
+                <% if (unreadNotificationCount) { %><span><%= unreadNotificationCount > 99 ? '99+' : unreadNotificationCount %> unread</span><% } %>
+              </div>
+              <% if (recentNotifications.length) { %>
+                <div class="notification-dropdown__list">
+                  <% recentNotifications.forEach(function(item){ %>
+                    <a class="notification-preview <%= item.isRead ? '' : 'notification-preview--unread' %>" href="<%= item.href %>">
+                      <span class="notification-preview__mark notification-preview__mark--<%= item.type %>" aria-hidden="true">
+                        <%= item.type === 'announcement' ? '✦' : item.type === 'action' ? '!' : '✓' %>
+                      </span>
+                      <span class="notification-preview__content">
+                        <small><%= item.type === 'announcement' ? 'Announcement' : item.type === 'action' ? 'Action needed' : 'Update' %></small>
+                        <strong><%= item.title %></strong>
+                        <span><%= item.message %></span>
+                      </span>
+                      <% if (!item.isRead) { %><span class="notification-preview__unread" aria-label="Unread"></span><% } %>
+                    </a>
+                  <% }) %>
+                </div>
+              <% } else { %>
+                <p class="notification-dropdown__empty">You’re all caught up.</p>
+              <% } %>
+              <a class="notification-dropdown__all" href="/notifications">View all notifications <span aria-hidden="true">→</span></a>
+            </section>
+          </div>
+        <% } %>
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
           <svg class="icon-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
@@ -103,9 +147,9 @@
           </svg>
         </button>
       </div>
-      <a class="help-btn" href="mailto:ccs@cspc.edu.ph">Help &amp; Support</a>
+      <a class="help-btn" href="/help">Help &amp; Support</a>
     </header>
     <main id="main" class="page <%= title === 'Dashboard' ? 'dashboard-page' : '' %>">
       <% if (flash) { %>
-        <div class="flash flash-<%= flash.type %>" role="status"><%= flash.text %></div>
+        <div class="flash flash-<%= flash.type %>" role="status"><%= flash.text %> <% if(flash.loanId){ %><a style="color:inherit;text-decoration:underline;font-weight:600" href="/borrowing/mine/<%= encodeURIComponent(flash.loanId) %>">Track request</a><% } %></div>
       <% } %>

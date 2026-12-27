@@ -1,0 +1,98 @@
+
+> ccs-orghub@1.0.0 test
+> vitest run --reporter=verbose && node --test tests/workflow.test.js
+
+
+ RUN  v5.1.2 <project>
+
+stderr | tests/lab.spec.mjs
+◇ injected env (0) from .env.test
+
+ ✓ tests/lab.spec.mjs > TC-1 purpose 4 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-2 purpose 5 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-3 purpose 255 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-4 purpose 256 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-5 purpose 0 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-6 purpose 1 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-7 purpose 1 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-8 purpose 7 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-9 purpose 7 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-10 purpose 9 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-11 health 6ms
+ ✓ tests/lab.spec.mjs > TC-12 valid submission 10ms
+ ✓ tests/lab.spec.mjs > TC-13 invalid retained 10ms
+ ✓ tests/lab.spec.mjs > TC-14 anonymous 3ms
+ ✓ tests/lab.spec.mjs > TC-15 other student 3ms
+ ✓ tests/lab.spec.mjs > TC-16 admin only 5ms
+ ✓ tests/lab.spec.mjs > TC-17 own record 4ms
+ ✓ tests/lab.spec.mjs > TC-18 missing token 3ms
+ ✓ tests/lab.spec.mjs > TC-19 export 3ms
+ ✓ tests/lab.spec.mjs > TC-20 inventory 6ms
+ ✓ tests/lab.spec.mjs > TC-21 bad quantity 8ms
+ ✓ tests/lab.spec.mjs > TC-22 admin review 6ms
+ ✓ tests/lab.spec.mjs > TC-24 invalid login 63ms
+ ✓ tests/lab.spec.mjs > TC-25 inventory add, edit and remove 29ms
+ ✓ tests/lab.spec.mjs > TC-26 declined request visible to owner without reserving units 18ms
+ ✓ tests/lab.spec.mjs > TC-27 officer and adviser review 138ms
+ ✓ tests/lab.spec.mjs > TC-28 announcement and notifications 20ms
+ ✓ tests/lab.spec.mjs > TC-30 Google sign-in starts locally and cancellation returns to login 11ms
+ ✓ tests/lab.spec.mjs > TC-31 rejected CAPTCHA on /login 11ms
+ ✓ tests/lab.spec.mjs > TC-32 rejected CAPTCHA on /signup 9ms
+ ✓ tests/lab.spec.mjs > TC-33 signup password boundary 7 8ms
+ ✓ tests/lab.spec.mjs > TC-34 signup password boundary 8 65ms
+ ✓ tests/lab.spec.mjs > TC-35 signup password boundary 72 64ms
+ ✓ tests/lab.spec.mjs > TC-36 signup password boundary 73 6ms
+ ✓ tests/lab.spec.mjs > GitHub integration: events, QR, attendance persistence, reports and compliance 248ms
+stderr | tests/lab.spec.mjs > legacy relational copy previews safely, preserves IDs and refuses overwrite
+◇ injected env (0) from .env
+
+ ✓ tests/lab.spec.mjs > legacy relational copy previews safely, preserves IDs and refuses overwrite 39ms
+
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
+   Start at  16:19:31
+   Duration  1.57s (tests 80%, import 18%, transform 2%)
+
+◇ injected env (0) from .env.test
+▶ Equipment borrowing integration
+  ✔ initial staff account and organization without demo mode (223.6296ms)
+  ✔ views and access controls (176.4664ms)
+  ✔ invalid dates and amounts (105.727ms)
+  ✔ pending and reserved cancellations (139.9857ms)
+Save failed: intentional rollback
+  ✔ second SQL write failure rolls back approval and stock (120.938ms)
+  ✔ approval, handover, receipt and extension decisions (257.5669ms)
+  ✔ daily overdue reminders (2.5829ms)
+  ✔ inspection, duplicate confirmation, repairs and export (238.3367ms)
+  ✔ one-time password recovery revokes prior sessions (594.904ms)
+✔ Equipment borrowing integration (2196.9033ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2473.0426
+
+◇ injected env (0) from .env
+CCS OrgHub running on http://localhost:33551
+MySQL database: equipment_test_2fc6632e59
+PASS admin navigation, shortcuts, theme, sidebar, alerts
+PASS student navigation, shortcuts, theme, sidebar, alerts
+PASS officer navigation, shortcuts, theme, sidebar, alerts
+PASS adviser navigation, shortcuts, theme, sidebar, alerts
+PASS inventory add, close, cancel, edit, save, remove
+PASS admin member management
+PASS officer member management
+PASS admin announcements draft, format, edit, publish, pin, archive, delete
+PASS officer bulletin and student feed
+PASS officer submits, adviser approved
+PASS officer submits, adviser rejected
+PASS officer borrowing and cancellation
+PASS student rejection and reason
+PASS approved cancellation and status dialog
+PASS approval, handover, receipt, extensions, return and records
+PASS maintenance, restore, CSV and print action
+PASS admin code and student password reset
+No browser exceptions or failed page requests
