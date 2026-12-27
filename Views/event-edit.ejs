@@ -2,7 +2,7 @@
 <p class="crumb"><a href="/events">Events</a> &gt; Modify event</p>
 <h1>Modify event</h1>
 <section class="card edit-form-card">
-  <form method="post" action="/events/<%= event.id %>/edit" class="grid-form">
+  <form method="post" action="/events/<%= event.id %>/edit" class="grid-form"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <div><label for="event-title">Event name</label><input id="event-title" name="title" value="<%= event.title %>" required></div>
     <div><label for="event-date">Date</label><input id="event-date" name="date" type="date" value="<%= event.date %>" required></div>
     <div><label for="event-time">Time</label><input id="event-time" name="time" type="time" value="<%= event.time %>" required></div>

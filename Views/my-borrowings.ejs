@@ -81,7 +81,7 @@
                   Extension Pending
                 </span>
               <% } else { %>
-                <form method="post" action="/borrowing/<%= b.id %>/extension">
+                <form method="post" action="/borrowing/<%= b.id %>/extension"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <button class="my-borrowing-extension" type="submit">Request Extension</button>
                 </form>
               <% } %>

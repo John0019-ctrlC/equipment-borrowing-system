@@ -11,7 +11,7 @@
 
 <% if (error) { %><div class="flash flash-error" role="alert"><%= error %></div><% } %>
 
-<form method="post" action="/borrowing/new/<%= item.id %>" class="card grid-form">
+<form method="post" action="/borrowing/new/<%= item.id %>" class="card grid-form"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
   <div class="full"><h3>Borrowing Details</h3></div>
   <div><label>Borrower Name</label><input value="<%= user.name %>" disabled></div>
   <div><label>Student ID</label><input value="<%= user.schoolId %>" disabled></div>

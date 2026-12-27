@@ -10,7 +10,7 @@
   <% if (user.role === 'admin') { %>
     <div class="actions">
       <a class="btn" href="/announcements/<%= announcement.id %>/edit">Modify</a>
-      <form method="post" action="/announcements/<%= announcement.id %>/delete" class="inline" onsubmit="return confirm('Delete this announcement?');"><button class="btn btn-danger" type="submit">Delete</button></form>
+      <form method="post" action="/announcements/<%= announcement.id %>/delete" class="inline" onsubmit="return confirm('Delete this announcement?');"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-danger" type="submit">Delete</button></form>
     </div>
   <% } %>
 </article>

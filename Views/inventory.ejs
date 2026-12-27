@@ -56,7 +56,7 @@
           <% items.forEach(function(i) { %>
             <tr>
               <td>
-                <form id="edit-<%= i.id %>" method="post" action="/equipment/<%= i.id %>/edit" class="inventory-edit-form"></form>
+                <form id="edit-<%= i.id %>" method="post" action="/equipment/<%= i.id %>/edit" class="inventory-edit-form"><input type="hidden" name="_csrf" value="<%= csrfToken %>"></form>
                 <input form="edit-<%= i.id %>" name="name" value="<%= i.name %>" aria-label="Item name" disabled required>
               </td>
               <td><input form="edit-<%= i.id %>" name="category" value="<%= i.category %>" aria-label="Category" disabled required></td>
@@ -67,7 +67,7 @@
                   <button class="btn btn-sm" type="button" data-edit-equipment="<%= i.id %>">Edit</button>
                   <button class="btn btn-primary btn-sm" type="submit" form="edit-<%= i.id %>" data-save-equipment="<%= i.id %>" hidden>Save</button>
                   <button class="btn btn-sm" type="button" data-cancel-equipment="<%= i.id %>" hidden>Cancel</button>
-                  <form method="post" action="/equipment/<%= i.id %>/delete" class="inline" onsubmit="return confirm('Delete this item?')"><button class="btn btn-danger btn-sm" type="submit">Delete</button></form>
+                  <form method="post" action="/equipment/<%= i.id %>/delete" class="inline" onsubmit="return confirm('Delete this item?')"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-danger btn-sm" type="submit">Delete</button></form>
                 </div>
               </td>
             </tr>
@@ -79,7 +79,7 @@
 </section>
 
 <dialog id="add-dialog" class="inventory-dialog">
-  <form method="post" action="/equipment" class="inventory-dialog__form">
+  <form method="post" action="/equipment" class="inventory-dialog__form"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <header class="inventory-dialog__header">
       <div><p class="inventory-eyebrow">NEW INVENTORY ITEM</p><h2>Add New Equipment</h2></div>
       <button class="inventory-dialog__close" type="button" id="close-add" aria-label="Close">×</button>

@@ -12,7 +12,7 @@
     <h1>Create your account</h1>
     <p class="muted">We only ask for what the organization needs.</p>
     <% if (error) { %><div class="error" role="alert"><%= error %></div><% } %>
-    <form method="post" action="/signup">
+    <form method="post" action="/signup"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <label for="name">Full name</label>
       <input id="name" name="name" value="<%= form.name || '' %>" required>
       <div class="row">

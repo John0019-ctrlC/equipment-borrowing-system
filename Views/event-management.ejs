@@ -97,7 +97,7 @@
                     data-description="<%= event.description || '' %>">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg>
                   </button>
-                  <form method="post" action="/events/<%= event.id %>/delete" onsubmit="return confirm('Delete this event? Its registrations and attendance records will also be removed.');">
+                  <form method="post" action="/events/<%= event.id %>/delete" onsubmit="return confirm('Delete this event? Its registrations and attendance records will also be removed.');"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <button class="event-icon-button event-icon-button--delete" type="submit" title="Delete event" aria-label="Delete <%= event.title %>">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg>
                     </button>
@@ -113,7 +113,7 @@
 </section>
 
 <dialog class="event-dialog" id="event-editor" aria-labelledby="event-editor-title">
-  <form class="event-editor-form" method="post" action="/events" id="event-form">
+  <form class="event-editor-form" method="post" action="/events" id="event-form"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <header class="event-dialog__header">
       <div>
         <p class="event-eyebrow">EVENT EDITOR</p>

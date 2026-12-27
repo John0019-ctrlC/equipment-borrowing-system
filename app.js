@@ -23,6 +23,7 @@ app.use(
   })
 );
 app.use(attachLocals);
+app.use(require('./middleware/csrf'));
 
 app.use('/', require('./routes/auth'));
 app.use('/', require('./routes/dashboard'));

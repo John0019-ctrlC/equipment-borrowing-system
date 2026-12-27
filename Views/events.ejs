@@ -5,7 +5,7 @@
 <% if (user.role === 'officer' || user.role === 'admin') { %>
 <details class="card">
   <summary><strong>+ Post new event</strong></summary>
-  <form method="post" action="/events" class="grid-form">
+  <form method="post" action="/events" class="grid-form"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <div><label for="event-title">Title</label><input id="event-title" name="title" required></div>
     <div><label for="event-date">Date</label><input id="event-date" name="date" type="date" required></div>
     <div><label for="event-time">Time</label><input id="event-time" name="time" type="time" required></div>
@@ -51,7 +51,7 @@
                 <a class="btn btn-primary btn-sm" href="/events/<%= event.id %>">View</a>
                 <% if (user.role === 'admin') { %>
                   <a class="btn btn-sm" href="/events/<%= event.id %>/edit">Modify</a>
-                  <form method="post" action="/events/<%= event.id %>/delete" class="inline" onsubmit="return confirm('Delete this event? Its registrations and attendance records will also be removed.');">
+                  <form method="post" action="/events/<%= event.id %>/delete" class="inline" onsubmit="return confirm('Delete this event? Its registrations and attendance records will also be removed.');"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <button class="btn btn-danger btn-sm" type="submit">Delete</button>
                   </form>
                 <% } else if (user.role === 'officer') { %>

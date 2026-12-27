@@ -134,7 +134,7 @@
       </dl>
       <p class="request-availability" id="request-dialog-availability"></p>
       <p class="request-admin-comment" id="request-dialog-admin-comment" hidden></p>
-      <form class="request-decision-form" id="request-decision-form" method="post">
+      <form class="request-decision-form" id="request-decision-form" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <label for="request-admin-comment-input">Admin Comments <span>(optional)</span></label>
         <textarea id="request-admin-comment-input" name="comment" rows="3" placeholder="Add your comments..."></textarea>
         <div class="request-detail-dialog__actions">
@@ -142,7 +142,7 @@
           <button class="btn btn-primary" type="submit" name="decision" value="approve">Approve Request</button>
         </div>
       </form>
-      <form class="request-return-form" id="request-return-form" method="post" onsubmit="return confirm('Mark this borrowing request as returned?');">
+      <form class="request-return-form" id="request-return-form" method="post" onsubmit="return confirm('Mark this borrowing request as returned?');"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <button class="btn btn-primary" type="submit">Mark as Returned</button>
       </form>
     </div>
