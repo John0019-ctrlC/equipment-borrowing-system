@@ -63,6 +63,101 @@
   transform: scale(1.15);
 }
 
+.notification-menu { position: relative; }
+
+.notification-toggle {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  transition: background .2s, color .2s, border-color .2s, transform .15s;
+}
+
+.notification-toggle:hover,
+.notification-toggle[aria-expanded="true"] {
+  border-color: var(--active);
+  background: var(--pale);
+  color: var(--active);
+}
+
+.notification-toggle:focus-visible { outline: 3px solid var(--peri); outline-offset: 2px; }
+
+.notification-toggle__badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #d83b48;
+  color: #fff;
+  font-size: .62rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.notification-dropdown {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + .65rem);
+  right: 0;
+  width: min(390px, calc(100vw - 2rem));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--card);
+  box-shadow: 0 18px 48px rgba(11, 31, 64, .2);
+}
+
+.notification-dropdown[hidden] { display: none; }
+.notification-dropdown__header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 1.1rem; border-bottom: 1px solid var(--border); }
+.notification-dropdown__header strong,
+.notification-dropdown__header small { display: block; }
+.notification-dropdown__header strong { color: var(--text); font-size: .9rem; }
+.notification-dropdown__header small { margin-top: .15rem; color: var(--muted); font-size: .7rem; }
+.notification-dropdown__header > span { color: var(--active); font-size: .7rem; font-weight: 700; white-space: nowrap; }
+.notification-dropdown__list { max-height: min(390px, 60vh); overflow-y: auto; }
+
+.notification-preview {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 8px;
+  align-items: center;
+  gap: .7rem;
+  min-width: 0;
+  padding: .8rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  transition: background .15s ease;
+}
+
+.notification-preview:last-child { border-bottom: 0; }
+.notification-preview:hover { background: var(--pale); }
+.notification-preview--unread { background: rgba(37, 99, 235, .045); }
+.notification-preview__mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #e7f0ff; color: #1d5db3; font-weight: 800; }
+.notification-preview__mark--action { background: #fff0d3; color: #9a5b00; }
+.notification-preview__mark--update { background: #e7f7ee; color: #168154; }
+.notification-preview__content { display: flex; min-width: 0; flex-direction: column; gap: .12rem; }
+.notification-preview__content small { color: var(--muted); font-size: .64rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.notification-preview__content strong { overflow: hidden; color: var(--text); font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.notification-preview__content > span { overflow: hidden; color: var(--muted); font-size: .7rem; text-overflow: ellipsis; white-space: nowrap; }
+.notification-preview__unread { width: 7px; height: 7px; border-radius: 50%; background: #2874d0; }
+.notification-dropdown__empty { margin: 0; padding: 1.5rem 1rem; color: var(--muted); font-size: .82rem; text-align: center; }
+.notification-dropdown__all { display: flex; align-items: center; justify-content: space-between; padding: .85rem 1rem; border-top: 1px solid var(--border); color: var(--active); font-size: .78rem; font-weight: 700; text-decoration: none; }
+.notification-dropdown__all:hover { background: var(--pale); }
+
 /* ── Tooltip ── */
 .theme-toggle[title]::after {
   content: none; /* rely on native title for simplicity */
@@ -93,7 +188,7 @@
 
 /* Sidebar dark mode */
 [data-mode] .sidebar {
-  background: #022b6a;
+  background: linear-gradient(180deg, #0d47a1 0%, #1559b4 55%, #1b63c1 100%);
   color: #fff;
   border-right: 0;
 }
@@ -299,36 +394,6 @@
   color: #94a3b8;
 }
 
-/* Event items */
-[data-mode="dark"] .event-item {
-  border-bottom-color: #334155;
-}
-[data-mode="dark"] .event-item:hover {
-  background: #263148;
-}
-[data-mode="dark"] .event-item__date {
-  background: #1a2236;
-  border-color: #334155;
-}
-[data-mode="dark"] .event-item__date--today {
-  background: linear-gradient(135deg, #450a0a, #7f1d1d);
-  border-color: #991b1b;
-}
-[data-mode="dark"] .event-item__date--soon {
-  background: linear-gradient(135deg, #451a03, #78350f);
-  border-color: #92400e;
-}
-[data-mode="dark"] .event-item__date--today .event-item__month { color: #f87171; }
-[data-mode="dark"] .event-item__date--soon .event-item__month  { color: #fbbf24; }
-[data-mode="dark"] .event-item__month { color: #60a5fa; }
-[data-mode="dark"] .event-item__action:hover {
-  background: #334155;
-  color: #60a5fa;
-}
-[data-mode="dark"] .event-item__badge--red   { background: #450a0a; color: #f87171; }
-[data-mode="dark"] .event-item__badge--amber { background: #451a03; color: #fbbf24; }
-[data-mode="dark"] .event-item__badge--blue  { background: #1e3a5f; color: #60a5fa; }
-
 /* Announcement items */
 [data-mode="dark"] .announce-item {
   border-bottom-color: #334155;
@@ -362,3 +427,11 @@
   color: #fbbf24;
   border-color: #fbbf24;
 }
+
+[data-mode="dark"] .notification-toggle { border-color: #475569; color: #94a3b8; }
+[data-mode="dark"] .notification-toggle:hover,
+[data-mode="dark"] .notification-toggle[aria-expanded="true"] { border-color: #60a5fa; background: #263148; color: #93c5fd; }
+[data-mode="dark"] .notification-toggle__badge { border-color: #1e293b; }
+[data-mode="dark"] .notification-preview__mark { background: #1e3a5f; color: #93c5fd; }
+[data-mode="dark"] .notification-preview__mark--action { background: #451a03; color: #fbbf24; }
+[data-mode="dark"] .notification-preview__mark--update { background: #14532d; color: #4ade80; }

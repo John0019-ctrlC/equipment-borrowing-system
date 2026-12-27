@@ -1,0 +1,1 @@
+2026-12-27T13:15:25.627Z | automated | Google URL, callback, school domain and cancelled login checked locally. No Google account used.

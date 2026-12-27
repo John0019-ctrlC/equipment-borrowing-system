@@ -3,19 +3,17 @@
   <header class="catalog-heading">
     <div>
       <p class="catalog-eyebrow">EQUIPMENT CATALOG</p>
-      <h1><%= category || ('Welcome, ' + user.name.split(' ')[0]) %></h1>
-      <p><%= category ? 'Browse equipment available in this category.' : 'Big ideas start with the right equipment. What are you planning?' %></p>
+      <h1><%= category || (availableOnly ? 'Available now' : q ? 'Search results' : 'Browse equipment') %></h1>
     </div>
-    <% if (category) { %><a class="catalog-clear-filter" href="/equipment">Browse all categories <span aria-hidden="true">→</span></a><% } %>
+    <% if (showItems) { %><a class="catalog-clear-filter" href="/equipment">All categories</a><% } %>
   </header>
-
-  <% if (!category) { %>
+  <% if (!showItems) { %>
     <section class="catalog-stats" aria-label="Equipment summary">
       <article class="catalog-stat">
         <span class="catalog-stat__icon catalog-stat__icon--blue" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></svg>
         </span>
-        <span><small>Equipments in our collection</small><strong><%= totals.total %></strong><em>Across <%= counts.length %> categories</em></span>
+        <span><small>Total units</small><strong><%= totals.total %></strong><em>Across <%= counts.length %> categories</em></span>
       </article>
       <article class="catalog-stat">
         <span class="catalog-stat__icon catalog-stat__icon--green" aria-hidden="true">
@@ -27,28 +25,26 @@
         <span class="catalog-stat__icon catalog-stat__icon--purple" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z"></path><path d="m3 8 9 5 9-5m-9 5v8"></path></svg>
         </span>
-        <span><small>Your active borrowing</small><strong><%= totals.activeBorrow %></strong><em>Current items</em></span>
+        <span><small>Your reserved or borrowed units</small><strong><%= totals.activeBorrow %></strong><em>Including returns under review</em></span>
       </article>
     </section>
   <% } %>
 
-  <% if (!category) { %>
-  <section class="catalog-explore" aria-labelledby="catalog-explore-title">
-    <div class="catalog-section-heading">
-      <div>
-        <h2 id="catalog-explore-title"><%= category ? 'Explore other categories' : 'Explore Equipment' %></h2>
-        <p><%= category ? 'Choose another category or browse the complete collection.' : 'Choose a category to find what you need.' %></p>
-      </div>
-    </div>
-
-    <form class="catalog-search" method="get" action="/equipment" role="search">
-      <% if (category) { %><input type="hidden" name="category" value="<%= category %>"><% } %>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
-      <label class="visually-hidden" for="catalog-search-input">Search equipment</label>
-      <input id="catalog-search-input" name="q" value="<%= q %>" placeholder="Search all equipment...">
-      <button class="btn" type="submit">Filter</button>
-    </form>
-
+  <form class="catalog-search" method="get" action="/equipment" role="search">
+    <% if (category) { %><input type="hidden" name="category" value="<%= category %>"><% } %>
+    <% if (availableOnly) { %><input type="hidden" name="available" value="1"><% } %>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+    <label class="visually-hidden" for="catalog-search-input">Search equipment</label>
+    <input id="catalog-search-input" name="q" value="<%= q %>" placeholder="Search <%= category || 'all equipment' %>">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <% const params = new URLSearchParams(); if(category) params.set('category',category); if(q) params.set('q',q); if(!availableOnly) params.set('available','1'); %>
+  <div class="catalog-section-heading catalog-switch">
+    <h2 id="catalog-items-title"><%= showItems ? list.length + (list.length === 1 ? ' result' : ' results') : 'Categories' %></h2>
+    <a class="catalog-clear-filter" href="/equipment?<%= params.toString() %>"><%= availableOnly ? 'Show all stock' : 'Available now' %> →</a>
+  </div>
+  <% if (!showItems) { %>
+  <section class="catalog-explore" aria-labelledby="catalog-items-title">
     <div class="catalog-category-grid">
       <% counts.forEach(function(c, index) { %>
         <a class="catalog-category-card" href="/equipment?category=<%= encodeURIComponent(c.name) %>">
@@ -77,34 +73,24 @@
     </div>
   </section>
   <% } else { %>
-  <form class="catalog-search" method="get" action="/equipment" role="search">
-    <input type="hidden" name="category" value="<%= category %>">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
-    <label class="visually-hidden" for="catalog-search-input">Search equipment in <%= category %></label>
-    <input id="catalog-search-input" name="q" value="<%= q %>" placeholder="Search in <%= category %>...">
-    <button class="btn" type="submit">Filter</button>
-  </form>
-
   <section class="catalog-items" aria-labelledby="catalog-items-title">
-    <div class="catalog-section-heading catalog-items__heading">
-      <div>
-        <h2 id="catalog-items-title">Items in <%= category %></h2>
-        <p><%= list.length %> item<%= list.length === 1 ? '' : 's' %><%= q ? ' matching your search' : '' %></p>
-      </div>
-    </div>
     <% if (!list.length) { %>
-      <p class="catalog-empty">No equipment found in this category<%= q ? ' matching your search' : '' %>.</p>
+      <p class="catalog-empty">No matching equipment. Try a different search or browse all categories.</p>
     <% } else { %>
       <div class="catalog-item-grid">
         <% list.forEach(function(i) { %>
           <article class="catalog-item-card">
             <div class="catalog-item-card__visual" aria-hidden="true">
-              <svg viewBox="0 0 120 84"><path d="m60 12 43 23-43 23-43-23 43-23Z"></path><path d="m17 45 43 23 43-23M17 55l43 23 43-23"></path></svg>
+              <% if (i.coverImage) { %>
+                <img src="<%= i.coverImage %>" alt="" loading="lazy">
+              <% } else { %>
+                <svg viewBox="0 0 120 84"><path d="m60 12 43 23-43 23-43-23 43-23Z"></path><path d="m17 45 43 23 43-23M17 55l43 23 43-23"></path></svg>
+              <% } %>
             </div>
             <div class="catalog-item-card__content">
               <span class="catalog-item-card__category"><%= i.category %></span>
               <h3><%= i.name %></h3>
-              <p><%= i.spec || 'Equipment available for borrowing.' %></p>
+              <p><%= i.spec || i.category %></p>
               <div class="catalog-item-card__footer">
                 <span class="<%= i.available ? 'catalog-available' : 'catalog-unavailable' %>"><%= i.available %> out of <%= i.total %> available</span>
                 <small>Up to <%= i.maxDays %> days</small>
@@ -117,7 +103,7 @@
                 data-available="<%= i.available %>"
                 data-total="<%= i.total %>"
                 data-max-days="<%= i.maxDays %>"
-                <%= i.available ? '' : 'disabled' %>>Borrow item</button>
+                <%= i.available ? '' : 'disabled' %>><%= i.available ? 'Borrow item' : i.maintenance === i.total && i.total > 0 ? 'In maintenance' : 'Unavailable' %></button>
             </div>
           </article>
         <% }); %>
@@ -128,7 +114,7 @@
 </section>
 
 <dialog class="catalog-borrow-dialog" id="catalog-borrow-dialog" aria-labelledby="borrow-dialog-title" <%= borrowItem ? 'data-open-on-load' : '' %>>
-  <form class="catalog-borrow-form" id="catalog-borrow-form" method="post">
+  <form class="catalog-borrow-form" id="catalog-borrow-form" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>">
     <header class="catalog-borrow-dialog__header">
       <div>
         <p class="catalog-eyebrow">EQUIPMENT BORROWING</p>
@@ -163,9 +149,9 @@
               <button type="button" data-quantity-change="1" aria-label="Increase quantity">+</button>
             </div>
           </div>
-          <div><label for="borrow-date-needed">Date Needed</label><input id="borrow-date-needed" name="dateNeeded" type="date" required></div>
-          <div class="catalog-borrow-grid__wide"><label for="borrow-return-date">Expected Date Return</label><input id="borrow-return-date" name="returnDate" type="date" required></div>
-          <div class="catalog-borrow-grid__wide"><label for="borrow-purpose">Purpose of Borrowing</label><textarea id="borrow-purpose" name="purpose" rows="3" required></textarea></div>
+          <div><label for="borrow-date-needed">Pickup date</label><input id="borrow-date-needed" name="dateNeeded" type="date" required></div>
+          <div class="catalog-borrow-grid__wide"><label for="borrow-return-date">Return by</label><input id="borrow-return-date" name="returnDate" type="date" required></div>
+          <div class="catalog-borrow-grid__wide"><label for="borrow-purpose">Purpose (5–255 characters)</label><textarea id="borrow-purpose" name="purpose" minlength="5" maxlength="255" rows="3" required></textarea></div>
           <div class="catalog-borrow-grid__wide"><label for="borrow-notes">Notes <span>(Optional)</span></label><textarea id="borrow-notes" name="notes" rows="2"></textarea></div>
           <label class="catalog-borrow-agreement catalog-borrow-grid__wide"><input type="checkbox" name="agree" value="1" required><span>I acknowledge that I agree to the equipment borrowing rules and regulations.</span></label>
         </div>

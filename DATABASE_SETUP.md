@@ -1,3 +1,5 @@
+> Historical relational setup. For the integrated application use [MIGRATION.md](MIGRATION.md) and [README.md](README.md).
+
 # Connect BorrowBuddy (CCS OrgHub) to MySQL — Step by Step
 
 Every task ends with a **✅ CHECKPOINT**. Do not move on until the checkpoint is true.

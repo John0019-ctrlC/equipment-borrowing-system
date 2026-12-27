@@ -1,0 +1,22 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 136 packages, and audited 137 packages in 2s
+
+28 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   bcrypt@6.0.0 (install: node-gyp-build)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
+Date: Sun, 27 Dec 2026 03:16:32 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok"}

@@ -1,0 +1,21 @@
+Public group repository, main at 3fa5c2eb8f8a92da9cb0b3900374335a8c1d9b84
+9 reachable commits. git log -p, case-insensitive password|secret|token|api[_-]?key, added and removed lines. Values withheld.
+The local package has not been merged. Review the legacy session fallback in app.js, example configuration, database setup and seeded accounts before release. Never reuse demo credentials. Actual credential use is unknown. Review and rotate any real historical credentials with the account owners. Repeat after merging. This pattern scan cannot certify absence of secrets.
+
+File | matched lines
+Views/signup.ejs | 26
+Views/login.ejs | 15
+DATABASE_SETUP.md | 10
+services/qr.js | 9
+routes/attendance.js | 7
+routes/auth.js | 5
+Public/js/scan.js | 5
+README.md | 4
+.env.example | 2
+routes/members.js | 2
+data/seed.js | 2
+database/01_equipment_borrowing_system_db.sql | 2
+app.js | 1
+data/db.js | 1
+data/schema.js | 1
+scripts/db-check.js | 1

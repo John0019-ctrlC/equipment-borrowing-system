@@ -22,13 +22,13 @@ function logFor(eventId) {
 }
 
 // Member's own QR for an event (they must be registered).
-router.get('/my-qr/:eventId', requireLogin, async (req, res) => {
+router.get('/my-qr/:eventId', requireLogin, require('../services/async-route')(async (req, res) => {
   const event = db.byId('events', req.params.eventId);
   const reg = db.find('registrations', (r) => r.eventId === req.params.eventId && r.userId === req.user.id);
   if (!event || !reg) return res.status(404).render('error', { title: 'Not found', message: 'Register for the event first.' });
   const token = makeToken(event.id, req.user.id);
   res.render('my-qr', { title: 'My QR', event, token, qr: await toDataUrl(token), active: 'Events' });
-});
+}));
 
 // Officer scanner + live log
 router.get('/:eventId', requireRole('officer', 'admin'), (req, res) => {

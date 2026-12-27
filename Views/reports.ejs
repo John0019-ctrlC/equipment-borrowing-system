@@ -8,7 +8,7 @@
   <% if (!reportable.length) { %>
     <p class="muted">No completed events are waiting for a report. Mark an event as completed first.</p>
   <% } else { %>
-  <form method="post" action="/reports">
+  <form method="post" action="/reports"><input type="hidden" name="_csrf" value="<%= csrf %>">
     <label for="eventId">Event</label>
     <select id="eventId" name="eventId" required>
       <% reportable.forEach(function(e){ %><option value="<%= e.id %>"><%= e.title %> (<%= e.date %>)</option><% }) %>

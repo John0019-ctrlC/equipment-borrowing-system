@@ -1,0 +1,56 @@
+
+ RUN  v5.1.2 <home>/APP DEV/extracted/equipment_borrowing_system/.lab-copy-uYybXU
+
+ ✓ tests/lab.spec.mjs > TC-1 purpose 4 chars 2ms
+ ✓ tests/lab.spec.mjs > TC-2 purpose 5 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-3 purpose 255 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-4 purpose 256 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-5 purpose 0 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-6 purpose 1 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-7 purpose 1 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-8 purpose 7 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-9 purpose 7 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-10 purpose 9 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-11 health 4ms
+ ✓ tests/lab.spec.mjs > TC-12 valid submission 14ms
+ ✓ tests/lab.spec.mjs > TC-13 invalid retained 11ms
+ ✓ tests/lab.spec.mjs > TC-14 anonymous 4ms
+ × tests/lab.spec.mjs > TC-15 other student 12ms
+   → expected 200 to be 404 // Object.is equality
+ ✓ tests/lab.spec.mjs > TC-16 admin only 8ms
+ ✓ tests/lab.spec.mjs > TC-17 own record 6ms
+ ✓ tests/lab.spec.mjs > TC-18 missing token 4ms
+ ✓ tests/lab.spec.mjs > TC-19 export 5ms
+ ✓ tests/lab.spec.mjs > TC-20 inventory 8ms
+ ✓ tests/lab.spec.mjs > TC-21 bad quantity 10ms
+ ✓ tests/lab.spec.mjs > TC-22 admin review 8ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  11:15:22
+   Duration  1.03s (tests 63%, import 35%, transform 1%)
+
+stderr | tests/lab.spec.mjs
+◇ injected env (0) from .env.test
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/lab.spec.mjs > TC-15 other student
+AssertionError: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/lab.spec.mjs:43:77
+     41| const form=purpose=>({quantity:'1',dateNeeded:todayStr(),returnDate:to…
+     42| function check(n,title,run,status,match){
+     43|  test('TC-'+n+' '+title,async()=>{const res=await run(); expect(res.st…
+       |                                                                             ^
+     44|  const result=res.headers.location||res.text;
+     45|  if(match) expect(result).toContain(match);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

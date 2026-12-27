@@ -1,0 +1,50 @@
+<%- include('partials/head', { title: title }) %>
+<div class="content-page-header">
+  <div>
+    <p class="content-page-kicker">Your workspace</p>
+    <h1>Notifications</h1>
+    <p class="muted">Announcements and updates that may need your attention.</p>
+  </div>
+  <% if (unreadCount) { %>
+    <form method="post" action="/notifications/read-all"><input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn" type="submit">Mark all as read</button>
+    </form>
+  <% } %>
+</div>
+
+<section class="content-panel notification-panel" aria-label="Your notifications">
+  <% if (!items.length) { %>
+    <div class="content-empty">
+      <span class="content-empty__icon" aria-hidden="true">✓</span>
+      <h2>You’re all caught up</h2>
+      <p>New announcements and updates will appear here.</p>
+    </div>
+  <% } else { %>
+    <div class="notification-list">
+      <% items.forEach(function(item){ %>
+        <article class="notification-item <%= item.isRead ? 'notification-item--read' : '' %>">
+          <span class="notification-item__icon notification-item__icon--<%= item.type %>" aria-hidden="true">
+            <%= item.type === 'announcement' ? '✦' : item.type === 'action' ? '!' : '✓' %>
+          </span>
+          <div class="notification-item__content">
+            <span class="notification-item__type"><%= item.type === 'announcement' ? 'Announcement' : item.type === 'action' ? 'Action needed' : 'Update' %></span>
+            <h2><a href="<%= item.href %>"><%= item.title %></a></h2>
+            <p><%= item.message %></p>
+            <time datetime="<%= item.createdAt %>"><%= item.createdAt ? new Date(item.createdAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : 'Recently' %></time>
+          </div>
+          <div class="notification-item__action">
+            <% if (item.isRead) { %>
+              <span class="notification-read-label">Read</span>
+            <% } else { %>
+              <form method="post" action="/notifications/read"><input type="hidden" name="_csrf" value="<%= csrf %>">
+                <input type="hidden" name="notificationId" value="<%= item.id %>">
+                <button class="notification-mark-read" type="submit">Mark read</button>
+              </form>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+<%- include('partials/foot') %>

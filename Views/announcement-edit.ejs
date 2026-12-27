@@ -2,7 +2,7 @@
 <p class="crumb"><a href="/announcements">Announcements</a> &gt; Modify announcement</p>
 <h1>Modify announcement</h1>
 <section class="card edit-form-card">
-  <form method="post" action="/announcements/<%= announcement.id %>/edit">
+  <form method="post" action="/announcements/<%= announcement.id %>/edit" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<%= csrf %>">
     <label for="announcement-title">Title</label>
     <input id="announcement-title" name="title" value="<%= announcement.title %>" required>
     <label for="announcement-message">Message</label>
@@ -13,6 +13,9 @@
         <option value="<%= audience[0] %>" <%= (announcement.audience || 'All members') === audience[0] ? 'selected' : '' %>><%= audience[1] %></option>
       <% }) %>
     </select>
+    <label for="announcement-cover-image">Cover photo (optional; JPEG, PNG, or WebP, up to 5 MB)</label>
+    <input id="announcement-cover-image" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp">
+    <% if (announcement.coverImage) { %><p><img src="<%= announcement.coverImage %>" alt="Current announcement cover" width="220"></p><% } %>
     <div class="actions"><button class="btn btn-primary" type="submit">Save changes</button><a class="btn" href="/announcements">Cancel</a></div>
   </form>
 </section>

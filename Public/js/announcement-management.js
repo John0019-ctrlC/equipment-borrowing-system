@@ -10,12 +10,16 @@
   const priorityInput = document.getElementById('announcement-priority');
   const publishAtInput = document.getElementById('announcement-publish-at');
   const attachmentInput = document.getElementById('announcement-attachment');
+  const coverImageInput = document.getElementById('announcement-cover-image');
+  const coverImagePreview = document.getElementById('announcement-cover-preview');
   const pinnedInput = form.elements.pinned;
 
   function resetEditor() {
     form.reset();
     form.action = '/announcements/manage';
     title.textContent = 'Create announcement';
+    coverImagePreview.hidden = true;
+    coverImagePreview.removeAttribute('src');
   }
 
   function toLocalDateTime(value) {
@@ -43,10 +47,21 @@
       priorityInput.value = button.dataset.priority || 'normal';
       publishAtInput.value = toLocalDateTime(button.dataset.publishAt);
       attachmentInput.value = button.dataset.attachmentUrl || '';
+      if (button.dataset.coverImage) {
+        coverImagePreview.src = button.dataset.coverImage;
+        coverImagePreview.hidden = false;
+      }
       pinnedInput.checked = button.dataset.pinned === 'true';
       dialog.showModal();
       titleInput.focus();
     });
+  });
+
+  coverImageInput.addEventListener('change', function () {
+    const file = coverImageInput.files && coverImageInput.files[0];
+    if (!file) return;
+    coverImagePreview.src = URL.createObjectURL(file);
+    coverImagePreview.hidden = false;
   });
 
   document.querySelectorAll('[data-close-announcement]').forEach(function (button) {

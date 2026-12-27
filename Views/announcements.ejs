@@ -1,62 +1,155 @@
-<%- include('partials/head', { title: title }) %>
-<h1>Announcements</h1>
-<p class="muted">Browse the latest updates and notices.</p>
+<%- include('partials/head', { title: title, styles: styles }) %>
+<section class="announcement-feed">
+  <header class="announcement-feed__header">
+    <div>
+      <p class="announcement-feed__eyebrow"><span aria-hidden="true">✦</span> CCS COMMUNITY BULLETIN</p>
+      <h1>Stay in the loop.</h1>
+      <p>Notices, reminders, and updates from your organization, all in one place.</p>
+    </div>
+    <% if (user.role === 'officer' || user.role === 'admin') { %>
+      <a class="announcement-feed__compose" href="#post-announcement" data-open-announcement-form>Post an update <span aria-hidden="true">+</span></a>
+    <% } %>
+  </header>
 
-<% if (user.role === 'officer' || user.role === 'admin') { %>
-<details class="card">
-  <summary><strong>+ Post new announcement</strong></summary>
-  <form method="post" action="/announcements">
-    <label for="announcement-title">Title</label>
-    <input id="announcement-title" name="title" required>
-    <label for="announcement-message">Message</label>
-    <textarea id="announcement-message" name="message" rows="4" placeholder="Write your announcement" required></textarea>
-    <label for="announcement-audience">Audience</label>
-    <select id="announcement-audience" name="audience">
-      <option>All members</option>
-      <option>Officers only</option>
-    </select>
-    <div class="actions"><button class="btn btn-primary" type="submit">Post announcement</button></div>
-  </form>
-</details>
-<% } %>
+  <% if (user.role === 'officer' || user.role === 'admin') { %>
+    <details class="announcement-compose" id="post-announcement">
+      <summary><span class="announcement-compose__icon" aria-hidden="true">+</span><span><strong>Share an announcement</strong><small>Post a notice for your organization.</small></span></summary>
+      <form method="post" action="/announcements"><input type="hidden" name="_csrf" value="<%= csrf %>">
+        <label for="announcement-title">Title</label>
+        <input id="announcement-title" name="title" maxlength="160" placeholder="Enter a clear title" required>
+        <label for="announcement-message">Message</label>
+        <textarea id="announcement-message" name="message" rows="4" placeholder="Write the announcement..." required></textarea>
+        <label for="announcement-audience">Audience</label>
+        <select id="announcement-audience" name="audience">
+          <option>All members</option>
+          <option>Officers only</option>
+        </select>
+        <div class="announcement-compose__actions"><button class="btn btn-primary" type="submit">Publish announcement</button></div>
+      </form>
+    </details>
+  <% } %>
 
-<section class="card table-card">
-  <h2 class="table-card__title">Announcements Overview</h2>
-  <form class="table-search" method="get" action="/announcements">
-    <label class="visually-hidden" for="announcement-search">Search announcements</label>
-    <input id="announcement-search" name="q" type="search" value="<%= q %>" placeholder="Search announcements by title, message, author, or audience">
-    <button class="btn" type="submit">Search</button>
-  </form>
-  <div class="table-scroll">
-    <table class="table overview-table">
-      <thead><tr><th>Announcement</th><th>Date Posted</th><th>Audience</th><th>Status</th><th>Action</th></tr></thead>
-      <tbody>
-        <% if (!items.length) { %>
-          <tr><td colspan="5" class="table-empty">No announcements found.</td></tr>
-        <% } %>
-        <% items.forEach(function(item){ %>
-          <tr>
-            <td><strong><%= item.title %></strong><small><%= item.message.length > 100 ? item.message.slice(0, 100) + '…' : item.message %></small></td>
-            <td><%= item.createdAt.slice(0, 10) %></td>
-            <td><%= item.audience || 'All members' %></td>
-            <td><span class="badge badge-approved"><%= item.displayStatus || 'Live' %></span></td>
-            <td>
-              <div class="table-actions">
-                <a class="btn btn-primary btn-sm" href="/announcements/<%= item.id %>">View</a>
-                <% if (user.role === 'admin') { %>
-                  <a class="btn btn-sm" href="/announcements/<%= item.id %>/edit">Modify</a>
-                <% } %>
-                <% if (user.role === 'admin' || user.role === 'officer') { %>
-                  <form method="post" action="/announcements/<%= item.id %>/delete" class="inline" onsubmit="return confirm('Delete this announcement?');">
-                    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
-                  </form>
-                <% } %>
+  <section class="announcement-feed__summary" aria-label="Announcement summary">
+    <article class="bulletin-stat">
+      <span class="bulletin-stat__icon bulletin-stat__icon--blue" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+      </span>
+      <span class="bulletin-stat__copy"><small>ON THE BOARD</small><strong><%= stats.total %><span> update<%= stats.total === 1 ? '' : 's' %></span></strong></span>
+    </article>
+    <article class="bulletin-stat">
+      <span class="bulletin-stat__icon bulletin-stat__icon--gold" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3 14.8 9.2 21.5 10 16.5 14.5 17.8 21 12 17.6 6.2 21 7.5 14.5 2.5 10 9.2 9.2 12 3Z"></path></svg>
+      </span>
+      <span class="bulletin-stat__copy"><small>WORTH A SECOND LOOK</small><strong><%= stats.pinned %><span> pinned</span></strong></span>
+    </article>
+    <article class="bulletin-stat">
+      <span class="bulletin-stat__icon bulletin-stat__icon--coral" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3 22 20H2L12 3Z"></path><path d="M12 9v5m0 3h.01"></path></svg>
+      </span>
+      <span class="bulletin-stat__copy"><small>NEEDS YOUR ATTENTION</small><strong><%= stats.urgent %><span> urgent</span></strong></span>
+    </article>
+  </section>
+
+  <section class="announcement-feed__panel" aria-labelledby="announcement-list-title">
+    <div class="announcement-feed__toolbar">
+      <div>
+        <p class="announcement-feed__section-label">THE LATEST</p>
+        <h2 id="announcement-list-title">Bulletin board</h2>
+        <p><%= items.length %> update<%= items.length === 1 ? '' : 's' %><%= q ? ' matching your search' : '' %></p>
+      </div>
+      <form class="announcement-feed__filters" method="get" action="/announcements" role="search">
+        <label class="announcement-feed__search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+          <span class="visually-hidden">Search announcements</span>
+          <input type="search" name="q" value="<%= q %>" placeholder="Search updates">
+        </label>
+        <label class="visually-hidden" for="announcement-filter">Filter announcements</label>
+        <select id="announcement-filter" name="filter">
+          <option value="all" <%= filter === 'all' ? 'selected' : '' %>>All updates</option>
+          <option value="pinned" <%= filter === 'pinned' ? 'selected' : '' %>>Pinned</option>
+          <option value="urgent" <%= filter === 'urgent' ? 'selected' : '' %>>Urgent</option>
+        </select>
+        <button class="btn" type="submit">Filter</button>
+      </form>
+    </div>
+
+    <% if (!items.length) { %>
+      <div class="announcement-feed__empty" role="status">
+        <span class="announcement-feed__empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M12 8h24v32H12z"></path><path d="M18 17h12M18 24h12M18 31h8"></path></svg>
+        </span>
+        <h3>No announcements found</h3>
+        <p><%= q || filter !== 'all' ? 'Try another search or filter.' : 'New updates will appear here.' %></p>
+      </div>
+    <% } else { %>
+      <% var featuredItem = items[0]; %>
+      <article class="bulletin-feature <%= featuredItem.priority === 'urgent' ? 'bulletin-feature--urgent' : featuredItem.pinned ? 'bulletin-feature--pinned' : '' %>">
+        <div class="bulletin-feature__art">
+          <% if (featuredItem.coverImage) { %>
+            <img class="bulletin-feature__cover" src="<%= featuredItem.coverImage %>" alt="" fetchpriority="high">
+          <% } else { %>
+            <span class="bulletin-feature__orbit bulletin-feature__orbit--one"></span>
+            <span class="bulletin-feature__orbit bulletin-feature__orbit--two"></span>
+            <span class="bulletin-feature__megaphone">
+              <svg viewBox="0 0 64 64"><path d="M11 27h12l25-12v34L23 37H11z"></path><path d="m23 37 5 15h10l-6-12M53 24c4 4 4 12 0 16M14 31v2"></path></svg>
+            </span>
+            <span class="bulletin-feature__art-caption">GOOD TO KNOW</span>
+          <% } %>
+        </div>
+        <div class="bulletin-feature__content">
+          <div class="bulletin-feature__topline">
+            <div class="announcement-card__meta">
+              <span class="announcement-feed__tag announcement-feed__tag--featured"><%= featuredItem.priority === 'urgent' ? 'Important notice' : featuredItem.pinned ? 'Pinned update' : 'Latest update' %></span>
+              <% if (featuredItem.priority === 'urgent') { %><span class="announcement-feed__tag announcement-feed__tag--urgent">Urgent</span><% } else if (featuredItem.priority === 'important') { %><span class="announcement-feed__tag announcement-feed__tag--important">Important</span><% } %>
+            </div>
+            <span class="announcement-card__audience"><%= featuredItem.audience %></span>
+          </div>
+          <h3><a href="/announcements/<%= featuredItem.id %>"><%= featuredItem.title %></a></h3>
+          <p class="announcement-card__message"><%= featuredItem.message %></p>
+          <div class="bulletin-feature__footer">
+            <span class="bulletin-author">
+              <span class="bulletin-author__avatar"><%= String(featuredItem.author || '').trim().split(/\s+/).filter(Boolean).map(function(part) { return part.charAt(0); }).slice(0, 2).join('').toUpperCase() || 'CC' %></span>
+              <span><strong><%= featuredItem.author %></strong><small>Posted <%= featuredItem.createdAt.slice(0, 10) %></small></span>
+            </span>
+            <a class="bulletin-read-link" href="/announcements/<%= featuredItem.id %>">Read bulletin <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <% if (items.length > 1) { %>
+        <div class="bulletin-grid" aria-label="More announcements">
+          <% items.slice(1).forEach(function(item) { %>
+            <article class="bulletin-card <%= item.priority === 'urgent' ? 'bulletin-card--urgent' : item.pinned ? 'bulletin-card--pinned' : '' %>">
+              <% if (item.coverImage) { %><img class="bulletin-card__image" src="<%= item.coverImage %>" alt="" loading="lazy"><% } %>
+              <div class="bulletin-card__top">
+                <span class="bulletin-card__icon" aria-hidden="true">
+                  <% if (item.priority === 'urgent') { %>
+                    <svg viewBox="0 0 24 24"><path d="M12 3 22 20H2L12 3Z"></path><path d="M12 9v5m0 3h.01"></path></svg>
+                  <% } else if (item.pinned) { %>
+                    <svg viewBox="0 0 24 24"><path d="m12 3 2.8 6.2 6.7.8-5 4.5 1.3 6.5-5.8-3.4-5.8 3.4 1.3-6.5-5-4.5 6.7-.8L12 3Z"></path></svg>
+                  <% } else { %>
+                    <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+                  <% } %>
+                </span>
+                <span class="bulletin-card__date"><%= item.createdAt.slice(0, 10) %></span>
               </div>
-            </td>
-          </tr>
-        <% }) %>
-      </tbody>
-    </table>
-  </div>
+              <div class="announcement-card__meta">
+                <% if (item.pinned) { %><span class="announcement-feed__tag announcement-feed__tag--pinned">Pinned</span><% } %>
+                <% if (item.priority === 'urgent') { %><span class="announcement-feed__tag announcement-feed__tag--urgent">Urgent</span><% } else if (item.priority === 'important') { %><span class="announcement-feed__tag announcement-feed__tag--important">Important</span><% } %>
+                <span class="announcement-card__audience"><%= item.audience %></span>
+              </div>
+              <h3><a href="/announcements/<%= item.id %>"><%= item.title %></a></h3>
+              <p class="announcement-card__message"><%= item.message %></p>
+              <div class="bulletin-card__footer">
+                <span class="bulletin-card__author"><span class="bulletin-author__avatar"><%= String(item.author || '').trim().split(/\s+/).filter(Boolean).map(function(part) { return part.charAt(0); }).slice(0, 2).join('').toUpperCase() || 'CC' %></span><strong><%= item.author %></strong></span>
+                <a href="/announcements/<%= item.id %>" aria-label="Read <%= item.title %>">Read more <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } %>
+    <% } %>
+  </section>
 </section>
+<script src="/js/announcement-feed.js"></script>
 <%- include('partials/foot') %>

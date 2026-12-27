@@ -1,0 +1,1 @@
+2026-12-27T13:15:25.657Z | automated | /signup HTTP 400 with simulated CAPTCHA rejection. User count unchanged and dashboard redirects to login.

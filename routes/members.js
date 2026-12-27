@@ -42,10 +42,10 @@ router.post('/', requireRole('officer', 'admin'), (req, res) => {
     course: req.body.course.trim(),
     role: ROLES.includes(req.body.role) ? req.body.role : 'member',
     orgId: req.user.role === 'admin' ? req.body.orgId || null : req.user.orgId,
-    passwordHash: bcrypt.hashSync('changeme123', 10), // member must change on first login
+    passwordHash: null,
     active: true,
   });
-  req.flash('success', 'Member added. Temporary password: changeme123');
+  req.flash('success', 'Member added. Ask the administrator to issue an activation code under Operations.');
   res.redirect('/members');
 });
 
@@ -66,7 +66,7 @@ router.post('/:id/update', requireRole('officer', 'admin'), (req, res) => {
   res.redirect('/members');
 });
 
-// Soft-remove keeps attendance history intact (NFR-03 record retention).
+// Soft-remove keeps existing account-linked records intact.
 router.post('/:id/remove', requireRole('officer', 'admin'), (req, res) => {
   const m = scoped(req.user).find((x) => x.id === req.params.id);
   if (m && m.id !== req.user.id) db.update('users', m.id, { active: false });

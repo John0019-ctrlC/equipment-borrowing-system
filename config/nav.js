@@ -1,42 +1,43 @@
 // Sidebar items per role. Admin/officer/adviser use the navy theme, members the light theme.
 const MEMBER = [
-  { label: 'Dashboard', href: '/' },
+  { label: 'Dashboard', href: '/dashboard' },
   { label: 'Announcements', href: '/announcements' },
-  { label: 'Events', href: '/events' },
-  { label: 'Equipments', href: '/equipment' },
+  { label: 'Equipment', href: '/equipment' },
   { label: 'My Borrowings', href: '/borrowing/mine' },
+  { label: 'Events', href: '/events' },
 ];
 
 const OFFICER = [
-  { label: 'Dashboard', href: '/' },
+  { label: 'Dashboard', href: '/dashboard' },
   { label: 'Announcements', href: '/announcements' },
-  { label: 'Events', href: '/events' },
   { label: 'Members', href: '/members' },
-  { label: 'Reports', href: '/reports' },
   { label: 'Approvals', href: '/approvals' },
-  { label: 'Equipments', href: '/equipment' },
+  { label: 'Equipment', href: '/equipment' },
   { label: 'My Borrowings', href: '/borrowing/mine' },
+  { label: 'Events', href: '/events' },
+  { label: 'Reports', href: '/reports' },
 ];
 
 const ADVISER = [
-  { label: 'Dashboard', href: '/' },
+  { label: 'Dashboard', href: '/dashboard' },
   { label: 'Approvals', href: '/approvals' },
-  { label: 'Reports', href: '/reports' },
-  { label: 'Events', href: '/events' },
   { label: 'Announcements', href: '/announcements' },
+  { label: 'Events', href: '/events' },
+  { label: 'Reports', href: '/reports' },
   { label: 'Compliance', href: '/compliance' },
 ];
 
 const ADMIN = [
-  { label: 'Dashboard', href: '/' },
-  { label: 'Compliance', href: '/compliance' },
+  { label: 'Dashboard', href: '/dashboard' },
   { label: 'Announcements', href: '/announcements' },
-  { label: 'Events', href: '/events' },
-  { label: 'Reports', href: '/reports' },
   { label: 'Members', href: '/members' },
   { label: 'Borrowing Request', href: '/borrowing/requests' },
-  { label: 'Equipments Inventory', href: '/equipment' },
+  { label: 'Equipment Inventory', href: '/equipment' },
+  { label: 'Operations', href: '/operations' },
   { label: 'Borrowing Records', href: '/borrowing/records' },
+  { label: 'Events', href: '/events' },
+  { label: 'Reports', href: '/reports' },
+  { label: 'Compliance', href: '/compliance' },
 ];
 
 function navFor(role) {

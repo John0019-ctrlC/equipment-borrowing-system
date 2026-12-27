@@ -1,17 +1,77 @@
-<%- include('partials/head', { title: title }) %>
-<p class="crumb"><a href="/announcements">Announcements</a> &gt; <%= announcement.title %></p>
-<article class="card announcement-detail">
-  <h1><%= announcement.title %></h1>
-  <p class="muted"><%= announcement.author %> · <%= announcement.createdAt.slice(0, 10) %> · <%= announcement.audience || 'All members' %></p>
-  <div class="announcement-detail__message"><%- announcement.contentHtml || announcement.message %></div>
-  <% if (announcement.attachmentUrl) { %>
-    <p><a href="<%= announcement.attachmentUrl %>" target="_blank" rel="noopener noreferrer">Open attached file or image</a></p>
-  <% } %>
-  <% if (user.role === 'admin') { %>
-    <div class="actions">
-      <a class="btn" href="/announcements/<%= announcement.id %>/edit">Modify</a>
-      <form method="post" action="/announcements/<%= announcement.id %>/delete" class="inline" onsubmit="return confirm('Delete this announcement?');"><button class="btn btn-danger" type="submit">Delete</button></form>
+<%- include('partials/head', { title: title, styles: styles }) %>
+<nav class="announcement-detail__breadcrumb" aria-label="Breadcrumb">
+  <a href="/announcements"><span aria-hidden="true">←</span> All announcements</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page"><%= announcement.title %></span>
+</nav>
+
+<article class="announcement-detail announcement-detail--<%= announcement.priority === 'urgent' ? 'urgent' : announcement.priority === 'important' ? 'important' : 'standard' %>">
+  <header class="announcement-detail__hero">
+    <div class="announcement-detail__heading">
+      <div class="announcement-detail__badges">
+        <span class="announcement-detail__type">Community bulletin</span>
+        <% if (announcement.pinned) { %><span class="announcement-detail__badge announcement-detail__badge--pinned">Pinned</span><% } %>
+        <% if (announcement.priority === 'urgent') { %>
+          <span class="announcement-detail__badge announcement-detail__badge--urgent">Urgent notice</span>
+        <% } else if (announcement.priority === 'important') { %>
+          <span class="announcement-detail__badge announcement-detail__badge--important">Important</span>
+        <% } %>
+        <% if (announcement.displayStatus === 'Draft' || announcement.displayStatus === 'Scheduled') { %>
+          <span class="announcement-detail__badge announcement-detail__badge--status"><%= announcement.displayStatus %></span>
+        <% } %>
+      </div>
+      <h1><%= announcement.title %></h1>
+      <div class="announcement-detail__byline">
+        <span class="announcement-detail__avatar" aria-hidden="true"><%= String(announcement.author || '').trim().split(/\s+/).filter(Boolean).map(function(part) { return part.charAt(0); }).slice(0, 2).join('').toUpperCase() || 'CC' %></span>
+        <span class="announcement-detail__author">
+          <strong><%= announcement.author %></strong>
+          <small>Posted <%= announcement.createdAt.slice(0, 10) %></small>
+        </span>
+        <span class="announcement-detail__audience">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"></path></svg>
+          <%= announcement.audience || 'All members' %>
+        </span>
+      </div>
     </div>
-  <% } %>
+    <div class="announcement-detail__art" <%= announcement.coverImage ? '' : 'aria-hidden="true"' %>>
+      <% if (announcement.coverImage) { %>
+        <img class="announcement-detail__cover" src="<%= announcement.coverImage %>" alt="Cover photo for <%= announcement.title %>">
+      <% } else { %>
+      <span class="announcement-detail__art-orbit announcement-detail__art-orbit--one"></span>
+      <span class="announcement-detail__art-orbit announcement-detail__art-orbit--two"></span>
+      <span class="announcement-detail__art-icon">
+        <svg viewBox="0 0 64 64"><path d="M11 27h12l25-12v34L23 37H11z"></path><path d="m23 37 5 15h10l-6-12M53 24c4 4 4 12 0 16M14 31v2"></path></svg>
+      </span>
+      <span class="announcement-detail__art-caption">FROM YOUR COMMUNITY</span>
+      <% } %>
+    </div>
+  </header>
+
+  <div class="announcement-detail__body">
+    <div class="announcement-detail__body-label"><span>THE ANNOUNCEMENT</span><span></span></div>
+    <div class="announcement-detail__message"><%- announcement.contentHtml || announcement.message %></div>
+
+    <% if (announcement.attachmentUrl) { %>
+      <a class="announcement-detail__attachment" href="<%= announcement.attachmentUrl %>" target="_blank" rel="noopener noreferrer">
+        <span class="announcement-detail__attachment-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg>
+        </span>
+        <span><strong>Attached resource</strong><small>Open the linked file in a new tab</small></span>
+        <span class="announcement-detail__attachment-arrow" aria-hidden="true">↗</span>
+      </a>
+    <% } %>
+
+    <footer class="announcement-detail__footer">
+      <a class="announcement-detail__back" href="/announcements"><span aria-hidden="true">←</span> Back to bulletin</a>
+      <% if (user.role === 'admin') { %>
+        <div class="announcement-detail__admin-actions">
+          <a class="btn" href="/announcements/<%= announcement.id %>/edit">Edit announcement</a>
+          <form method="post" action="/announcements/<%= announcement.id %>/delete" onsubmit="return confirm('Delete this announcement?');"><input type="hidden" name="_csrf" value="<%= csrf %>">
+            <button class="btn btn-danger" type="submit">Delete</button>
+          </form>
+        </div>
+      <% } %>
+    </footer>
+  </div>
 </article>
 <%- include('partials/foot') %>

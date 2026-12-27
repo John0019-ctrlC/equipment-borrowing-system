@@ -191,6 +191,16 @@
   color: #137547;
   background: #e3f7ec;
 }
+.request-status--active {
+  color: #137547;
+  background: #e3f7ec;
+}
+.request-status--awaiting-handover,
+.request-status--awaiting-receipt,
+.request-status--return-pending {
+  color: #8a5a00;
+  background: #fff4d6;
+}
 .request-status--overdue {
   color: #b42318;
   background: #feeceb;
@@ -361,6 +371,7 @@
   margin-top: .85rem;
 }
 .request-decision-form[hidden],
+.request-handover-form[hidden],
 .request-return-form[hidden],
 .request-detail-grid [hidden],
 .request-admin-comment[hidden] {
@@ -386,6 +397,43 @@
 .request-return-form {
   margin-top: .85rem;
 }
+.request-handover-form {
+  margin-top: .85rem;
+}
+.request-custody {
+  margin-top: 1rem;
+  padding: .85rem;
+  border: 1px solid #e1e9f3;
+  border-radius: 10px;
+  background: #f9fbfe;
+}
+.request-custody h3 {
+  margin: 0 0 .6rem;
+  color: #172b4d;
+  font-size: .82rem;
+}
+.request-custody ol {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.request-custody li {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  font-size: .72rem;
+}
+.request-custody li span { color: #64748b; }
+.request-custody li strong { color: #334155; font-weight: 650; text-align: right; }
+.request-stage-message {
+  margin: .75rem 0 0;
+  color: #53677f;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.request-stage-message:empty { display: none; }
 .request-detail-dialog__footer {
   justify-content: flex-end;
   border-top: 1px solid #e2e8f0;
@@ -457,6 +505,14 @@
   color: #cbd5e1;
   border-color: #475569;
 }
+[data-mode="dark"] .request-custody {
+  border-color: #334155;
+  background: #162235;
+}
+[data-mode="dark"] .request-custody h3,
+[data-mode="dark"] .request-custody li strong { color: #e2e8f0; }
+[data-mode="dark"] .request-custody li span,
+[data-mode="dark"] .request-stage-message { color: #aab7c9; }
 [data-mode="dark"] .request-decision-form textarea {
   color: #e2e8f0;
   background: #0f172a;

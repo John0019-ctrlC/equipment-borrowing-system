@@ -1,0 +1,71 @@
+
+> ccs-orghub@1.0.0 test
+> vitest run --reporter=verbose && node --test tests/workflow.test.js
+
+
+ RUN  v5.1.2 <project>
+
+stderr | tests/lab.spec.mjs
+◇ injected env (5) from .env.test
+
+ ✓ tests/lab.spec.mjs > TC-1 purpose 4 chars 2ms
+ ✓ tests/lab.spec.mjs > TC-2 purpose 5 chars 1ms
+ ✓ tests/lab.spec.mjs > TC-3 purpose 255 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-4 purpose 256 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-5 purpose 0 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-6 purpose 1 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-7 purpose 1 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-8 purpose 7 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-9 purpose 7 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-10 purpose 9 chars 0ms
+ ✓ tests/lab.spec.mjs > TC-11 health 4ms
+ ✓ tests/lab.spec.mjs > TC-12 valid submission 13ms
+ ✓ tests/lab.spec.mjs > TC-13 invalid retained 12ms
+ ✓ tests/lab.spec.mjs > TC-14 anonymous 4ms
+ ✓ tests/lab.spec.mjs > TC-15 other student 5ms
+ ✓ tests/lab.spec.mjs > TC-16 admin only 7ms
+ ✓ tests/lab.spec.mjs > TC-17 own record 6ms
+ ✓ tests/lab.spec.mjs > TC-18 missing token 3ms
+ ✓ tests/lab.spec.mjs > TC-19 export 3ms
+ ✓ tests/lab.spec.mjs > TC-20 inventory 6ms
+ ✓ tests/lab.spec.mjs > TC-21 bad quantity 11ms
+ ✓ tests/lab.spec.mjs > TC-22 admin review 7ms
+ ✓ tests/lab.spec.mjs > TC-24 invalid login 65ms
+ ✓ tests/lab.spec.mjs > TC-25 inventory add, edit and remove 29ms
+ ✓ tests/lab.spec.mjs > TC-26 declined request visible to owner without reserving units 21ms
+ ✓ tests/lab.spec.mjs > TC-27 officer and adviser review 148ms
+ ✓ tests/lab.spec.mjs > TC-28 announcement and notifications 23ms
+ ✓ tests/lab.spec.mjs > TC-30 Google sign-in starts locally and cancellation returns to login 14ms
+ ✓ tests/lab.spec.mjs > TC-31 rejected CAPTCHA on /login 10ms
+ ✓ tests/lab.spec.mjs > TC-32 rejected CAPTCHA on /signup 10ms
+ ✓ tests/lab.spec.mjs > TC-33 signup password boundary 7 8ms
+ ✓ tests/lab.spec.mjs > TC-34 signup password boundary 8 66ms
+ ✓ tests/lab.spec.mjs > TC-35 signup password boundary 72 64ms
+ ✓ tests/lab.spec.mjs > TC-36 signup password boundary 73 7ms
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  16:07:54
+   Duration  1.67s (tests 64%, import 33%, transform 3%)
+
+◇ injected env (6) from .env.test
+▶ Equipment borrowing integration
+  ✔ initial staff account and organization without demo mode (226.9646ms)
+  ✔ views and access controls (182.9043ms)
+  ✔ invalid dates and amounts (108.7559ms)
+  ✔ pending and reserved cancellations (139.225ms)
+Save failed: intentional rollback
+  ✔ second SQL write failure rolls back approval and stock (118.9716ms)
+  ✔ approval, handover, receipt and extension decisions (313.7531ms)
+  ✔ daily overdue reminders (2.4167ms)
+  ✔ inspection, duplicate confirmation, repairs and export (243.5526ms)
+  ✔ one-time password recovery revokes prior sessions (680.1523ms)
+✔ Equipment borrowing integration (2355.6901ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2627.626

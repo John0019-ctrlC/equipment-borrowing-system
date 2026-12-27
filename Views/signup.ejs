@@ -3,16 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Create account · CCS OrgHub</title>
+  <title>Create account · BorrowBuddy</title>
   <link rel="stylesheet" href="/css/signup.css">
+  <% if (recaptchaSiteKey && process.env.DEMO_MODE === '1' && process.env.NODE_ENV !== 'production') { %>
+    <script>
+      if (location.hostname === '127.0.0.1' && ['/login', '/signup'].includes(location.pathname)) {
+        location.replace('http://localhost:' + location.port + location.pathname + location.search + location.hash);
+      }
+    </script>
+  <% } %>
+  <link rel="stylesheet" href="/css/terms-dialog.css">
 </head>
 <body>
   <main class="auth-card">
-    <div class="auth-brand"><span class="brand-mark" aria-hidden="true">◈</span> CCS OrgHub</div>
+    <div class="auth-brand"><span class="brand-mark" aria-hidden="true">◈</span> BorrowBuddy</div>
     <h1>Create your account</h1>
-    <p class="muted">We only ask for what the organization needs.</p>
+    <p class="muted">Create an account to request equipment and track your borrowings.</p>
+    <p class="muted signup-terms">Review the <a href="/terms">draft Terms &amp; Conditions</a> before using the service.</p>
     <% if (error) { %><div class="error" role="alert"><%= error %></div><% } %>
-    <form method="post" action="/signup">
+    <% if (googleEnabled) { %>
+      <a class="auth-google" href="/auth/google" title="Use your @cspc.edu.ph account"><img src="/css/google-g.png" width="20" height="20" alt="">Sign up with Google</a>
+      <div class="auth-divider"><span>or create an account with email</span></div>
+    <% } %>
+    <form method="post" action="/signup"><input type="hidden" name="_csrf" value="<%= csrf %>">
       <label for="name">Full name</label>
       <input id="name" name="name" value="<%= form.name || '' %>" required>
       <div class="row">
@@ -36,9 +49,19 @@
       <input id="email" name="email" type="email" value="<%= form.email || '' %>" required>
       <label for="password">Password (min. 8 characters)</label>
       <input id="password" name="password" type="password" minlength="8" required>
+      <div class="terms-consent">
+        <input id="termsAccepted" name="termsAccepted" type="checkbox" value="1" <%= form.termsAccepted === '1' ? 'checked' : '' %> required>
+        <span><label for="termsAccepted" style="display:inline">I have reviewed and agree to the</label>
+          <a id="open-terms" href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> (draft).</span>
+      </div>
+      <% if (recaptchaSiteKey) { %>
+        <div class="g-recaptcha" data-theme="light" data-size="normal" data-sitekey="<%= recaptchaSiteKey %>"></div>
+      <% } %>
       <button type="submit">Create account</button>
     </form>
+    <% if (recaptchaSiteKey) { %><script src="https://www.google.com/recaptcha/api.js?hl=en" async defer></script><% } %>
     <p class="alt">Already registered? <a href="/login">Sign in</a></p>
   </main>
+  <%- include('partials/terms-dialog') %>
 </body>
 </html>

@@ -3,27 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign in · CCS OrgHub</title>
+  <title>Sign in · BorrowBuddy</title>
   <link rel="stylesheet" href="/css/login.css">
+  <% if (recaptchaSiteKey && process.env.DEMO_MODE === '1' && process.env.NODE_ENV !== 'production') { %>
+    <script>
+      if (location.hostname === '127.0.0.1' && ['/login', '/signup'].includes(location.pathname)) {
+        location.replace('http://localhost:' + location.port + location.pathname + location.search + location.hash);
+      }
+    </script>
+  <% } %>
 </head>
 <body>
   <main class="auth-card">
-    <div class="auth-brand"><span class="brand-mark" aria-hidden="true">◈</span> CCS OrgHub</div>
+    <div class="auth-brand"><span class="brand-mark" aria-hidden="true">◈</span> BorrowBuddy</div>
     <h1>Welcome back</h1>
-    <p class="muted">Sign in to manage your organization.</p>
+    <p class="muted">Sign in to browse equipment, manage requests, and view announcements.</p>
     <% if (error) { %><div class="error" role="alert"><%= error %></div><% } %>
-    <form method="post" action="/login">
+    <form method="post" action="/login"><input type="hidden" name="_csrf" value="<%= csrf %>">
       <label for="email">Email</label>
       <input id="email" name="email" type="email" value="<%= form.email || '' %>" required autofocus>
       <label for="password">Password</label>
       <input id="password" name="password" type="password" required>
+      <% if (googleEnabled) { %>
+        <div class="auth-divider"><span>or</span></div>
+        <a class="auth-google" href="/auth/google" title="Use your @cspc.edu.ph account"><img src="/css/google-g.png" width="20" height="20" alt="">Sign in with Google</a>
+      <% } %>
+      <% if (recaptchaSiteKey) { %>
+        <div class="g-recaptcha" data-theme="light" data-size="normal" data-sitekey="<%= recaptchaSiteKey %>"></div>
+      <% } %>
       <button type="submit">Sign in</button>
     </form>
+    <% if (recaptchaSiteKey) { %><script src="https://www.google.com/recaptcha/api.js?hl=en" async defer></script><% } %>
     <p class="alt">No account yet? <a href="/signup">Create one</a></p>
-    <details class="demo">
+    <p class="alt"><a href="/recover">Forgot password?</a></p>
+    <% if(process.env.DEMO_MODE==="1" && process.env.NODE_ENV!=="production"){ %><details class="demo">
       <summary>Demo accounts</summary>
       <p>admin@ccs.edu · adviser@ccs.edu · officer@ccs.edu · member@ccs.edu<br>Password: <code>password123</code></p>
-    </details>
+    </details><% } %>
   </main>
 </body>
 </html>

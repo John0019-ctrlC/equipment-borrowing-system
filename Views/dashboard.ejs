@@ -1,12 +1,10 @@
 <%- include('partials/head', { title: title }) %>
 
-<!-- ── Dashboard Header ── -->
-<div class="dash-header">
+<div class="dash-header dash-header--<%= user.role %>">
   <div>
+    <% if (user.role === 'admin') { %><p class="dash-kicker">Administrator workspace</p><% } %>
     <h1 class="dash-title">Welcome back, <em><%= user.name.split(' ')[0] %></em></h1>
-    <p class="dash-subtitle">
-      <%= user.role === 'member' ? 'See what your organization has planned.' : 'Here\'s what\'s happening across your organization today.' %>
-    </p>
+    <p class="dash-subtitle">A clear view of your equipment borrowing and organization updates.</p>
   </div>
   <div class="dash-date">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -14,100 +12,139 @@
   </div>
 </div>
 
-<!-- ── Stat Cards ── -->
+<% if(user.role==='admin'){ %>
+<p class="stock-summary"><strong><%= stats.utilization %>% allocated</strong> · <%= stats.out %> units reserved or out · <%= stats.service %> in maintenance · <a href="/operations"><%= stats.extensions %> extensions and <%= stats.returnPending %> returns to review →</a></p>
+<% } %>
 <section class="stat-row dashboard-stats dashboard-stats--<%= user.role %>" aria-label="Summary">
   <% if (user.role === 'member') { %>
-    <a class="stat-card" href="/events?filter=mine" aria-label="View your <%= stats.registered %> registered events">
-      <div class="stat-card__icon stat-card__icon--blue">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      </div>
-      <div class="stat-card__body">
-        <span class="stat-card__label">Events Registered</span>
-        <strong class="stat-card__value"><%= stats.registered %></strong>
-      </div>
+    <a class="stat-card" href="/borrowing/mine?tab=active">
+      <div class="stat-card__icon stat-card__icon--blue" aria-hidden="true">▧</div>
+      <div class="stat-card__body"><span class="stat-card__label">Active Borrowings</span><strong class="stat-card__value"><%= stats.activeBorrow %></strong></div>
     </a>
-    <a class="stat-card" href="/events?filter=attended" aria-label="View your <%= stats.attended %> attended events">
-      <div class="stat-card__icon stat-card__icon--green">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      </div>
-      <div class="stat-card__body">
-        <span class="stat-card__label">Events Attended</span>
-        <strong class="stat-card__value"><%= stats.attended %></strong>
-      </div>
+    <a class="stat-card" href="/borrowing/mine?tab=pending">
+      <div class="stat-card__icon stat-card__icon--amber" aria-hidden="true">◷</div>
+      <div class="stat-card__body"><span class="stat-card__label">Pending Requests</span><strong class="stat-card__value"><%= stats.pendingBorrow %></strong></div>
     </a>
-    <a class="stat-card" href="/borrowing/mine?tab=active" aria-label="View your <%= stats.activeBorrow %> active borrowings">
-      <div class="stat-card__icon stat-card__icon--purple">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-      </div>
-      <div class="stat-card__body">
-        <span class="stat-card__label">Active Borrowings</span>
-        <strong class="stat-card__value"><%= stats.activeBorrow %></strong>
-      </div>
+    <a class="stat-card" href="/borrowing/mine?tab=action">
+      <div class="stat-card__icon stat-card__icon--purple" aria-hidden="true">✓</div>
+      <div class="stat-card__body"><span class="stat-card__label">Handoff Updates</span><strong class="stat-card__value"><%= stats.actionBorrow %></strong></div>
+    </a>
+    <a class="stat-card stat-card--danger" href="/borrowing/mine?tab=overdue">
+      <div class="stat-card__icon stat-card__icon--red" aria-hidden="true">!</div>
+      <div class="stat-card__body"><span class="stat-card__label">Overdue Returns</span><strong class="stat-card__value"><%= stats.overdue %></strong></div>
     </a>
   <% } else { %>
     <% if (user.role === 'admin' || user.role === 'officer') { %>
-    <a class="stat-card" href="/members?role=member&amp;status=active" aria-label="View <%= stats.members %> active members">
-      <div class="stat-card__icon stat-card__icon--blue">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      </div>
-      <div class="stat-card__body">
-        <span class="stat-card__label">Total Members</span>
-        <strong class="stat-card__value"><%= stats.members %></strong>
-      </div>
-    </a>
+      <a class="stat-card" href="/members?role=member&amp;status=active">
+        <div class="stat-card__icon stat-card__icon--blue" aria-hidden="true">♙</div>
+        <div class="stat-card__body"><span class="stat-card__label">Active Members</span><strong class="stat-card__value"><%= stats.members %></strong></div>
+      </a>
     <% } %>
-    <a class="stat-card" href="/events" aria-label="View all <%= stats.events %> events">
-      <div class="stat-card__icon stat-card__icon--green">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      </div>
-      <div class="stat-card__body">
-        <span class="stat-card__label">Total Events</span>
-        <strong class="stat-card__value"><%= stats.events %></strong>
-      </div>
-    </a>
-    <a class="stat-card" href="/approvals?status=pending" aria-label="View <%= stats.pendingApprovals %> pending approvals">
-      <div class="stat-card__icon stat-card__icon--amber">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      </div>
-      <div class="stat-card__body">
-        <span class="stat-card__label">Pending Approvals</span>
-        <strong class="stat-card__value"><%= stats.pendingApprovals %></strong>
-      </div>
+    <a class="stat-card" href="/approvals?status=pending">
+      <div class="stat-card__icon stat-card__icon--amber" aria-hidden="true">◷</div>
+      <div class="stat-card__body"><span class="stat-card__label">Pending Approvals</span><strong class="stat-card__value"><%= stats.pendingApprovals %></strong></div>
     </a>
     <% if (user.role === 'admin') { %>
-      <a class="stat-card" href="/borrowing/requests?status=pending" aria-label="View <%= stats.pendingBorrow %> pending borrowing requests">
-        <div class="stat-card__icon stat-card__icon--purple">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        </div>
-        <div class="stat-card__body">
-          <span class="stat-card__label">Pending Borrows</span>
-          <strong class="stat-card__value"><%= stats.pendingBorrow %></strong>
-        </div>
+      <a class="stat-card" href="/borrowing/requests?status=pending">
+        <div class="stat-card__icon stat-card__icon--purple" aria-hidden="true">▧</div>
+        <div class="stat-card__body"><span class="stat-card__label">Pending Borrowings</span><strong class="stat-card__value"><%= stats.pendingBorrow %></strong></div>
       </a>
-      <a class="stat-card" href="/borrowing/requests?status=approved-today" aria-label="View <%= stats.approvedBorrowToday %> borrowing requests approved today">
-        <div class="stat-card__icon stat-card__icon--green">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path><path d="M21 12a9 9 0 1 1-5.2-8.2"></path></svg>
-        </div>
-        <div class="stat-card__body">
-          <span class="stat-card__label">Approved Today</span>
-          <strong class="stat-card__value"><%= stats.approvedBorrowToday %></strong>
-        </div>
+      <a class="stat-card" href="/borrowing/requests?status=approved-today">
+        <div class="stat-card__icon stat-card__icon--green" aria-hidden="true">✓</div>
+        <div class="stat-card__body"><span class="stat-card__label">Approved Today</span><strong class="stat-card__value"><%= stats.approvedBorrowToday %></strong></div>
       </a>
-      <a class="stat-card stat-card--danger" href="/borrowing/requests?status=overdue" aria-label="View <%= stats.overdue %> overdue returns">
-        <div class="stat-card__icon stat-card__icon--red">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </div>
-        <div class="stat-card__body">
-          <span class="stat-card__label">Overdue Returns</span>
-          <strong class="stat-card__value"><%= stats.overdue %></strong>
-        </div>
+      <a class="stat-card" href="/borrowing/requests?status=return-pending">
+        <div class="stat-card__icon stat-card__icon--amber" aria-hidden="true">↩</div>
+        <div class="stat-card__body"><span class="stat-card__label">Returns to Confirm</span><strong class="stat-card__value"><%= stats.returnPending %></strong></div>
+      </a>
+      <a class="stat-card stat-card--danger" href="/borrowing/requests?status=overdue">
+        <div class="stat-card__icon stat-card__icon--red" aria-hidden="true">!</div>
+        <div class="stat-card__body"><span class="stat-card__label">Overdue Returns</span><strong class="stat-card__value"><%= stats.overdue %></strong></div>
       </a>
     <% } %>
   <% } %>
 </section>
 
-<!-- ── Fixed-height Events and Announcements previews ── -->
 <div class="dash-grid">
+  <section class="dash-card" aria-labelledby="dashboard-announcements-title">
+    <div class="dash-card__header">
+      <div class="dash-card__title-group">
+        <div class="dash-card__icon-wrap dash-card__icon-wrap--blue" aria-hidden="true">◉</div>
+        <div>
+          <h2 class="dash-card__title" id="dashboard-announcements-title">Announcements</h2>
+          <p class="dash-card__subtitle">Latest <%= announcements.length %> updates</p>
+        </div>
+      </div>
+    </div>
+    <div class="dash-card__body">
+      <% if (!announcements.length) { %>
+        <p class="dashboard-empty">No announcements yet.</p>
+      <% } else { %>
+        <div class="announcement-list">
+          <% announcements.forEach(function(announcement){ %>
+            <a class="announcement-row" href="/announcements/<%= announcement.id %>">
+              <% if (announcement.cover) { %>
+                <img src="<%= announcement.cover %>" width="36" height="36" alt="" style="object-fit:cover">
+              <% } else { %>
+              <span class="announcement-row__marker" aria-hidden="true">✦</span>
+              <% } %>
+              <span class="announcement-row__content">
+                <strong><%= announcement.title %></strong>
+                <small><%= announcement.author %> · <%= announcement.createdAt.slice(0, 10) %> · <%= announcement.audience || 'All members' %></small>
+              </span>
+              <span class="announcement-row__arrow" aria-hidden="true">→</span>
+            </a>
+            <% if (user.role === 'member') { %>
+              <form class="feed-like" method="post" action="/announcements/<%= announcement.id %>/like">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button type="submit" aria-pressed="<%= announcement.liked %>"><%= announcement.liked ? 'Unlike' : 'Like' %> · <%= announcement.likeCount %></button>
+              </form>
+            <% } %>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+    <div class="dash-card__footer"><a href="/announcements" class="dash-card__link">View all announcements <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="dash-card dashboard-shortcuts" aria-labelledby="dashboard-shortcuts-title">
+    <div class="dash-card__header">
+      <div class="dash-card__title-group">
+        <div class="dash-card__icon-wrap dash-card__icon-wrap--blue" aria-hidden="true">▧</div>
+        <div>
+          <h2 class="dash-card__title" id="dashboard-shortcuts-title">Equipment borrowing</h2>
+          <p class="dash-card__subtitle">The essentials, one click away</p>
+        </div>
+      </div>
+    </div>
+    <div class="shortcut-links">
+      <a href="/equipment"><span>Browse equipment</span><span aria-hidden="true">→</span></a>
+      <% if (user.role === 'admin') { %>
+        <a href="/borrowing/requests"><span>Review borrowing requests</span><span aria-hidden="true">→</span></a>
+        <a href="/borrowing/records"><span>View borrowing records</span><span aria-hidden="true">→</span></a>
+      <% } else if (user.role === 'member') { %>
+        <a href="/borrowing/mine"><span>Track my borrowings</span><span aria-hidden="true">→</span></a>
+      <% } else { %>
+        <a href="/approvals"><span>Organization approvals</span><span aria-hidden="true">→</span></a>
+      <% } %>
+    </div>
+  </section>
+</div>
+  <% if (updates.length) { %>
+    <section class="dash-card" aria-labelledby="stock-heading">
+      <div class="dash-card__header"><h2 id="stock-heading" class="dash-card__title">Inventory updates</h2></div>
+      <div class="dash-card__body">
+        <% for (const row of updates) { %>
+          <a class="announcement-row" href="/equipment?category=<%= encodeURIComponent(row.item.category) %>&amp;q=<%= encodeURIComponent(row.item.name) %>">
+            <% if (row.cover) { %><img width="36" height="36" src="<%= row.cover %>" alt="" style="object-fit:cover"><% } %>
+            <span class="announcement-row__content"><strong><%= row.item.name %></strong>
+              <small><%= row.type === 'new' ? 'New item' : 'Restocked' %> · <%= row.quantity %> added · <%= row.item.available %> available now</small>
+            </span>
+          </a>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
   <section class="dash-card" aria-labelledby="dashboard-events-title">
     <div class="dash-card__header">
       <div class="dash-card__title-group">
@@ -137,39 +174,12 @@
         </table>
       <% } %>
     </div>
-    <div class="dash-card__footer"><a href="/events" class="dash-card__link">View all events <span aria-hidden="true">→</span></a></div>
-  </section>
-
-  <section class="dash-card" aria-labelledby="dashboard-announcements-title">
-    <div class="dash-card__header">
-      <div class="dash-card__title-group">
-        <div class="dash-card__icon-wrap dash-card__icon-wrap--blue" aria-hidden="true">◉</div>
-        <div>
-          <h2 class="dash-card__title" id="dashboard-announcements-title">Announcements</h2>
-          <p class="dash-card__subtitle">Latest <%= announcements.length %> updates</p>
-        </div>
-      </div>
+    <div class="dash-card__footer"><a href="/events" class="dash-card__link">All events (<%= stats.events %>) <span aria-hidden="true">→</span></a></div>
+  <% if (user.role === 'member' || user.role === 'officer') { %>
+    <div class="dash-card__footer">
+      <a href="/events?filter=mine">Registered (<%= stats.registered %>)</a>
+      <a href="/events?filter=attended">Attended (<%= stats.attended %>)</a>
     </div>
-    <div class="dash-card__body dashboard-table-wrap">
-      <% if (!announcements.length) { %>
-        <p class="dashboard-empty">No announcements yet.</p>
-      <% } else { %>
-        <table class="table dashboard-table">
-          <thead><tr><th>Announcement</th><th>Posted</th><th>Audience</th><th>Status</th></tr></thead>
-          <tbody>
-            <% announcements.forEach(function(announcement){ %>
-              <tr>
-                <td><a href="/announcements/<%= announcement.id %>"><%= announcement.title %></a></td>
-                <td><%= announcement.createdAt.slice(0, 10) %></td>
-                <td><%= announcement.audience || 'All members' %></td>
-                <td><span class="badge badge-approved">Published</span></td>
-              </tr>
-            <% }) %>
-          </tbody>
-        </table>
-      <% } %>
-    </div>
-    <div class="dash-card__footer"><a href="/announcements" class="dash-card__link">View all announcements <span aria-hidden="true">→</span></a></div>
+    <% } %>
   </section>
-</div>
 <%- include('partials/foot') %>
