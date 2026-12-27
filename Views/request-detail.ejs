@@ -28,18 +28,18 @@
   </section>
 
   <% if (b.status === 'approved' && b.handoverRequired === true && !b.handoverAt) { %>
-    <form method="post" action="/borrowing/requests/<%= b.id %>/handover" class="request-handover-form" onsubmit="return confirm('Record that this equipment has been handed to the requester?');">
+    <form method="post" action="/borrowing/requests/<%= b.id %>/handover" class="request-handover-form" onsubmit="return confirm('Record that this equipment has been handed to the requester?');"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <button class="btn btn-primary" type="submit">Confirm handover to requester</button>
     </form>
   <% } %>
   <% if (b.status === 'approved' && b.returnReportedAt) { %>
-    <form method="post" action="/borrowing/requests/<%= b.id %>/confirm-return" class="request-return-form" onsubmit="return confirm('Confirm physical receipt of this returned equipment? Stock will be made available again.');">
+    <form method="post" action="/borrowing/requests/<%= b.id %>/confirm-return" class="request-return-form" onsubmit="return confirm('Confirm physical receipt of this returned equipment? Stock will be made available again.');"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <button class="btn btn-primary" type="submit">Confirm physical return</button>
     </form>
   <% } %>
 
   <% if (b.status === 'pending') { %>
-    <form method="post" action="/borrowing/requests/<%= b.id %>/decision">
+    <form method="post" action="/borrowing/requests/<%= b.id %>/decision"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <label for="comment">Admin Comments</label>
       <textarea id="comment" name="comment" rows="3" placeholder="Add your comments (optional)..."></textarea>
       <div class="actions">

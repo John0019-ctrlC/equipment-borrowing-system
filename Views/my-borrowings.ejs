@@ -85,14 +85,14 @@
             <% if (b.status2 === 'awaiting-handover') { %>
               <p class="handoff-note">Approved. Waiting for the equipment administrator to record the handover.</p>
             <% } else if (b.status2 === 'awaiting-receipt') { %>
-              <form method="post" action="/borrowing/<%= b.id %>/confirm-receipt" onsubmit="return confirm('Confirm that you received this equipment?');">
+              <form method="post" action="/borrowing/<%= b.id %>/confirm-receipt" onsubmit="return confirm('Confirm that you received this equipment?');"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
                 <button class="my-borrowing-action my-borrowing-action--primary" type="submit">Confirm equipment received</button>
               </form>
             <% } else if (b.status2 === 'return-pending') { %>
               <p class="handoff-note">Return reported. Waiting for the administrator to confirm receipt.</p>
             <% } else if (b.status2 === 'active' || b.status2 === 'overdue') { %>
               <% if (!b.returnReportedAt) { %>
-                <form method="post" action="/borrowing/<%= b.id %>/report-return" onsubmit="return confirm('Confirm that you have returned this equipment to the equipment office?');">
+                <form method="post" action="/borrowing/<%= b.id %>/report-return" onsubmit="return confirm('Confirm that you have returned this equipment to the equipment office?');"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <button class="my-borrowing-action" type="submit">I returned this equipment</button>
                 </form>
               <% } %>
@@ -104,7 +104,7 @@
                   Extension Pending
                 </span>
               <% } else { %>
-                <form method="post" action="/borrowing/<%= b.id %>/extension">
+                <form method="post" action="/borrowing/<%= b.id %>/extension"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <button class="my-borrowing-extension" type="submit">Request Extension</button>
                 </form>
               <% } %>

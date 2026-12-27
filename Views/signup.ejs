@@ -17,7 +17,7 @@
       <a class="auth-google" href="/auth/google"><span aria-hidden="true">G</span> Sign up with CSPC Google Account</a>
       <div class="auth-divider"><span>or create an account with email</span></div>
     <% } %>
-    <form method="post" action="/signup">
+    <form method="post" action="/signup"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <label for="name">Full name</label>
       <input id="name" name="name" value="<%= form.name || '' %>" required>
       <div class="row">

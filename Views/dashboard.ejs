@@ -74,7 +74,7 @@
               </div>
               <div class="member-announcement__actions">
                 <span><span aria-hidden="true">♥</span> <%= announcement.likeCount %> likes</span>
-                <form method="post" action="/announcements/<%= announcement.id %>/like">
+                <form method="post" action="/announcements/<%= announcement.id %>/like"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <button class="<%= announcement.likedByUser ? 'is-liked' : '' %>" type="submit" aria-pressed="<%= announcement.likedByUser %>">
                     <span aria-hidden="true"><%= announcement.likedByUser ? '♥' : '♡' %></span> <%= announcement.likedByUser ? 'Liked' : 'Like' %>
                   </button>

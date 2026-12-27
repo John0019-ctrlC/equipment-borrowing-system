@@ -12,7 +12,7 @@
     <h1>Complete your account</h1>
     <p class="muted">Google verified <strong><%= profile.email %></strong>. Add your campus details to finish creating your member account.</p>
     <% if (error) { %><div class="error" role="alert"><%= error %></div><% } %>
-    <form method="post" action="/google/complete">
+    <form method="post" action="/google/complete"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <label for="schoolId">School ID</label>
       <input id="schoolId" name="schoolId" value="<%= form.schoolId || '' %>" required>
       <label for="course">Department / Course</label>

@@ -2,7 +2,7 @@
 const express = require('express');
 const db = require('../data/db');
 const { requireLogin, requireRole } = require('../middleware/auth');
-const { missing } = require('../services/validate');
+const { validateBorrow } = require('../lib/validation');
 const {
   canReportReturn,
   displayStatus,
@@ -63,21 +63,12 @@ router.get('/new/:equipmentId', requireLogin, (req, res) => {
 router.post('/new/:equipmentId', requireLogin, (req, res) => {
   const item = db.byId('equipment', req.params.equipmentId);
   if (!item) return res.redirect('/equipment');
-  const returnToItem = (error) => {
-    req.flash('error', error);
-    res.redirect(`/equipment?category=${encodeURIComponent(item.category)}&borrow=${encodeURIComponent(item.id)}`);
-  };
+  const returnToItem = (error) => res.status(422).render('borrow-form', {
+    title: 'Borrow Equipment', item, form: req.body, error, active: 'Equipments',
+  });
 
-  const gaps = missing(req.body, [['dateNeeded', 'Date needed'], ['returnDate', 'Expected date return'], ['purpose', 'Purpose of borrowing']]);
-  if (gaps.length) return returnToItem(`Please fill in: ${gaps.join(', ')}.`);
-  if (!req.body.agree) return returnToItem('You must acknowledge the borrowing rules and regulations.');
-  const qty = Number(req.body.quantity);
-  if (!Number.isInteger(qty) || qty < 1 || qty > item.available) {
-    return returnToItem(`Enter a quantity from 1 to ${item.available}.`);
-  }
-  if (req.body.returnDate < req.body.dateNeeded) return returnToItem('Return date cannot be before the date needed.');
-  const days = (new Date(req.body.returnDate) - new Date(req.body.dateNeeded)) / 86400000;
-  if (days > item.maxDays) return returnToItem(`This item can be borrowed for up to ${item.maxDays} days.`);
+  const { valid, error, quantity: qty } = validateBorrow(req.body, item);
+  if (!valid) return returnToItem(error);
 
   db.insert('borrowings', {
     code: db.nextCode('borrowings', 'BR'),
@@ -91,7 +82,7 @@ router.post('/new/:equipmentId', requireLogin, (req, res) => {
     status: 'pending',
   });
   req.flash('success', 'Borrowing request submitted. Waiting for approval.');
-  res.redirect(`/equipment?category=${encodeURIComponent(item.category)}`);
+  res.redirect(303, `/equipment?category=${encodeURIComponent(item.category)}`);
 });
 
 router.post('/:id/extension', requireLogin, (req, res) => {

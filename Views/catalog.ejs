@@ -132,7 +132,7 @@
 </section>
 
 <dialog class="catalog-borrow-dialog" id="catalog-borrow-dialog" aria-labelledby="borrow-dialog-title" <%= borrowItem ? 'data-open-on-load' : '' %>>
-  <form class="catalog-borrow-form" id="catalog-borrow-form" method="post">
+  <form class="catalog-borrow-form" id="catalog-borrow-form" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <header class="catalog-borrow-dialog__header">
       <div>
         <p class="catalog-eyebrow">EQUIPMENT BORROWING</p>

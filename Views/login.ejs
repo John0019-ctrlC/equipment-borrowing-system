@@ -18,7 +18,7 @@
       <a class="auth-google" href="/auth/google"><span aria-hidden="true">G</span> Continue with CSPC Google Account</a>
       <div class="auth-divider"><span>or sign in with email</span></div>
     <% } %>
-    <form method="post" action="/login">
+    <form method="post" action="/login"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <label for="email">Email</label>
       <input id="email" name="email" type="email" value="<%= form.email || '' %>" required autofocus>
       <label for="password">Password</label>

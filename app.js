@@ -31,6 +31,7 @@ app.use(
   })
 );
 app.use(attachLocals);
+app.use(require('./middleware/csrf'));
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/', require('./routes/home'));

@@ -11,7 +11,7 @@
 <% if (user.role === 'officer') { %>
 <details class="card">
   <summary><strong>+ New submission</strong></summary>
-  <form method="post" action="/approvals">
+  <form method="post" action="/approvals"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <label for="type">Type</label>
     <select id="type" name="type" required>
       <% types.forEach(function(t){ %><option><%= t %></option><% }) %>
@@ -40,7 +40,7 @@
         <td><span class="badge badge-<%= a.status %>"><%= a.status %></span><% if (a.reviewNote) { %><br><small><%= a.reviewNote %></small><% } %></td>
         <td>
           <% if (user.role === 'adviser' && a.status === 'pending') { %>
-            <form method="post" action="/approvals/<%= a.id %>/decision">
+            <form method="post" action="/approvals/<%= a.id %>/decision"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
               <input name="note" placeholder="Note (optional)" aria-label="Review note">
               <button class="btn btn-primary btn-sm" name="decision" value="approved">Approve</button>
               <button class="btn btn-danger btn-sm" name="decision" value="rejected">Reject</button>
