@@ -251,3 +251,37 @@ test('Member can toggle a visible announcement reaction',async()=>{
   expect((await post(a,link,{})).status).toBe(302);
   expect(db.filter('announcementReactions',r=>r.announcementId===entry.id)).toHaveLength(0);
 });
+
+// Lab 1.2. Agents A and B are generated accounts in the disposable test schema.
+for (const [label, fields, message] of [
+  ['501-character notes', {notes:'n'.repeat(501)}, 'Notes cannot exceed 500 characters'],
+  ['fractional units', {quantity:'1.5'}, 'Enter a quantity'],
+  ['missing rules acknowledgement', {agree:''}, 'You must acknowledge'],
+  ['zero units', {quantity:'0'}, 'Enter a quantity'],
+]) {
+  test('Lab 1.2 rejects '+label+' without changing requests or stock',async()=>{
+    const before=db.all('borrowings').length;
+    const stock=db.byId('equipment',item.id).available;
+    const res=await post(b,path,{...form('Class recording'),...fields});
+    expect(res.status).toBe(422);
+    expect(res.text).toContain(message);
+    expect(db.all('borrowings')).toHaveLength(before);
+    expect(db.byId('equipment',item.id).available).toBe(stock);
+  });
+}
+
+test('Lab 1.2 preserves 500-character notes and isolates the student request',async()=>{
+  const notes='ñ'.repeat(500);
+  const purpose="O'Brien class recording";
+  const before=db.all('borrowings').length;
+  const stock=db.byId('equipment',item.id).available;
+  const res=await post(b,path,{...form('  '+purpose+'  '),notes});
+  expect(res.status).toBe(303);
+  expect(db.all('borrowings')).toHaveLength(before+1);
+  const loan=db.all('borrowings').at(-1);
+  expect(loan).toMatchObject({notes,purpose,status:'pending',quantity:1,
+    userId:db.find('users',u=>u.schoolId==='LAB002').id});
+  expect(db.byId('equipment',item.id).available).toBe(stock);
+  expect((await b.get('/borrowing/mine/'+loan.id)).status).toBe(200);
+  expect((await a.get('/borrowing/mine/'+loan.id)).status).toBe(404);
+});
