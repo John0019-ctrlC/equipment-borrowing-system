@@ -110,6 +110,7 @@ router.post('/signup', asyncRoute(async (req, res) => {
     ['orgId', 'Organization'],
   ]);
   if (gaps.length) return fail(`Please fill in: ${gaps.join(', ')}.`);
+  if (form.termsAccepted !== '1') return fail('Please review and agree to the Terms & Conditions.');
   if (form.password.length < 8) return fail('Password must be at least 8 characters.');
   if (!db.byId('orgs', form.orgId)) return fail('Select a valid organization.');
   const email = String(form.email).trim().toLowerCase();

@@ -3,6 +3,7 @@ const db = require('../data/db');
 const { requireLogin } = require('../middleware/auth');
 const { displayStatus, isOverdue } = require('../services/borrowing');
 const { canView } = require('../services/announcements');
+const { isStoredCover } = require('../services/images');
 
 const router = express.Router();
 
@@ -20,17 +21,41 @@ router.get('/dashboard', requireLogin, (req, res) => {
     .sort((a, b) => Number(b.pinned === true) - Number(a.pinned === true)
       || b.createdAt.localeCompare(a.createdAt))
     .slice(0, 3);
+  const announcementReactions = db.all('announcementReactions');
+  const feedAnnouncements = announcements.map((announcement) => {
+    const reactions = announcementReactions
+      .filter((item) => item.announcementId === announcement.id);
+    return {
+      ...announcement,
+      author: (db.byId('users', announcement.authorId) || {}).name || 'CCS OrgHub',
+      coverImage: isStoredCover(announcement.coverImage, 'announcement-covers')
+        ? announcement.coverImage
+        : '',
+      likeCount: reactions.length,
+      likedByUser: reactions.some((item) => item.userId === u.id),
+    };
+  });
+  const equipmentUpdates = u.role === 'member'
+    ? db.all('equipmentUpdates')
+      .slice()
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
+      .map((update) => {
+        const item = db.byId('equipment', update.equipmentId);
+        if (!item) return null;
+        return {
+          ...update,
+          itemName: item.name,
+          category: item.category,
+          available: Number(item.available) || 0,
+          coverImage: isStoredCover(item.coverImage, 'equipment') ? item.coverImage : '',
+        };
+      })
+      .filter(Boolean)
+      .slice(0, 5)
+    : [];
 
   const stats = {};
-  if (u.role === 'member') {
-    const borrowings = db.filter('borrowings', (b) => b.userId === u.id);
-    stats.activeBorrow = borrowings.filter((b) => displayStatus(b) === 'active').length;
-    stats.pendingBorrow = borrowings.filter((b) => b.status === 'pending').length;
-    stats.overdue = borrowings.filter(isOverdue).length;
-    stats.actionBorrow = borrowings.filter((b) => (
-      ['awaiting-handover', 'awaiting-receipt', 'return-pending'].includes(displayStatus(b))
-    )).length;
-  } else {
+  if (u.role !== 'member') {
     stats.pendingApprovals = db.filter('approvals', (a) => a.status === 'pending' && scope(a)).length;
     if (u.role === 'admin') {
       stats.members = db.filter('users', (x) => x.role === 'member' && x.active !== false).length;
@@ -50,7 +75,13 @@ router.get('/dashboard', requireLogin, (req, res) => {
       ).length;
     }
   }
-  res.render('dashboard', { title: 'Dashboard', announcements, stats, active: 'Dashboard' });
+  res.render('dashboard', {
+    title: 'Dashboard',
+    announcements: feedAnnouncements,
+    equipmentUpdates,
+    stats,
+    active: 'Dashboard',
+  });
 });
 
 module.exports = router;

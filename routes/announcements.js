@@ -280,6 +280,27 @@ router.post('/:id/pin', requireRole('admin'), (req, res) => {
   res.redirect('/announcements');
 });
 
+router.post('/:id/like', requireRole('member'), (req, res) => {
+  const announcement = db.byId('announcements', req.params.id);
+  if (!announcement || !canView(announcement, req.user)) {
+    return res.status(404).render('error', { title: 'Not found', message: 'Announcement not found.' });
+  }
+  const existing = db.find(
+    'announcementReactions',
+    (item) => item.announcementId === announcement.id
+      && item.userId === req.user.id
+  );
+  if (existing) {
+    db.remove('announcementReactions', existing.id);
+  } else {
+    db.insert('announcementReactions', {
+      announcementId: announcement.id,
+      userId: req.user.id,
+    });
+  }
+  res.redirect('/dashboard');
+});
+
 router.post('/:id/archive', requireRole('admin'), (req, res) => {
   const announcement = db.byId('announcements', req.params.id);
   if (!announcement) {

@@ -101,8 +101,8 @@
           <svg class="process-preview__art" viewBox="0 0 470 210" role="presentation">
             <defs>
               <linearGradient id="previewBg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#edf1ea"/>
-                <stop offset="1" stop-color="#dfe5da"/>
+                <stop offset="0" stop-color="#26335a"/>
+                <stop offset="1" stop-color="#182d3e"/>
               </linearGradient>
               <linearGradient id="cameraBody" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#536779"/>
@@ -237,17 +237,23 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand brand-footer" href="/">
-      <span class="brand-mark" aria-hidden="true">◈</span>
-      <span>CCS OrgHub<small>Equipment services</small></span>
-    </a>
     <p>Shared resources, handled with care.</p>
     <nav class="site-footer-links" aria-label="Support and policies">
       <a href="/help">Help &amp; Support</a>
-      <a href="/terms">Terms &amp; Conditions</a>
+      <a href="/terms" id="open-terms">Terms &amp; Conditions</a>
     </nav>
     <span>© <%= new Date().getFullYear() %> CCS OrgHub</span>
   </footer>
+  <dialog class="landing-terms-dialog" id="terms-dialog" aria-labelledby="terms-dialog-title">
+    <header class="landing-terms-dialog__header">
+      <h2 id="terms-dialog-title">Terms &amp; Conditions</h2>
+      <button type="button" id="close-terms" aria-label="Close Terms &amp; Conditions">×</button>
+    </header>
+    <div class="landing-terms-dialog__body">
+      <%- include('partials/terms-content') %>
+    </div>
+  </dialog>
+  <script src="/js/signup.js"></script>
   <script src="/js/landing-3d.js"></script>
 </body>
 </html>

@@ -32,6 +32,7 @@ app.use(
 );
 app.use(attachLocals);
 
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/', require('./routes/home'));
 app.use('/', require('./routes/auth'));
 app.use('/', require('./routes/dashboard'));
@@ -49,21 +50,4 @@ app.use((err, req, res, next) => {
   res.status(500).render('error', { title: 'Error', message: 'Something went wrong.' });
 });
 
-const PORT = process.env.PORT || 3000;
-
-async function start() {
-  const db = require('./data/db');
-  await db.load();
-  require('./data/seed')();
-  await db.flush();
-
-  app.listen(PORT, () => {
-    console.log(`CCS OrgHub running on http://localhost:${PORT}`);
-    console.log(`MySQL database: ${process.env.DB_NAME || 'equipment_borrowing_system_db'}`);
-  });
-}
-
-start().catch((error) => {
-  console.error('Unable to start CCS OrgHub:', error.message);
-  process.exit(1);
-});
+module.exports = app;

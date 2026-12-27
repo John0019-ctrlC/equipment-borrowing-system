@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Create account · CCS OrgHub</title>
   <link rel="stylesheet" href="/css/signup.css">
+  <link rel="stylesheet" href="/css/content-pages.css">
 </head>
 <body>
   <main class="auth-card">
     <div class="auth-brand"><span class="brand-mark" aria-hidden="true">◈</span> CCS OrgHub</div>
     <h1>Create your account</h1>
     <p class="muted">Create an account to request equipment and track your borrowings.</p>
-    <p class="muted signup-terms">Review the <a href="/terms">draft Terms &amp; Conditions</a> before using the service.</p>
     <% if (error) { %><div class="error" role="alert"><%= error %></div><% } %>
     <% if (googleEnabled) { %>
       <a class="auth-google" href="/auth/google"><span aria-hidden="true">G</span> Sign up with CSPC Google Account</a>
@@ -41,12 +41,27 @@
       <input id="email" name="email" type="email" value="<%= form.email || '' %>" required>
       <label for="password">Password (min. 8 characters)</label>
       <input id="password" name="password" type="password" minlength="8" required>
+      <button class="terms-review-button" type="button" id="open-terms">Review Terms &amp; Conditions</button>
+      <label class="terms-consent" for="termsAccepted">
+        <input id="termsAccepted" name="termsAccepted" type="checkbox" value="1" <%= form.termsAccepted === '1' ? 'checked' : '' %> required>
+        <span>I have reviewed and agree to the Terms &amp; Conditions.</span>
+      </label>
       <% if (recaptchaSiteKey) { %>
         <div class="g-recaptcha" data-sitekey="<%= recaptchaSiteKey %>"></div>
       <% } %>
       <button type="submit">Create account</button>
     </form>
+    <dialog class="terms-dialog" id="terms-dialog" aria-labelledby="terms-dialog-title">
+      <header class="terms-dialog__header">
+        <h2 id="terms-dialog-title">Terms &amp; Conditions</h2>
+        <button class="terms-dialog__close" type="button" id="close-terms" aria-label="Close Terms &amp; Conditions">×</button>
+      </header>
+      <div class="terms-dialog__body">
+        <%- include('partials/terms-content') %>
+      </div>
+    </dialog>
     <% if (recaptchaSiteKey) { %><script src="https://www.google.com/recaptcha/api.js" async defer></script><% } %>
+    <script src="/js/signup.js" defer></script>
     <p class="alt">Already registered? <a href="/login">Sign in</a></p>
   </main>
 </body>

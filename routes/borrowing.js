@@ -10,6 +10,7 @@ const {
   reserveStock,
   releaseStock,
 } = require('../services/borrowing');
+const { recordEquipmentUpdate } = require('../services/equipment-updates');
 
 const router = express.Router();
 
@@ -239,7 +240,12 @@ router.post('/requests/:id/confirm-return', requireRole('admin'), (req, res) => 
     req.flash('error', 'This borrowing is not waiting for return confirmation.');
     return res.redirect('/borrowing/requests');
   }
+  const item = db.byId('equipment', b.equipmentId);
+  const wasUnavailable = item && item.available < 1;
   releaseStock(b.equipmentId, b.quantity);
+  if (wasUnavailable && item.available > 0) {
+    recordEquipmentUpdate(item, 'restocked', b.quantity);
+  }
   db.update('borrowings', b.id, {
     status: 'returned',
     actualReturn: b.returnReportedAt.slice(0, 10),

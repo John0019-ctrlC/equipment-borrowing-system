@@ -10,6 +10,7 @@ const {
   isStoredCover,
 } = require('../services/images');
 const asyncRoute = require('../services/async-route');
+const { recordEquipmentUpdate } = require('../services/equipment-updates');
 
 const router = express.Router();
 const DEFAULT_CATEGORIES = ['Audio & Visual', 'Computer & Accessories', 'Sports & Recreation', 'Event Supplies', 'Tools & Maintenance'];
@@ -86,7 +87,7 @@ router.post('/', requireRole('admin'), receiveCover('/equipment'), asyncRoute(as
     ? await storeCover(req.file, req.imageExtension, 'equipment')
     : '';
   try {
-    db.insert('equipment', {
+    const item = db.insert('equipment', {
       name: req.body.name.trim(),
       category: req.body.category.trim(),
       total: qty,
@@ -95,6 +96,7 @@ router.post('/', requireRole('admin'), receiveCover('/equipment'), asyncRoute(as
       maxDays: 7,
       coverImage,
     });
+    recordEquipmentUpdate(item, 'new', qty);
   } catch (error) {
     if (coverImage) await removeCover(coverImage, 'equipment');
     throw error;

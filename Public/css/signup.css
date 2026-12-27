@@ -1,4 +1,45 @@
 @import url('/css/login.css');
 .auth-card { width: min(520px, 100%); }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.terms-review-button { width: auto; margin: 1rem 0 0; padding: 0; background: transparent; color: #1d4ba8; text-align: left; text-decoration: underline; font-size: .85rem; }
+.terms-consent { display: flex; align-items: flex-start; gap: .55rem; margin: .65rem 0 0; font-size: .85rem; line-height: 1.45; }
+.terms-consent input { width: auto; margin: .15rem 0 0; flex: 0 0 auto; }
+.terms-dialog { width: min(760px, calc(100% - 2rem)); max-height: 88vh; padding: 1.25rem; overflow: hidden; border: 1px solid #cfd9f3; border-radius: 16px; color: #0f1a3a; background: #fff; box-shadow: 0 18px 48px rgba(11, 31, 64, .2); }
+.terms-dialog::backdrop { background: rgba(2, 20, 60, .42); backdrop-filter: blur(5px); }
+.terms-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+.terms-dialog__header h2 { margin: 0; font-size: 1.2rem; }
+.terms-dialog__close { width: 36px; height: 36px; flex: 0 0 36px; margin: 0; padding: 0; background: transparent; color: #5d6b8a; font-size: 1.5rem; line-height: 1; }
+.terms-dialog__body { max-height: calc(88vh - 6rem); overflow-y: auto; }
+.terms-dialog .terms-document { padding: 1rem; border-radius: 12px; }
+.terms-dialog .terms-document section + section { margin-top: 1rem; padding-top: .9rem; }
 @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+
+.terms-review-button {
+  color: #a8c1ff;
+  background: transparent;
+  box-shadow: none;
+  text-decoration-color: rgba(168, 193, 255, .55);
+}
+.terms-review-button:hover { color: #c0b4ff; background: transparent; box-shadow: none; }
+.terms-consent { color: #cbd5ef; }
+.terms-dialog {
+  border-color: rgba(172, 190, 255, .2);
+  color: #e7edff;
+  background: linear-gradient(145deg, #20294a, #121a31 65%, #172c3a);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+}
+.terms-dialog::backdrop { background: rgba(3, 7, 18, .76); }
+.terms-dialog__header h2 { color: #edf1ff; }
+.terms-dialog__close { color: #d3ddfa; }
+.terms-dialog__close:hover { background: rgba(156, 178, 255, .1); box-shadow: none; filter: none; transform: none; }
+.terms-dialog .terms-document { color: #e7edff; }
+.terms-dialog .terms-document section + section { border-top-color: rgba(169, 189, 255, .15); }
+.terms-dialog .terms-document h2 { color: #e8edff; }
+.terms-dialog .terms-document p,
+.terms-dialog .terms-updated { color: #b1bdd8; }
+.terms-dialog .terms-document a { color: #a9c2ff; }
+.terms-dialog .terms-draft-notice {
+  border-color: rgba(230, 194, 100, .24);
+  color: #f5dc8c;
+  background: linear-gradient(110deg, rgba(106, 80, 27, .45), rgba(77, 60, 32, .35));
+}
