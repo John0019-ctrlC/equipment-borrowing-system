@@ -4,6 +4,8 @@
 
 The local evidence covers 36 numbered cases. TC-01–28 and TC-30–36 were rerun on isolated data. [First run](lab-current.txt) · [Second run](lab-repeat.txt) · [17 role scenarios](role-current.txt). TC-29 adds a separate browser check after the authentication layout change. The counts do not establish manual completion or full coverage of the instructor's Must requirements.
 
+[Evidence index and manual retest sheet](lab-1.1.md)
+
 ## Reproducible findings
 
 - DEF-008. Inventory Edit could not focus the name input. The [role tests](role-buttons.txt) exercise editing, saving and removal.
