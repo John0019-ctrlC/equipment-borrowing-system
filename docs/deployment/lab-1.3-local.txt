@@ -1,0 +1,7 @@
+2026-12-28T02:48:09.733Z LOCAL REHEARSAL http://127.0.0.1:33603
+PASS GET /health 200
+PASS GET /borrowing/mine 302 to /login
+PASS GET /login 200
+PASS GET /signup 200
+GET /health 200
+GET /borrowing/mine 302 http://127.0.0.1:33603/login
