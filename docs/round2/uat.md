@@ -1,4 +1,4 @@
-# User acceptance testing • awaiting participants
+# User acceptance testing • reported sessions
 
 Recruit at least two intended users outside the team on the actual deployment using invented records. Do not coach them. Record hesitation over five seconds, wrong turns and spoken questions with timestamps. Stop after two minutes stuck. Ask “What was confusing?” and “What did you expect to happen?”
 
@@ -11,8 +11,8 @@ Adviser | Decide the science fair plan and leave a reason.
 
 Participant | Role | Date and device | Completed | Time | Timestamped observations and quotes | DEF link
 ---|---|---|---|---|---|---
-P1 · Justine (reserved alias, pending) | Student | — | — | — | — | —
-P2 · Vian (reserved alias, pending) | Student | — | — | — | — | —
+P1 | Unconfirmed | Not supplied | Yes (reported) | 10 minutes | Some confusion with the buttons | Pending clarification
+P2 | Unconfirmed | Not supplied | Yes (reported) | 15 minutes | Simple and good admin panel | None reported
 
 Log each issue with severity and priority. During freeze fix Critical and P1 items only and explain other deferrals in Known issues.
 
@@ -33,4 +33,4 @@ Choose the appropriate role set. For two students use separate records. For a st
 
 ## Summary
 
-Participants 0. Tasks observed 0. Completion rate and median time unavailable. Defects produced unknown.
+Two sessions reported by the team: 2/2 completed (100% session-level completion), mean and median reported session duration 12.5 minutes. Task-level success, unaided status, participant eligibility, devices and timestamped observations remain unconfirmed. Button confusion requires clarification before a defect can be classified. No formal defect confirmed.

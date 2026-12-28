@@ -27,7 +27,8 @@ On 28 December 2026, two runs of npm test on main b14a1cb each passed 43 Vitest 
 
 - [Deployment record](deployment/deployment-record.md) · [HTTP and browser results](deployment/smoke-test.md) · [Audit](deployment/audit.txt) · [User guide](deployment/user-guide.md)
 - [Setup](../README.md) · [Architecture](architecture.md) · [Schema](schema.md) · [Turnover](deployment/turnover.md)
-- **Evidence pending** — live registration, member request and matching admin decision, release and rollback details, and another group's [signed clean-clone record](deployment/clean-clone.md).
+- **Additional live evidence** — [BR-0004 return lifecycle](deployment/smoke-test.md): team member confirmed return closure and stock reconciliation (8/10 to 9/10). This is not UAT.
+- **Evidence pending** — original live registration, member request and matching approval evidence, release and rollback details, and another group's [signed clean-clone record](deployment/clean-clone.md).
 
 ## Lab 1.4 · Round 2 evaluation
 
@@ -35,4 +36,4 @@ BorrowBuddy separates stock reservation from physical receipt. This allows staff
 
 - [Change history](round2/critique-to-change.md) · [Critique](round2/critique-draft.md) · [Comparison](round2/comparison.md) · [Source evidence](round2/lab-1.4.md)
 - [Acceptance tasks](round2/uat.md) · [Observation sheet](round2/uat-observations.csv) · [Sprint review](round2/sprint-review.md) · [Presentation](../ROUND-2.md)
-- **Evidence pending** — informal positive feedback is recorded in the change history. No dated Round 1 comments or participant observations were supplied. Run tasks with at least two intended users outside the team, record actual timings and findings, and rehearse on the venue network. Each member sends a private peer evaluation directly to the instructor.
+- **Evidence pending** — informal positive feedback is recorded in the change history. No dated Round 1 comments were supplied. Two UAT sessions were reported, both completed (10 and 15 minutes); see [UAT](round2/uat.md). Confirm participant eligibility, unaided task outcomes and specific button confusion; rehearse on the venue network. Each member sends a private peer evaluation directly to the instructor.

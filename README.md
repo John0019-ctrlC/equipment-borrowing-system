@@ -116,7 +116,7 @@ Students can like a published announcement, remove their own like and see recent
 
 ## Known issues
 
-The localhost CAPTCHA key requires localhost. The demo redirects login and signup from the loopback IP. Complete Google sign-in and CAPTCHA verification with a real authorized account before the presentation. The dedicated database account still requires a host-level check. Single-instance storage limits scaling. Uploads need persistent storage. Offline notifications and admin self-service recovery remain unavailable. These require infrastructure and identity policy beyond the local rehearsal. The authenticated live workflows, independent clone, accessibility sign-off and UAT remain unverified. No real counterpart findings have been supplied.
+The localhost CAPTCHA key requires localhost. The demo redirects login and signup from the loopback IP. Complete Google sign-in and CAPTCHA verification with a real authorized account before the presentation. The dedicated database account still requires a host-level check. Single-instance storage limits scaling. Uploads need persistent storage. Offline notifications and admin self-service recovery remain unavailable. These require infrastructure and identity policy beyond the local rehearsal. Live administrator access and BR-0004 return closure were observed; original registration and approval evidence, independent clone and accessibility sign-off remain unverified. Two UAT sessions were reported; button confusion requires clarification and task-level results remain unverified. No real counterpart findings have been supplied.
 
 ## AI-use disclosure
 

@@ -55,3 +55,16 @@ Log out and revisit dashboard | Redirected to sign-in | [Login](logout.png)
 Restart with unchanged secret | Session remained authenticated | [Restart](restart.png)
 
 Repeat against the approved HTTPS URL after deployment. Record build, timestamp, device and redacted responses. Keep the local evidence separate.
+
+## Additional live lifecycle check — 28 December 2026
+
+Team member Ian Nash Antioquia manually completed the return portion of synthetic request BR-0004 (one projector) on the hosted application. The earlier registration, submission and approval were reported by Codex and were not independently witnessed in this check.
+
+| Observation | Result |
+|---|---|
+| Return Pending; handover and receipt/return report displayed | Observed; handover 13:25, receipt/report 13:26 as displayed |
+| Operations > Extensions and returns; zero damaged and lost units | Observed |
+| Administrator selected All units good | BR-0004 closed; Damaged: 0. Lost: 0 |
+| Final request and inventory | Returned; confirmation queue 0; available stock increased from 8/10 to 9/10; administrator confirmation displayed 13:58 |
+
+This is a team-operated functional smoke check, not independent UAT. Times are UI display values; timezone not verified. Screenshots were supplied in the team's chat but are not attached to this commit. Registration and original approval screenshots, host restart and independent signed clone remain pending.
