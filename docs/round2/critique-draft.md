@@ -50,3 +50,8 @@ Severity estimates describe the practical impact of the visible design. The crit
 Ask Group 5 to demonstrate pickup, a cancelled reservation and a return involving damaged equipment. Record actual results before revising severity. The video alone cannot establish server-side permissions, data security, concurrent stock handling or response times. The instructor's live review remains outstanding.
 
 [Comparison, questions and speaking notes](comparison.md)
+
+
+## Feedback for Group 5
+
+The dashboard gives borrowers a useful way to follow their requests and open the details. One improvement would be to show the request number and a direct link immediately after submission. That would help a student distinguish two requests for the same equipment. A visible due-date label would also make the date easier to interpret. These suggestions come from the source comparison.

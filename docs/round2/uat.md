@@ -11,8 +11,8 @@ Adviser | Decide the science fair plan and leave a reason.
 
 Participant | Role | Date and device | Completed | Time | Timestamped observations and quotes | DEF link
 ---|---|---|---|---|---|---
-P1 pending | Student | — | — | — | — | —
-P2 pending | Administrator | — | — | — | — | —
+P1 · Justine (reserved alias, pending) | Student | — | — | — | — | —
+P2 · Vian (reserved alias, pending) | Student | — | — | — | — | —
 
 Log each issue with severity and priority. During freeze fix Critical and P1 items only and explain other deferrals in Known issues.
 

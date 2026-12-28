@@ -1,0 +1,12 @@
+937c416 • Windows • local isolated test database
+ Test Files  1 passed (1)
+      Tests  43 passed (43)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2457.9147
+Browser checks passed
