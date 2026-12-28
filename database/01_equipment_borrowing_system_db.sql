@@ -106,9 +106,7 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`user_id`, `full_name`, `student_id`, `email`, `password`, `role`, `created_at`) VALUES
-(1, 'Admin', NULL, 'admin@cspc.edu.ph', '$2b$10$xReO8vfWe8fpzo6VGkQB0OrlGJC3sjR3toBsus7vbSxqnIaEe0d1.', 'admin', '2026-10-14 13:23:34'),
-(2, 'Test Student', '2024-0001', 'student@cspc.edu.ph', '$2b$10$PwKEtQC9A363U9w8gblEbeMAv4gXF2t8lySj8K5e2R44K2lFWSgOy', 'student', '2026-10-14 13:23:34');
+-- Historical user seed records omitted for privacy. Create authorized accounts through application setup.
 
 --
 -- Indexes for dumped tables
