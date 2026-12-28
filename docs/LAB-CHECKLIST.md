@@ -40,7 +40,7 @@ Database-backed session store; survives a restart | Local | [smoke-test.md](depl
 .env.example complete; real SESSION_SECRET stored only on the host | Partial | [.env.example](../.env.example) — Host configuration unverified. Never upload .env.
 docs/deployment/audit.txt | Local | [audit.txt](deployment/audit.txt) — [History scan](deployment/history-review.txt) and [two local starts](deployment/release-check.txt). Repeated twice on main b14a1cb.
 A live, reachable HTTPS URL | Verified | [Render login](https://equipment-borrowing-system-huoq.onrender.com/login) — [HTTP checks passed](deployment/smoke-test.md).
-docs/deployment/smoke-test.md — two curl results and five browser checks | Partial | [smoke-test.md](deployment/smoke-test.md) — Replace pending live checks with dated evidence.
+docs/deployment/smoke-test.md — two curl results and five browser checks | Partial | [smoke-test.md](deployment/smoke-test.md) — BR-0004 return closure and stock reconciliation documented; original registration and approval evidence pending.
 README.md with every required section | Partial | [README.md](../README.md) — Add the confirmed live link and deployment limitations.
 docs/deployment/user-guide.md — by task, invented data only | Draft | [user-guide.md](deployment/user-guide.md) — Validate instructions on the hosted build.
 docs/architecture.md, docs/schema.md, docs/deployment/deployment-record.md, docs/deployment/turnover.md | Partial | [architecture.md](architecture.md) — Check [schema](schema.md), [deployment](deployment/deployment-record.md) and [turnover](deployment/turnover.md).
