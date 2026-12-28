@@ -2,6 +2,14 @@
 
 The team has no confirmed Round 1 feedback or participant records yet. The [change table](critique-to-change.md) separates internal fixes from external feedback. The [Group 5 video critique](critique-draft.md) and [comparison](comparison.md) are preparation for an agreed live review.
 
+## Group 5 source review
+
+[Group 5 repository](https://github.com/Jopschool/equipment-borrowing-system/tree/2a85e02024ba602291288948f4a7f4d282c86d92) • revision `2a85e02024ba602291288948f4a7f4d282c86d92`. The recording may show a different build. These notes come from reading templates and routes. Live behavior and participant feedback remain unverified.
+
+- **R2-01 — Approval and pickup.** The [approval instructions](https://github.com/Jopschool/equipment-borrowing-system/blob/2a85e02024ba602291288948f4a7f4d282c86d92/views/requests.ejs#L10-L16) describe checkout on approval. The [dashboard](https://github.com/Jopschool/equipment-borrowing-system/blob/2a85e02024ba602291288948f4a7f4d282c86d92/views/dashboard.ejs#L205-L208) counts approved items as currently borrowed. BorrowBuddy separates approval and handover. Ask whether Group 5 approves at the counter. A separate pickup state would help if the two events occur at different times.
+- **R2-02 — Tracking exists.** The [success message](https://github.com/Jopschool/equipment-borrowing-system/blob/2a85e02024ba602291288948f4a7f4d282c86d92/routes/requests.js#L191-L193) identifies quantity and equipment. The [dashboard row](https://github.com/Jopschool/equipment-borrowing-system/blob/2a85e02024ba602291288948f4a7f4d282c86d92/views/dashboard.ejs#L228-L251) links to [details with a request number](https://github.com/Jopschool/equipment-borrowing-system/blob/2a85e02024ba602291288948f4a7f4d282c86d92/views/request-detail.ejs#L4). Showing that number and link in the confirmation would help distinguish repeat requests for the same item.
+- **R2-03 — Date entry.** The [date field](https://github.com/Jopschool/equipment-borrowing-system/blob/2a85e02024ba602291288948f4a7f4d282c86d92/views/dashboard.ejs#L194-L197) has a visually hidden due-date label. The [detail page](https://github.com/Jopschool/equipment-borrowing-system/blob/2a85e02024ba602291288948f4a7f4d282c86d92/views/request-detail.ejs#L36-L38) displays the due date. Ask users what the date means before submission. If they confuse pickup and return, add a visible “Due date” prompt beside the field.
+
 ## Verify the video observations
 
 Reference | Question for the agreed demonstration | What to record

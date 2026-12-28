@@ -1,7 +1,9 @@
 # Laboratory 1.4 | Round 2 critique of Group 5
 
+**Source update** • [Group 5 code review](lab-1.4.md#group-5-source-review) confirms that tracking exists through the dashboard and request details. The video notes below refer to the recorded build.
+
 **Prepared for the BorrowBuddy team to review**
-Source • Group 5 equipment borrowing demonstration, appdev.mp4 (class recording, link omitted), 8:20. Review based on sampled visual playback, especially 4:03–5:49. Audio was not assessed. The steps below describe how to verify the observations in the recording. No live counterpart tests or source inspection are claimed.
+Source • Group 5 equipment borrowing demonstration, appdev.mp4 (class recording, link omitted), 8:20. Review based on sampled visual playback, especially 4:03–5:49. Audio was not assessed. The steps below describe how to verify the observations in the recording. The separate source review above supplements these observations. Live review is pending.
 
 ## What worked well
 
