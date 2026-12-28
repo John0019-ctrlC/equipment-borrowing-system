@@ -23,11 +23,11 @@ On 28 December 2026, two runs of npm test on main b14a1cb each passed 43 Vitest 
 
 ## Lab 1.3 · Deployment and turnover
 
-[Render](https://equipment-borrowing-system-huoq.onrender.com/) returned healthy JSON and redirected a signed-out visitor from personal loans to login. Login and signup forms also loaded. These checks verify public access. An authenticated transaction requires a separate browser run.
+[Render](https://equipment-borrowing-system-huoq.onrender.com/) returned healthy JSON and redirected a signed-out visitor from personal loans to login. Login and signup forms also loaded. These checks verify public access. [Live admin login, inventory dialog and logout](deployment/smoke-test.md) passed. The [fresh clone rehearsal](deployment/clean-clone.md) also passed on the local machine.
 
 - [Deployment record](deployment/deployment-record.md) · [HTTP and browser results](deployment/smoke-test.md) · [Audit](deployment/audit.txt) · [User guide](deployment/user-guide.md)
 - [Setup](../README.md) · [Architecture](architecture.md) · [Schema](schema.md) · [Turnover](deployment/turnover.md)
-- **Evidence pending** — five live browser steps, release and rollback details, and another group's [signed clean-clone record](deployment/clean-clone.md).
+- **Evidence pending** — live registration, member request and matching admin decision, release and rollback details, and another group's [signed clean-clone record](deployment/clean-clone.md).
 
 ## Lab 1.4 · Round 2 evaluation
 
@@ -35,4 +35,4 @@ BorrowBuddy separates stock reservation from physical receipt. This allows staff
 
 - [Change history](round2/critique-to-change.md) · [Critique](round2/critique-draft.md) · [Comparison](round2/comparison.md) · [Source evidence](round2/lab-1.4.md)
 - [Acceptance tasks](round2/uat.md) · [Observation sheet](round2/uat-observations.csv) · [Sprint review](round2/sprint-review.md) · [Presentation](../ROUND-2.md)
-- **Evidence pending** — no confirmed Round 1 comments or participant observations. Run tasks with at least two intended users outside the team, record actual timings and findings, and rehearse on the venue network. Each member sends a private peer evaluation directly to the instructor.
+- **Evidence pending** — informal positive feedback is recorded in the change history. No dated Round 1 comments or participant observations were supplied. Run tasks with at least two intended users outside the team, record actual timings and findings, and rehearse on the venue network. Each member sends a private peer evaluation directly to the instructor.

@@ -1,5 +1,7 @@
 # Round 1 reconciliation
 
+Group 6 relayed informal feedback from Group 5. In paraphrase, they liked BorrowBuddy and reported no particular problem. The timing of that conversation is unconfirmed. No change was requested, so no issue or fix is attributed to it. This is separate from a formal inspection or a dated Round 1 record.
+
 The team reports no specific Round 1 comments from the instructor or counterpart. No external items to reconcile. The integration PR is linked for traceability. No separate feedback issues were supplied. The following changes are verified against the supplied project only. Do not attribute these to the instructor or other team without their original feedback.
 
 Local observation | Round 1 ID | Issue / PR | Change | Evidence

@@ -1,3 +1,16 @@
+# Live administrator test • 28 December 2026
+
+[Render login](https://equipment-borrowing-system-huoq.onrender.com/login) · Windows in-app browser · AI-operated test with an authorized existing administrator account. Screenshots are cropped to exclude credentials and personal records.
+
+Action | Observed outcome | Evidence
+---|---|---
+Complete reCAPTCHA and sign in | Passed. The browser opened /dashboard and displayed the administrator workspace. | [Dashboard](live/dashboard.jpg)
+Open Equipment Inventory and choose Add Equipment | Passed. The dialog showed item, category, quantity, specification and photo controls. Cancel closed it and focus returned to Add Equipment. | [Empty form](live/inventory-dialog.jpg)
+Open Borrowing Request | Passed. The protected queue displayed its filter and All Requests heading. No request was acted on. | Browser observation only
+Log out, then reopen /dashboard | Passed. Both actions led to /login with blank fields. | [After logout](live/after-logout.jpg)
+
+Two of the five required live browser outcomes were verified here. Registration, a new member request with reference and a matching privileged decision remain unverified on Render. The local rehearsal below covers those paths on test data. No production inventory or borrowing records were modified.
+
 # Live Render retest • 28 December 2026, 13:03 UTC
 
 The earlier health failure below cleared on retest. The hosting revision was not exposed by the endpoint.
@@ -16,7 +29,7 @@ PASS GET /login 200
 PASS GET /signup 200
 ```
 
-Five authenticated browser steps still require live evidence. On an approved test account, capture registration, login, a request reference, the matching admin decision and the post-logout redirect. Redact personal data.
+At the time of this earlier HTTP run, browser testing was pending. On an approved test account, capture registration, login, a request reference, the matching admin decision and the post-logout redirect. Redact personal data.
 
 ## Earlier Render HTTPS checks • 28 December 2026, 03:18 UTC
 
