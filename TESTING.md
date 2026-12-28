@@ -18,7 +18,7 @@ Run on December 27, 2026 with Node 24, XAMPP MariaDB 10.4.32, and Microsoft Edge
 
 Run `npm.cmd test` against a local test server. Tests create a randomly named temporary schema and drop only that schema. They require CREATE DATABASE, DROP DATABASE and TRIGGER privileges for the test account. Set DB_PORT, DB_USER and DB_PASS as needed. The intentional rollback message is expected.
 
-For optional browser checks install Playwright separately, make it available to Node and install Edge. In PowerShell set `$env:CHECK_BROWSER='1'` before running tests. The browser signs in, opens Operations, checks width at 1440 and 390 pixels and verifies that print mode shows the report and hides recovery. Screenshots are [desktop](operations-1440.png) and [phone width](operations-390.png).
+For optional browser checks install Playwright separately, make it available to Node and install Edge. In PowerShell set `$env:CHECK_BROWSER='1'` before running tests. The browser signs in, opens Operations, checks width at 1440 and 390 pixels and verifies that print mode shows the report and hides recovery. Screenshots are [desktop](docs/evidence/operations-1440.png) and [phone width](docs/evidence/operations-390.png).
 
 The first phone-width capture showed navigation crowding the page. A compact scrollable navigation row and immediate width changes corrected it. The browser test waits for layout transitions and checks usable content width.
 

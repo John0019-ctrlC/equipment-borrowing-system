@@ -50,7 +50,7 @@ For a separate installation, environment variables, production configuration and
 | Deployment | [Deployment record](docs/deployment/deployment-record.md), [smoke tests](docs/deployment/smoke-test.md) |
 | User guide | [Student and staff guide](docs/deployment/user-guide.md) |
 | System design | [Architecture](docs/architecture.md), [schema](docs/schema.md) |
-| Presentation | [Round 2 guide](ROUND-2.md) |
+| Presentation | [Round 2 guide](docs/round2/ROUND-2.md) |
 
 ## Testing
 

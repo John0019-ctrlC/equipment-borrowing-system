@@ -36,7 +36,7 @@ Express routes render EJS templates. middleware/auth.js checks active accounts, 
 
 Use one Node process per database. POST handlers and the Google callback work on private snapshots. Successful mutations commit on redirect or a successful attendance JSON response. Rendering a validation error discards the draft. A concurrent stale draft receives 409 and a failed save returns 503. Sign in and retry after reviewing current state. File uploads and sessions are outside SQL transactions. Do not edit the database while the server is running. For larger deployments migrate to normalized rows and row-level concurrency control. Activity history is operational, not tamper-proof. Conditions are counted per equipment type, without individual serial numbers.
 
-See [test evidence](../TESTING.md) and [presentation guide](../ROUND-2.md).
+See [test evidence](../TESTING.md) and [presentation guide](round2/ROUND-2.md).
 
 ## Clean clone
 

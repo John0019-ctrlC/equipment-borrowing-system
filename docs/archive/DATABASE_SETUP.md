@@ -1,4 +1,4 @@
-> Historical relational setup. For the integrated application use [MIGRATION.md](MIGRATION.md) and [README.md](README.md).
+> Historical relational setup. For the integrated application use [MIGRATION.md](../../MIGRATION.md) and [README.md](../../README.md).
 
 # Connect BorrowBuddy (CCS OrgHub) to MySQL — Step by Step
 
