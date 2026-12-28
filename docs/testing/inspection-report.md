@@ -1,6 +1,10 @@
-# Counterpart inspection • missing
+# Counterpart inspection • team session pending
 
-Repository, commit, module, date, 35-minute review, author, reader, inspector, recorder and moderator are unconfirmed. No findings received or issued. Conduct a separate 15-minute team walkthrough of routes/borrowing.js and data/db.js first.
+[Group 5 repository](https://github.com/Jopschool/equipment-borrowing-system/tree/2a85e02024ba602291288948f4a7f4d282c86d92) at commit `2a85e02024ba602291288948f4a7f4d282c86d92`. Confirm this revision with the author before the session.
+
+Suggested walkthrough • Follow the [submission redirect](https://github.com/Jopschool/equipment-borrowing-system/blob/2a85e02024ba602291288948f4a7f4d282c86d92/routes/requests.js#L191-L193) to the [tracking table](https://github.com/Jopschool/equipment-borrowing-system/blob/2a85e02024ba602291288948f4a7f4d282c86d92/views/dashboard.ejs#L228-L251) and [request number](https://github.com/Jopschool/equipment-borrowing-system/blob/2a85e02024ba602291288948f4a7f4d282c86d92/views/request-detail.ejs#L4). Ask the reader to identify which row matches a second submission for the same item. Record the actual outcome during inspection.
+
+The module, date, 35-minute review, author, reader, inspector, recorder and moderator are unconfirmed. No findings received or issued. Conduct a separate 15-minute team walkthrough of routes/borrowing.js and data/db.js first.
 
 Check SQL parameters, escaping, validation, ownership and roles, safe errors, secret handling, naming, function scope, AI coverage and traceability. Record observations before discussing fixes.
 
