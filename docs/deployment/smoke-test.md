@@ -52,7 +52,7 @@ Log in | Admin reached dashboard | [Admin](admin.png)
 Submit a request | Confirmation displayed BR-0001 | [Reference](submit.png)
 Review as admin | Approval appeared in the student's action list | [Review](review.png) · [Student view](approved.png)
 Log out and revisit dashboard | Redirected to sign-in | [Login](logout.png)
-Restart with unchanged secret | Session remained authenticated | [Restart](restart.png)
+Restart with unchanged secret | Session remained authenticated | Written local observation only; the former screenshot duplicated signup.png and does not independently verify a restart.
 
 Repeat against the approved HTTPS URL after deployment. Record build, timestamp, device and redacted responses. Keep the local evidence separate.
 
