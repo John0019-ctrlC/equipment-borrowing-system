@@ -2,7 +2,7 @@
 <p class="crumb"><a href="/announcements">Announcements</a> &gt; Modify announcement</p>
 <h1>Modify announcement</h1>
 <section class="card edit-form-card">
-  <form method="post" action="/announcements/<%= announcement.id %>/edit" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<%= csrf %>">
+  <form method="post" action="/announcements/<%= announcement.id %>/edit" enctype="multipart/form-data">
     <label for="announcement-title">Title</label>
     <input id="announcement-title" name="title" value="<%= announcement.title %>" required>
     <label for="announcement-message">Message</label>

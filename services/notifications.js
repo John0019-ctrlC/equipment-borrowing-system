@@ -70,9 +70,9 @@ function buildNotifications(user, now = new Date()) {
         const details = {
           pending: ['Request submitted', 'Your borrowing request is waiting for review.', 'pending'],
           'awaiting-receipt': ['Confirm your equipment handover', 'Please confirm that you received the approved equipment.', 'action'],
-
+          overdue: ['Equipment return is overdue', 'Please contact the equipment office about the return.', 'overdue'],
           'return-pending': ['Return report received', 'The equipment administrator needs to confirm the return.', 'action'],
-          rejected: ['Borrowing request declined', 'Your borrowing request was not approved.', 'closed'],
+          rejected: ['Borrowing request declined', 'Your borrowing request was not approved.', 'pending'],
           returned: ['Borrowing complete', 'Your equipment return has been recorded.', 'returned'],
           active: ['Borrowing is active', 'Your equipment borrowing is now active.', 'active'],
         }[status];
@@ -104,20 +104,6 @@ function buildNotifications(user, now = new Date()) {
       });
   }
 
-  for (const b of db.all('borrowings')) {
-    const admin = user.role === 'admin';
-    if (!admin && b.userId !== user.id) continue;
-    const status = displayStatus(b);
-    const date = now.toLocaleDateString('sv-SE');
-    if (status === 'overdue') {
-      items.unshift(notification('late-'+b.id+'-'+date, 'action', 'Daily overdue reminder',
-        b.code+' · Due '+b.returnDate, admin?'/borrowing/requests?status=overdue':'/borrowing/mine?tab=overdue',now.toISOString()));
-    }
-    if (admin && b.extensionRequested) items.push(notification('extend-'+b.id+b.updatedAt,'action',
-      'Extension requested', b.code+' · '+(b.until||'Review request'),'/operations',createdAtOf(b)));
-    if (!admin && b.extensionResult && b.status==='approved') items.push(notification('review-'+b.id+b.updatedAt,'update',
-      'Extension '+b.extensionResult,b.code+' · Due '+b.returnDate,'/borrowing/mine?tab='+status,createdAtOf(b)));
-  }
   return items
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 30);

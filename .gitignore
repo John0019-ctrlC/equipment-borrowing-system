@@ -2,9 +2,3 @@ node_modules/
 data/store.json
 .env
 Public/uploads/
-
-.env.test
-*.sql
-!db/schema.sql
-
-client_secret*.json

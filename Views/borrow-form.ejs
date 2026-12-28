@@ -11,7 +11,7 @@
 
 <% if (error) { %><div class="flash flash-error" role="alert"><%= error %></div><% } %>
 
-<form method="post" action="/borrowing/new/<%= item.id %>" class="card grid-form"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<form method="post" action="/borrowing/new/<%= item.id %>" class="card grid-form">
   <div class="full"><h3>Borrowing Details</h3></div>
   <div><label>Borrower Name</label><input value="<%= user.name %>" disabled></div>
   <div><label>Student ID</label><input value="<%= user.schoolId %>" disabled></div>
@@ -21,9 +21,9 @@
     <input id="quantity" name="quantity" type="number" min="1" max="<%= item.available %>" value="<%= form.quantity || 1 %>" required></div>
   <div><label for="dateNeeded">Date Needed</label><input id="dateNeeded" name="dateNeeded" type="date" value="<%= form.dateNeeded || '' %>" required></div>
   <div><label for="returnDate">Expected Date Return</label><input id="returnDate" name="returnDate" type="date" value="<%= form.returnDate || '' %>" required></div>
-  <div class="full"><label for="purpose">Purpose of Borrowing</label><textarea id="purpose" name="purpose" minlength="5" maxlength="255" rows="3" required><%= form.purpose || '' %></textarea></div>
+  <div class="full"><label for="purpose">Purpose of Borrowing</label><textarea id="purpose" name="purpose" rows="3" required><%= form.purpose || '' %></textarea></div>
   <div class="full"><label for="notes">Notes (Optional)</label><textarea id="notes" name="notes" rows="2"><%= form.notes || '' %></textarea></div>
-  <div class="full"><label class="check"><input type="checkbox" name="agree" <%= form.agree ? "checked" : "" %> value="1" required> I acknowledge that I have agreed to the equipment borrowing rules and regulations.</label></div>
+  <div class="full"><label class="check"><input type="checkbox" name="agree" value="1" required> I acknowledge that I have agreed to the equipment borrowing rules and regulations.</label></div>
   <div class="full actions">
     <button class="btn btn-primary" type="submit">Submit Borrowing Request</button>
     <a class="btn" href="/equipment">Cancel</a>

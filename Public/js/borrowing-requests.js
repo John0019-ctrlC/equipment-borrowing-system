@@ -60,7 +60,7 @@
       commentInput.value = '';
       decisionForm.action = requestUrl + '/decision';
       handoverForm.action = requestUrl + '/handover';
-
+      returnForm.action = requestUrl + '/confirm-return';
 
       decisionForm.hidden = status !== 'pending';
       handoverForm.hidden = !(status === 'approved' && handoverRequired && !handoverAt);
@@ -68,18 +68,14 @@
 
       if (status === 'pending') {
         stageMessage.textContent = 'This request is awaiting an administrator decision.';
-      } else if (status === 'cancelled') {
-        stageMessage.textContent = 'The borrower cancelled this request. No handover is needed.';
-      } else if (status === 'rejected') {
-        stageMessage.textContent = 'This request was declined.';
       } else if (handoverRequired && !handoverAt) {
         stageMessage.textContent = 'Approved and reserved. Record the handover when the requester receives the equipment.';
       } else if (handoverRequired && !receivedAt) {
         stageMessage.textContent = 'Handover recorded. Waiting for the requester to confirm receipt.';
       } else if (status === 'returned') {
-        stageMessage.textContent = 'The administrator confirmed the return. Inventory has been reconciled.';
+        stageMessage.textContent = 'The administrator confirmed the return. Equipment stock is available again.';
       } else if (returnReportedAt) {
-        stageMessage.textContent = 'The requester reported the return. Review condition in Operations.';
+        stageMessage.textContent = 'The requester reported the return. Confirm physical receipt to complete the return and restore stock.';
       } else if (button.dataset.displayStatus === 'overdue') {
         stageMessage.textContent = 'This borrowing is overdue. The requester must report the return before you can confirm it.';
       } else if (button.dataset.displayStatus === 'active') {

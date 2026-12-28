@@ -11,7 +11,7 @@
 <% if (user.role === 'officer') { %>
 <details class="card">
   <summary><strong>+ New submission</strong></summary>
-  <form method="post" action="/approvals"><input type="hidden" name="_csrf" value="<%= csrf %>">
+  <form method="post" action="/approvals">
     <label for="type">Type</label>
     <select id="type" name="type" required>
       <% types.forEach(function(t){ %><option><%= t %></option><% }) %>
@@ -27,20 +27,20 @@
 </details>
 <% } %>
 
-<div class="records-wrap"><table class="table card records-grid">
+<table class="table card">
   <thead><tr><th>Type</th><th>Title</th><th>Submitted by</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
   <tbody>
     <% if (!items.length) { %><tr><td colspan="6" class="muted center">Nothing submitted yet.</td></tr><% } %>
     <% items.forEach(function(a){ %>
       <tr>
-        <td data-label="Type"><%= a.type %></td>
-        <td data-label="Title"><strong><%= a.title %></strong><br><small class="muted"><%= a.details %></small></td>
-        <td data-label="Submitted by"><%= a.submitter %></td>
-        <td data-label="Amount">₱<%= a.amount %></td>
-        <td data-label="Status"><span class="badge badge-<%= a.status %>"><%= a.status %></span><% if (a.reviewNote) { %><br><small><%= a.reviewNote %></small><% } %></td>
-        <td data-label="Action">
+        <td><%= a.type %></td>
+        <td><strong><%= a.title %></strong><br><small class="muted"><%= a.details %></small></td>
+        <td><%= a.submitter %></td>
+        <td>₱<%= a.amount %></td>
+        <td><span class="badge badge-<%= a.status %>"><%= a.status %></span><% if (a.reviewNote) { %><br><small><%= a.reviewNote %></small><% } %></td>
+        <td>
           <% if (user.role === 'adviser' && a.status === 'pending') { %>
-            <form class="review-actions" method="post" action="/approvals/<%= a.id %>/decision"><input type="hidden" name="_csrf" value="<%= csrf %>">
+            <form method="post" action="/approvals/<%= a.id %>/decision">
               <input name="note" placeholder="Note (optional)" aria-label="Review note">
               <button class="btn btn-primary btn-sm" name="decision" value="approved">Approve</button>
               <button class="btn btn-danger btn-sm" name="decision" value="rejected">Reject</button>
@@ -50,5 +50,5 @@
       </tr>
     <% }) %>
   </tbody>
-</table></div>
+</table>
 <%- include('partials/foot') %>

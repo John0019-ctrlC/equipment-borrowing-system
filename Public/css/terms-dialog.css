@@ -1,8 +1,0 @@
-#terms-dialog { width:min(40rem,92vw); max-height:80vh; padding:0 1.4rem 1.4rem; border:1px solid #cfd9f3; border-radius:16px; color:#142f50; background:white; line-height:1.55; }
-#terms-dialog::backdrop { background:rgb(10 27 57 / 50%); }
-#terms-dialog header { display:flex; align-items:center; justify-content:space-between; gap:1rem; position:sticky; top:0; background:white; padding:1rem 0; }
-#terms-dialog h2 { font-size:1.1rem; margin:1rem 0 .3rem; }
-#terms-dialog header h2 { margin:0; }
-#close-terms { width:auto; margin:0; padding:.55rem 1rem; background:#153e79; color:white; border:0; border-radius:8px; cursor:pointer; }
-.terms-consent { display:flex; align-items:flex-start; gap:.6rem; line-height:1.5; }
-.auth-card .terms-consent input[type=checkbox] { flex:none; width:18px; height:18px; min-height:0; margin:0; }

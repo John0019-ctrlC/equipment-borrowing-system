@@ -6,7 +6,7 @@
     <p class="muted">Announcements and updates that may need your attention.</p>
   </div>
   <% if (unreadCount) { %>
-    <form method="post" action="/notifications/read-all"><input type="hidden" name="_csrf" value="<%= csrf %>">
+    <form method="post" action="/notifications/read-all">
       <button class="btn" type="submit">Mark all as read</button>
     </form>
   <% } %>
@@ -36,7 +36,7 @@
             <% if (item.isRead) { %>
               <span class="notification-read-label">Read</span>
             <% } else { %>
-              <form method="post" action="/notifications/read"><input type="hidden" name="_csrf" value="<%= csrf %>">
+              <form method="post" action="/notifications/read">
                 <input type="hidden" name="notificationId" value="<%= item.id %>">
                 <button class="notification-mark-read" type="submit">Mark read</button>
               </form>

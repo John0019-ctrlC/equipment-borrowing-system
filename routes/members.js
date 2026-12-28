@@ -42,10 +42,10 @@ router.post('/', requireRole('officer', 'admin'), (req, res) => {
     course: req.body.course.trim(),
     role: ROLES.includes(req.body.role) ? req.body.role : 'member',
     orgId: req.user.role === 'admin' ? req.body.orgId || null : req.user.orgId,
-    passwordHash: null,
+    passwordHash: bcrypt.hashSync('changeme123', 10), // member must change on first login
     active: true,
   });
-  req.flash('success', 'Member added. Ask the administrator to issue an activation code under Operations.');
+  req.flash('success', 'Member added. Temporary password: changeme123');
   res.redirect('/members');
 });
 

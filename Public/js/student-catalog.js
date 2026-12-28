@@ -33,8 +33,7 @@
     quantity.value = '1';
     const today = localDateString(new Date());
     dateNeeded.min = today;
-    dateNeeded.value = today;
-    updateReturnLimit();
+    returnDate.min = today;
     dialog.showModal();
     document.getElementById('borrow-quantity').focus();
   }
@@ -80,23 +79,17 @@
     if (Number.isFinite(value) && value < min) quantity.value = String(min);
   });
 
-  function updateReturnLimit() {
-    returnDate.setCustomValidity('');
-    const limit = new Date((dateNeeded.value || localDateString(new Date())) + 'T00:00:00');
-    limit.setDate(limit.getDate() + (Number(selectedItem.maxDays) || 7));
-    returnDate.max = localDateString(limit);
+  dateNeeded.addEventListener('change', function () {
     returnDate.min = dateNeeded.value || localDateString(new Date());
     if (returnDate.value && returnDate.value < returnDate.min) returnDate.value = returnDate.min;
-    if (returnDate.value > returnDate.max) returnDate.value = '';
-  }
-  dateNeeded.addEventListener('change', updateReturnLimit);
+  });
 
   form.addEventListener('submit', function (event) {
     if (!selectedItem) return;
     const needed = new Date(dateNeeded.value + 'T00:00:00');
     const returning = new Date(returnDate.value + 'T00:00:00');
     const maxDays = selectedItem.maxDays;
-    const days = Math.round((returning - needed) / 86400000);
+    const days = (returning - needed) / 86400000;
     if (days > maxDays) {
       event.preventDefault();
       returnDate.setCustomValidity('This item can be borrowed for up to ' + maxDays + ' days.');

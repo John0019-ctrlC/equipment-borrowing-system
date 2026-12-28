@@ -48,7 +48,6 @@ function receiveCover(redirectTo) {
         return res.redirect(redirectTo);
       }
 
-      if(req.body?._csrf!==req.session.csrf) return res.sendStatus(403);
       if (req.file) {
         const imageType = detectImage(req.file.buffer);
         if (!imageType || imageType.mime !== req.file.mimetype) {

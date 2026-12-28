@@ -505,7 +505,3 @@
     flex-direction: column;
   }
 }
-
-.my-borrowing-card__actions form {display:grid; gap:.6rem; width:100%;min-width:0}
-.my-borrowing-card__actions label {font-size:.82rem;font-weight:600}
-.my-borrowing-card__actions input,.my-borrowing-card__actions select {display:block;box-sizing:border-box;width:100%;min-width:0;padding:.55rem;border:1px solid #8196ae;border-radius:7px;background:white;color:#122744}

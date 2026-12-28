@@ -3,7 +3,7 @@
   <header class="inventory-heading">
     <div>
       <p class="inventory-eyebrow">EQUIPMENT MANAGEMENT</p>
-      <h1>Equipment Inventory</h1>
+      <h1>Equipments Inventory</h1>
       <p class="muted">Manage equipment, quantities, and categories.</p>
     </div>
     <% if (category) { %>
@@ -32,7 +32,7 @@
         <span class="inventory-category-card__title"><%= c.name %></span>
         <span class="inventory-category-card__footer">
           <span><%= c.items %> item<%= c.items === 1 ? '' : 's' %></span>
-          <span class="inventory-category-card__manage">Manage</span>
+          <span class="inventory-category-card__manage">Manage <span aria-hidden="true">→</span></span>
         </span>
       </a>
     <% }); %>
@@ -56,7 +56,7 @@
           <% items.forEach(function(i) { %>
             <tr>
               <td>
-                <form id="edit-<%= i.id %>" method="post" action="/equipment/<%= i.id %>/edit" class="inventory-edit-form" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<%= csrf %>"></form>
+                <form id="edit-<%= i.id %>" method="post" action="/equipment/<%= i.id %>/edit" class="inventory-edit-form" enctype="multipart/form-data"></form>
                 <input form="edit-<%= i.id %>" name="name" value="<%= i.name %>" aria-label="Item name" disabled required>
               </td>
               <td><input form="edit-<%= i.id %>" name="category" value="<%= i.category %>" aria-label="Category" disabled required></td>
@@ -65,13 +65,13 @@
                 <input form="edit-<%= i.id %>" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Replace equipment photo" disabled>
               </td>
               <td><input form="edit-<%= i.id %>" name="total" type="number" min="0" value="<%= i.total %>" aria-label="Total quantity" class="inventory-quantity" disabled required></td>
-              <td><strong><%= i.available %></strong><% if(i.maintenance){ %><br><a href="/operations#service"><%= i.maintenance %> in service</a><% } %></td>
+              <td><strong><%= i.available %></strong></td>
               <td>
                 <div class="inventory-row-actions">
                   <button class="btn btn-sm" type="button" data-edit-equipment="<%= i.id %>">Edit</button>
                   <button class="btn btn-primary btn-sm" type="submit" form="edit-<%= i.id %>" data-save-equipment="<%= i.id %>" hidden>Save</button>
                   <button class="btn btn-sm" type="button" data-cancel-equipment="<%= i.id %>" hidden>Cancel</button>
-                  <form method="post" action="/equipment/<%= i.id %>/delete" class="inline" onsubmit="return confirm('Delete this item?')"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-danger btn-sm" type="submit">Delete</button></form>
+                  <form method="post" action="/equipment/<%= i.id %>/delete" class="inline" onsubmit="return confirm('Delete this item?')"><button class="btn btn-danger btn-sm" type="submit">Delete</button></form>
                 </div>
               </td>
             </tr>
@@ -83,7 +83,7 @@
 </section>
 
 <dialog id="add-dialog" class="inventory-dialog">
-  <form method="post" action="/equipment" class="inventory-dialog__form" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<%= csrf %>">
+  <form method="post" action="/equipment" class="inventory-dialog__form" enctype="multipart/form-data">
     <header class="inventory-dialog__header">
       <div><p class="inventory-eyebrow">NEW INVENTORY ITEM</p><h2>Add New Equipment</h2></div>
       <button class="inventory-dialog__close" type="button" id="close-add" aria-label="Close">×</button>

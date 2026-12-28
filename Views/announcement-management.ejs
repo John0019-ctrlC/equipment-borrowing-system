@@ -99,19 +99,19 @@
                     data-cover-image="<%= item.coverImage || '' %>">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg>
                   </button>
-                  <form method="post" action="/announcements/<%= item.id %>/pin"><input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <form method="post" action="/announcements/<%= item.id %>/pin">
                     <button class="announcement-icon-button <%= item.pinned ? 'is-selected' : '' %>" type="submit" title="<%= item.pinned ? 'Unpin announcement' : 'Pin announcement' %>" aria-label="<%= item.pinned ? 'Unpin ' : 'Pin ' %><%= item.title %>">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-4 1-4 4v5l-2 2-2-7-7-2 2-2h5l4-4Z"></path><path d="m5 19-2 2"></path></svg>
                     </button>
                   </form>
                   <% if (item.displayStatus !== 'Archived') { %>
-                    <form method="post" action="/announcements/<%= item.id %>/archive" onsubmit="return confirm('Archive this announcement?');"><input type="hidden" name="_csrf" value="<%= csrf %>">
+                    <form method="post" action="/announcements/<%= item.id %>/archive" onsubmit="return confirm('Archive this announcement?');">
                       <button class="announcement-icon-button" type="submit" title="Archive announcement" aria-label="Archive <%= item.title %>">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3z"></path><path d="M5 8v12h14V8M10 12h4"></path></svg>
                       </button>
                     </form>
                   <% } %>
-                  <form method="post" action="/announcements/<%= item.id %>/delete" onsubmit="return confirm('Permanently delete this announcement?');"><input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <form method="post" action="/announcements/<%= item.id %>/delete" onsubmit="return confirm('Permanently delete this announcement?');">
                     <button class="announcement-icon-button announcement-icon-button--delete" type="submit" title="Delete announcement" aria-label="Delete <%= item.title %>">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg>
                     </button>
@@ -127,7 +127,7 @@
 </section>
 
 <dialog class="announcement-dialog" id="announcement-editor" aria-labelledby="announcement-editor-title">
-  <form class="announcement-editor-form" method="post" action="/announcements/manage" id="announcement-form" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<%= csrf %>">
+  <form class="announcement-editor-form" method="post" action="/announcements/manage" id="announcement-form" enctype="multipart/form-data">
     <header class="announcement-dialog__header">
       <div>
         <p class="announcement-eyebrow">ANNOUNCEMENT EDITOR</p>

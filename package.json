@@ -4,12 +4,8 @@
   "description": "CCS OrgHub - Student Organization Management (with equipment borrowing module)",
   "main": "app.js",
   "scripts": {
-    "demo": "node demo.js",
-    "start": "node server.js",
-    "test": "vitest run --reporter=verbose && node --test tests/workflow.test.js",
-    "dev": "node --watch server.js",
-    "test:watch": "vitest",
-    "db:check": "node scripts/db-check.js"
+    "start": "node app.js",
+    "dev": "node --watch app.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -18,29 +14,17 @@
     "dotenv": "^18.0.9",
     "ejs": "^3.1.10",
     "express": "^4.22.3",
-    "express-mysql-session": "^3.0.3",
     "express-session": "^1.18.0",
     "google-auth-library": "^11.4.1",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
-    "mysql2": "^3.27.0",
-    "qrcode": "^1.5.4",
-    "three": "0.128.0"
+    "mysql2": "^3.27.0"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "supertest": "^7.3.2",
-    "vitest": "^5.1.2"
-  },
-  "overrides": {
-    "express-mysql-session": {
-      "mysql2": "3.27.0"
-    }
-  },
-  "engines": {
-    "node": ">=24"
+    "nodemon": "^3.1.11"
   }
 }

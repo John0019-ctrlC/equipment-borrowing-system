@@ -1,7 +1,0 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Account recovery</title><link rel="stylesheet" href="/css/operations.css"></head>
-<body class="recovery"><main class="ops"><h1>Reset your password</h1>
-<p>Show your campus ID at the equipment office to receive a single-use code. It expires after 15 minutes.</p>
-<% if(error){ %><p role="alert"><%= error %></p><% } %>
-<form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><label>Office code <input required name="code" autocomplete="one-time-code"></label>
-<label>New password (12 characters minimum, 72 bytes maximum) <input type="password" name="password" required minlength="12" autocomplete="new-password"></label>
-<button>Set password</button><a href="/login">Sign in</a></form></main></body></html>

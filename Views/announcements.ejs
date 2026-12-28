@@ -14,7 +14,7 @@
   <% if (user.role === 'officer' || user.role === 'admin') { %>
     <details class="announcement-compose" id="post-announcement">
       <summary><span class="announcement-compose__icon" aria-hidden="true">+</span><span><strong>Share an announcement</strong><small>Post a notice for your organization.</small></span></summary>
-      <form method="post" action="/announcements"><input type="hidden" name="_csrf" value="<%= csrf %>">
+      <form method="post" action="/announcements">
         <label for="announcement-title">Title</label>
         <input id="announcement-title" name="title" maxlength="160" placeholder="Enter a clear title" required>
         <label for="announcement-message">Message</label>

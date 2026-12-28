@@ -1,1 +1,0 @@
-Local automation evidence only. Manual sign-off pending.

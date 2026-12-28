@@ -2,9 +2,8 @@
 const MEMBER = [
   { label: 'Dashboard', href: '/dashboard' },
   { label: 'Announcements', href: '/announcements' },
-  { label: 'Equipment', href: '/equipment' },
+  { label: 'Equipments', href: '/equipment' },
   { label: 'My Borrowings', href: '/borrowing/mine' },
-  { label: 'Events', href: '/events' },
 ];
 
 const OFFICER = [
@@ -12,19 +11,14 @@ const OFFICER = [
   { label: 'Announcements', href: '/announcements' },
   { label: 'Members', href: '/members' },
   { label: 'Approvals', href: '/approvals' },
-  { label: 'Equipment', href: '/equipment' },
+  { label: 'Equipments', href: '/equipment' },
   { label: 'My Borrowings', href: '/borrowing/mine' },
-  { label: 'Events', href: '/events' },
-  { label: 'Reports', href: '/reports' },
 ];
 
 const ADVISER = [
   { label: 'Dashboard', href: '/dashboard' },
   { label: 'Approvals', href: '/approvals' },
   { label: 'Announcements', href: '/announcements' },
-  { label: 'Events', href: '/events' },
-  { label: 'Reports', href: '/reports' },
-  { label: 'Compliance', href: '/compliance' },
 ];
 
 const ADMIN = [
@@ -32,12 +26,8 @@ const ADMIN = [
   { label: 'Announcements', href: '/announcements' },
   { label: 'Members', href: '/members' },
   { label: 'Borrowing Request', href: '/borrowing/requests' },
-  { label: 'Equipment Inventory', href: '/equipment' },
-  { label: 'Operations', href: '/operations' },
+  { label: 'Equipments Inventory', href: '/equipment' },
   { label: 'Borrowing Records', href: '/borrowing/records' },
-  { label: 'Events', href: '/events' },
-  { label: 'Reports', href: '/reports' },
-  { label: 'Compliance', href: '/compliance' },
 ];
 
 function navFor(role) {

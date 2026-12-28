@@ -5,7 +5,7 @@ const { buildNotifications } = require('../services/notifications');
 // Makes `user`, `nav`, `flash`, `currentPath` available to every view.
 function attachLocals(req, res, next) {
   const user = req.session.userId ? db.byId('users', req.session.userId) : null;
-  req.user = user && user.active && (user.version || 0) === (req.session.version || 0) ? user : null;
+  req.user = user && user.active ? user : null;
   res.locals.user = req.user;
   res.locals.nav = req.user ? navFor(req.user.role) : [];
   res.locals.currentPath = req.path;

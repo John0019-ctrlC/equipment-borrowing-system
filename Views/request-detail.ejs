@@ -13,8 +13,6 @@
     <dt>Date Needed</dt><dd><%= b.dateNeeded %></dd>
     <dt>Return Date</dt><dd><%= b.returnDate %></dd>
     <dt>Purpose</dt><dd><%= b.purpose %></dd>
-    <% if(b.condition){ %><dt>Reported condition</dt><dd><%= b.condition %> · <%= b.incident %></dd><% } %>
-    <% if(b.returnConfirmedAt){ %><dt>Inspection</dt><dd><%= b.damaged || 0 %> damaged · <%= b.lost || 0 %> lost</dd><% } %>
   </dl>
   <p><span class="badge <%= b.item.available >= b.quantity ? 'badge-approved' : 'badge-overdue' %>">Item Availability</span>
     <%= b.item.available %> of <%= b.item.total %> available in stock</p>
@@ -29,23 +27,19 @@
     </ol>
   </section>
 
-  <% if (b.status === 'approved' && b.handoverRequired !== true && !b.returnReportedAt) { %>
-    <form method="post" action="/borrowing/requests/<%= b.id %>/returned">
-      <input type="hidden" name="_csrf" value="<%= csrf %>">
-      <button class="btn btn-primary" type="submit">Mark legacy loan returned in good condition</button>
-    </form>
-  <% } %>
   <% if (b.status === 'approved' && b.handoverRequired === true && !b.handoverAt) { %>
-    <form method="post" action="/borrowing/requests/<%= b.id %>/handover" class="request-handover-form" onsubmit="return confirm('Record that this equipment has been handed to the requester?');"><input type="hidden" name="_csrf" value="<%= csrf %>">
+    <form method="post" action="/borrowing/requests/<%= b.id %>/handover" class="request-handover-form" onsubmit="return confirm('Record that this equipment has been handed to the requester?');">
       <button class="btn btn-primary" type="submit">Confirm handover to requester</button>
     </form>
   <% } %>
   <% if (b.status === 'approved' && b.returnReportedAt) { %>
-    <div><a href="/operations#inspection">Inspect return or incident in Operations →</a></div>
+    <form method="post" action="/borrowing/requests/<%= b.id %>/confirm-return" class="request-return-form" onsubmit="return confirm('Confirm physical receipt of this returned equipment? Stock will be made available again.');">
+      <button class="btn btn-primary" type="submit">Confirm physical return</button>
+    </form>
   <% } %>
 
   <% if (b.status === 'pending') { %>
-    <form method="post" action="/borrowing/requests/<%= b.id %>/decision"><input type="hidden" name="_csrf" value="<%= csrf %>">
+    <form method="post" action="/borrowing/requests/<%= b.id %>/decision">
       <label for="comment">Admin Comments</label>
       <textarea id="comment" name="comment" rows="3" placeholder="Add your comments (optional)..."></textarea>
       <div class="actions">

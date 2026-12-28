@@ -1,10 +1,3 @@
-(function () {
-    function previewUnavailable() {
-      const frame = document.getElementById('viewport-frame');
-      frame.textContent = '3D preview unavailable on this device.';
-      document.querySelectorAll('.carousel-controls,.carousel-dots').forEach(el => el.style.display='none');
-    }
-    if (!window.THREE?.OrbitControls) return previewUnavailable();
 // =========================================================================
     // 1. UI ELEMENT REFERENCES & APPLICATION STATE
     // =========================================================================
@@ -57,9 +50,7 @@
     );
     camera.position.copy(defaultCamPos);
 
-    let renderer;
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
-    catch { return previewUnavailable(); }
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth || 400, container.clientHeight || 300);
     renderer.shadowMap.enabled = true;
@@ -999,5 +990,4 @@
       handleResize();
       animate();
     };
-
-})();
+  

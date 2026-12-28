@@ -180,7 +180,7 @@
         </ol>
       </section>
       <p class="request-stage-message" id="request-stage-message" role="status"></p>
-      <form class="request-decision-form" id="request-decision-form" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>">
+      <form class="request-decision-form" id="request-decision-form" method="post">
         <label for="request-admin-comment-input">Admin Comments <span>(optional)</span></label>
         <textarea id="request-admin-comment-input" name="comment" rows="3" placeholder="Add your comments..."></textarea>
         <div class="request-detail-dialog__actions">
@@ -188,10 +188,12 @@
           <button class="btn btn-primary" type="submit" name="decision" value="approve">Approve Request</button>
         </div>
       </form>
-      <form class="request-handover-form" id="request-handover-form" method="post" onsubmit="return confirm('Record that this equipment has been handed to the requester?');" hidden><input type="hidden" name="_csrf" value="<%= csrf %>">
+      <form class="request-handover-form" id="request-handover-form" method="post" onsubmit="return confirm('Record that this equipment has been handed to the requester?');" hidden>
         <button class="btn btn-primary" type="submit">Confirm handover to requester</button>
       </form>
-      <div id="request-return-form" hidden><a href="/operations#inspection">Inspect return or incident in Operations →</a></div>
+      <form class="request-return-form" id="request-return-form" method="post" onsubmit="return confirm('Confirm that the returned equipment has been physically received? Stock will be made available again.');" hidden>
+        <button class="btn btn-primary" type="submit">Confirm physical return</button>
+      </form>
     </div>
     <footer class="request-detail-dialog__footer">
       <button class="btn" type="button" data-close-request>Close</button>

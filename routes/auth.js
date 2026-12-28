@@ -63,7 +63,6 @@ function updateSession(req, method) {
 async function startUserSession(req, userId) {
   await updateSession(req, 'regenerate');
   req.session.userId = userId;
-  req.session.version = db.byId('users', userId).version || 0;
 }
 
 router.get('/login', (req, res) => {
@@ -81,7 +80,7 @@ router.post('/login', asyncRoute(async (req, res) => {
   if (captchaMessage) return renderLogin(res, captchaMessage.message, form, captchaMessage.status);
 
   const user = db.find('users', (item) => item.email.toLowerCase() === email);
-  if (!user || !user.active || typeof req.body.password !== "string" || !bcrypt.compareSync(req.body.password || '', user.passwordHash || '')) {
+  if (!user || !user.active || !bcrypt.compareSync(req.body.password || '', user.passwordHash || '')) {
     return renderLogin(res, 'Invalid email or password.', form, 401);
   }
   await startUserSession(req, user.id);
@@ -101,7 +100,6 @@ router.post('/signup', asyncRoute(async (req, res) => {
   const captchaMessage = await captchaError(req);
   const fail = (error, status = 400) => renderSignup(res, error, form, status);
   if (captchaMessage) return fail(captchaMessage.message, captchaMessage.status);
-  if (form.termsAccepted !== '1') return fail('Please review and agree to the Terms & Conditions.');
 
   const gaps = missing(form, [
     ['name', 'Full name'],
@@ -112,7 +110,7 @@ router.post('/signup', asyncRoute(async (req, res) => {
     ['orgId', 'Organization'],
   ]);
   if (gaps.length) return fail(`Please fill in: ${gaps.join(', ')}.`);
-  if (typeof form.password !== 'string' || Buffer.byteLength(form.password)>72) return fail('Use up to 72 password bytes.');
+  if (form.termsAccepted !== '1') return fail('Please review and agree to the Terms & Conditions.');
   if (form.password.length < 8) return fail('Password must be at least 8 characters.');
   if (!db.byId('orgs', form.orgId)) return fail('Select a valid organization.');
   const email = String(form.email).trim().toLowerCase();
@@ -227,7 +225,6 @@ router.post('/google/complete', (req, res) => {
     profile,
     orgs: db.all('orgs'),
   });
-  if (form.termsAccepted !== '1') return fail('Please review and agree to the Terms & Conditions.');
   const gaps = missing(form, [
     ['schoolId', 'School ID'],
     ['course', 'Department / Course'],

@@ -9,22 +9,20 @@ const LEGACY_FILE = path.join(__dirname, 'store.json');
 const COLLECTIONS = [
   'orgs',
   'users',
-  'announcements', 'announcementReactions', 'equipmentUpdates',
+  'announcements',
+  'announcementReactions',
   'approvals',
   'equipment',
+  'equipmentUpdates',
   'borrowings',
   'events',
   'registrations',
   'attendance',
-  'reports', 'audit',
+  'reports',
 ];
 
-const context = new (require('node:async_hooks').AsyncLocalStorage)();
-let committed = {};
-const data = new Proxy({}, { get: (_, key) => (context.getStore()?.draft || committed)[key],
-  set: (_, key, value) => { (context.getStore()?.draft || committed)[key] = value; return true; } });
-const startup = new Set();
-let queue = Promise.resolve();
+let data = {};
+const pendingSaves = new Map();
 
 async function ensureTable() {
   await promisePool.execute(`
@@ -37,8 +35,8 @@ async function ensureTable() {
   `);
 }
 
-async function writeCollection(connection, collection, payload) {
-  await connection.execute(
+async function writeCollection(collection, payload) {
+  await promisePool.execute(
     `INSERT INTO app_state (collection_name, payload)
      VALUES (?, ?)
      ON DUPLICATE KEY UPDATE payload = VALUES(payload)`,
@@ -52,12 +50,6 @@ async function load() {
     'SELECT collection_name, payload FROM app_state'
   );
 
-  if (!rows.length) {
-    const [legacy] = await promisePool.query(
-      "SELECT 1 FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='borrow_requests'");
-    if (legacy.length) throw Error('Legacy tables found. Follow MIGRATION.md before starting BorrowBuddy.');
-  }
-
   COLLECTIONS.forEach((collection) => {
     data[collection] = [];
   });
@@ -70,7 +62,7 @@ async function load() {
     }
   });
 
-  if (rows.length === 0 && process.env.IMPORT_LEGACY === "1" && fs.existsSync(LEGACY_FILE)) {
+  if (rows.length === 0 && fs.existsSync(LEGACY_FILE)) {
     const legacy = JSON.parse(fs.readFileSync(LEGACY_FILE, 'utf8'));
     COLLECTIONS.forEach((collection) => {
       data[collection] = Array.isArray(legacy[collection]) ? legacy[collection] : [];
@@ -81,66 +73,31 @@ async function load() {
 }
 
 function save(collection) {
-  (context.getStore()?.dirty || startup).add(collection);
+  const payload = JSON.stringify(data[collection] || []);
+  const previous = pendingSaves.get(collection) || Promise.resolve();
+  const current = previous
+    .catch(() => undefined)
+    .then(() => writeCollection(collection, payload));
+
+  pendingSaves.set(collection, current);
+  current.catch((error) => {
+    console.error(`Unable to save MySQL collection "${collection}":`, error.message);
+  });
+  return current;
 }
 
-async function persist(state, names) {
-  if (!names.size) return;
-  const conn = await promisePool.getConnection();
-  try {
-    await conn.beginTransaction();
-    for (const name of names) await writeCollection(conn, name, JSON.stringify(state[name]));
-    await conn.commit();
-  } catch (err) {
-    await conn.rollback();
-    throw err;
-  } finally { conn.release(); }
+async function saveAll() {
+  await Promise.all(COLLECTIONS.map((collection) => save(collection)));
 }
 
 async function flush() {
-  await persist(committed, startup);
-  startup.clear();
-}
-function saveAll() { COLLECTIONS.forEach(save); return flush(); }
-
-// Mutation routes redirect on success. Discard drafts on errors or validation renders.
-// A second writer based on a stale snapshot must retry instead of overwriting stock.
-function unitOfWork(req, res, next) {
-  if (req.method !== 'POST' && req.path !== '/auth/google/callback') return next();
-  const base = committed;
-  const tx = { draft: structuredClone(base), dirty: new Set() };
-  const redirect = res.redirect.bind(res);
-  const json = res.json.bind(res);
-  res.redirect = (...args) => commitResponse(() => redirect(...args));
-  res.json = body => body?.ok === true && res.statusCode < 400
-    ? commitResponse(() => json(body)) : json(body);
-  function commitResponse(send) {
-    if (!tx.dirty.size) return send();
-    if (req.user?.role === 'admin') {
-      tx.draft.audit.unshift({ at: new Date().toISOString(), actor: req.user.name,
-        actorId: req.user.id, path: req.originalUrl.split('?')[0],
-        decision: ['approve','reject','good','damaged','lost','maintenance','restore'].includes(req.body.decision) ? req.body.decision : '' });
-      tx.draft.audit.length = Math.min(1000, tx.draft.audit.length);
-      tx.dirty.add('audit');
-    }
-    queue = queue.then(async () => {
-      if (base !== committed) throw Object.assign(new Error('Concurrent update'), { conflict: true });
-      await persist(tx.draft, tx.dirty);
-      committed = tx.draft;
-      send();
-    }).catch(err => {
-      console.error('Save failed:', err.message);
-      if (req.session) { delete req.session.flash; delete req.session.activation; delete req.session.userId; }
-      res.status(err.conflict ? 409 : 503).send('Changes were not saved. Sign in again and retry.');
-    });
-  };
-  context.run(tx, next);
+  await Promise.all(Array.from(pendingSaves.values()));
 }
 
 const newId = () => crypto.randomBytes(5).toString('hex');
 
 module.exports = {
-  load, unitOfWork,
+  load,
   save() {
     return saveAll();
   },

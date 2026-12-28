@@ -4,14 +4,14 @@
 
 const mysql = require('mysql2');
 
-if(process.env.NODE_ENV==='production' && ['DB_HOST','DB_USER','DB_NAME','DB_PASS'].some(k=>!process.env[k])) throw Error('Missing production database configuration');
 const pool = mysql.createPool({
-  ssl: process.env.DB_SSL==='true'?{rejectUnauthorized:true}:undefined,
   host: process.env.DB_HOST || '127.0.0.1',
   port: process.env.DB_PORT || 3306,
   user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASS || process.env.DB_PASSWORD || '',           // XAMPP default: no password
+  password: process.env.DB_PASS || '',           // XAMPP default: no password
   database: process.env.DB_NAME || 'equipment_borrowing_system_db',
+  // Cloud databases such as TiDB require TLS.
+  ssl: process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
@@ -33,3 +33,4 @@ async function testConnection() {
 }
 
 module.exports = { pool, promisePool, testConnection };
+

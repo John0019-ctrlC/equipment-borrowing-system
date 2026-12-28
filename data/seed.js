@@ -4,14 +4,6 @@ const db = require('./db');
 module.exports = function seed() {
   if (db.all('users').length) return;
 
-  if (process.env.DEMO_MODE !== '1' || process.env.NODE_ENV === 'production') {
-    if (!process.env.ADMIN_EMAIL || (process.env.ADMIN_PASSWORD || '').length < 12)
-      throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD for first launch.');
-    db.insert('orgs', { name: 'Campus', fullName: 'Campus community' });
-    db.insert('users', { name: 'Administrator', email: process.env.ADMIN_EMAIL.toLowerCase(),
-      role: 'admin', active: true, passwordHash: bcrypt.hashSync(process.env.ADMIN_PASSWORD, 12) });
-    return;
-  }
   const jpcs = db.insert('orgs', { name: 'JPCS', fullName: 'Junior Philippine Computer Society' });
   db.insert('orgs', { name: 'CCS Student Council', fullName: 'CCS Student Council' });
 

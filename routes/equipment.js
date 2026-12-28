@@ -10,6 +10,7 @@ const {
   isStoredCover,
 } = require('../services/images');
 const asyncRoute = require('../services/async-route');
+const { recordEquipmentUpdate } = require('../services/equipment-updates');
 
 const router = express.Router();
 const DEFAULT_CATEGORIES = ['Audio & Visual', 'Computer & Accessories', 'Sports & Recreation', 'Event Supplies', 'Tools & Maintenance'];
@@ -36,25 +37,21 @@ router.get('/', requireLogin, (req, res) => {
         coverImage: isStoredCover(item.coverImage, 'equipment') ? item.coverImage : '',
       }));
     return res.render('inventory', {
-      title: 'Equipment Inventory',
+      title: 'Equipments Inventory',
       items,
       counts,
       categories,
       category,
-      active: 'Equipment Inventory',
+      active: 'Equipments Inventory',
     });
   }
 
   const category = categories.includes(req.query.category) ? req.query.category : null;
-  const q = String(req.query.q || '').trim();
-  const availableOnly = req.query.available === '1';
-  const showItems = Boolean(category || q || availableOnly);
-  const list = (showItems ? allItems : []).filter(item =>
-    (!category || item.category === category) &&
-    (!availableOnly || item.available > 0) &&
-    (!q || [item.name, item.spec, item.category].some(value =>
-      String(value || '').toLowerCase().includes(q.toLowerCase())))
-  ).map((item) => ({
+  const q = String(req.query.q || '').trim().toLowerCase();
+  const list = (category
+    ? allItems.filter((item) => item.category === category
+      && (!q || [item.name, item.spec].some((value) => String(value || '').toLowerCase().includes(q))))
+    : []).map((item) => ({
       ...item,
       coverImage: isStoredCover(item.coverImage, 'equipment') ? item.coverImage : '',
     }));
@@ -68,22 +65,21 @@ router.get('/', requireLogin, (req, res) => {
     activeBorrow,
   };
   res.render('catalog', {
-    title: 'Equipment',
+    title: 'Equipments',
     list,
     counts,
     category,
     q,
-    availableOnly, showItems,
     totals: catalogTotals,
     borrowItem,
-    active: 'Equipment',
+    active: 'Equipments',
   });
 });
 
 router.post('/', requireRole('admin'), receiveCover('/equipment'), asyncRoute(async (req, res) => {
   const gaps = missing(req.body, [['name', 'Item name'], ['category', 'Category']]);
   const qty = Number(req.body.quantity);
-  if (gaps.length || !Number.isSafeInteger(qty) || qty < 1) {
+  if (gaps.length || !Number.isFinite(qty) || qty < 1) {
     req.flash('error', 'Item name, category and quantity of at least 1 are required.');
     return res.redirect('/equipment');
   }
@@ -91,7 +87,7 @@ router.post('/', requireRole('admin'), receiveCover('/equipment'), asyncRoute(as
     ? await storeCover(req.file, req.imageExtension, 'equipment')
     : '';
   try {
-    const added = db.insert('equipment', {
+    const item = db.insert('equipment', {
       name: req.body.name.trim(),
       category: req.body.category.trim(),
       total: qty,
@@ -100,7 +96,7 @@ router.post('/', requireRole('admin'), receiveCover('/equipment'), asyncRoute(as
       maxDays: 7,
       coverImage,
     });
-    require('../services/equipment-updates').recordEquipmentUpdate(added, 'new', qty);
+    recordEquipmentUpdate(item, 'new', qty);
   } catch (error) {
     if (coverImage) await removeCover(coverImage, 'equipment');
     throw error;
@@ -114,7 +110,7 @@ router.post('/:id/edit', requireRole('admin'), receiveCover('/equipment'), async
   const total = Number(req.body.total);
   const name = String(req.body.name || '').trim();
   const category = String(req.body.category || '').trim();
-  if (!item || !Number.isSafeInteger(total) || total < 0 || !name || !category) {
+  if (!item || !Number.isFinite(total) || total < 0 || !name || !category) {
     req.flash('error', 'Item name, category and a valid quantity are required.');
     return res.redirect('/equipment');
   }
@@ -126,7 +122,6 @@ router.post('/:id/edit', requireRole('admin'), receiveCover('/equipment'), async
   const coverImage = req.file
     ? await storeCover(req.file, req.imageExtension, 'equipment')
     : item.coverImage;
-  const previousAvailable = item.available;
   db.update('equipment', item.id, {
     name,
     category,
@@ -134,20 +129,17 @@ router.post('/:id/edit', requireRole('admin'), receiveCover('/equipment'), async
     available: total - out,
     coverImage,
   });
-  if (previousAvailable === 0 && item.available > 0) {
-    require('../services/equipment-updates').recordEquipmentUpdate(item, 'restocked', item.available);
-  }
   if (req.file && item.coverImage) await removeCover(item.coverImage, 'equipment');
   res.redirect('/equipment');
 }));
 
 router.post('/:id/delete', requireRole('admin'), asyncRoute(async (req, res) => {
   const item = db.byId('equipment', req.params.id);
-  if (item && item.total === item.available && !db.find('borrowings', b=>b.equipmentId===item.id)) {
+  if (item && item.total === item.available) {
     db.remove('equipment', item.id);
     await removeCover(item.coverImage, 'equipment');
   }
-  else req.flash('error', 'Cannot delete equipment with borrowing history or unavailable units.');
+  else req.flash('error', 'Cannot delete equipment that is currently borrowed.');
   res.redirect('/equipment');
 }));
 
