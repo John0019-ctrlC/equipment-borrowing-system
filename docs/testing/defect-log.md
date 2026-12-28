@@ -5,7 +5,7 @@ Local source inspection before changes, 27 December 2026. Windows, Node 24 and M
 ID | Severity | Priority | Steps and earlier result | Expected | Local fix and automated retest
 ---|---|---|---|---|---
 DEF-001 | Critical | P1 | Inspect the original POST forms. No per-session token was checked. | Reject missing token with 403 | app.js and form templates, TC-18 passed
-DEF-002 | Major | P1 | Sign in and restart Node with the previous memory store. Session state was held only in process memory. | Remain authenticated | MySQL store, [restart check](../deployment/restart.png) passed
+DEF-002 | Major | P1 | Sign in and restart Node with the previous memory store. Session state was held only in process memory. | Remain authenticated | MySQL store, [written local restart check](../deployment/smoke-test.md) passed as reported; duplicate screenshot removed, independent retest pending
 DEF-003 | Major | P1 | Submit abcd as purpose. Earlier code checked only for missing text. | 422 and retained value | request-validation.js, TC-13 passed
 DEF-004 | Major | P2 | Check the original success response. It used 302 without a reference in the message. | 303 and reference | TC-12 and [confirmation](../deployment/submit.png) passed
 DEF-005 | Major | P1 | Run npm audit on the earlier driver tree. High severity mysql2 advisory. | No high findings | Updated and deduplicated mysql2, [audit](../deployment/audit.txt) passed
