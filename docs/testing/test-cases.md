@@ -60,3 +60,7 @@ TC-36|II.1|Boundary|Guest • register with 73 ASCII password characters and pad
 Manually repeat text and number fields with empty, one character, min, max, max+1, ñ, O'Brien and padded text. Include identity, announcements, borrowing, return, quantities, member, organization and inspection forms. Record agreed field limits where the PDF is silent, network results, focus visibility and screenshots. Do not sign off an untested field.
 
 The separate workflow suite covers cancellation, atomic rollback, extension decisions, daily reminders, damage and loss, maintenance, audit history, export and password recovery. See [run log](test-run.txt). Dashboard allocation accuracy and print layout need independent manual confirmation against the missing AI log.
+
+## Evidence update • 28 December 2026
+
+[Two runs on b14a1cb](test-run.txt) · [AI-assisted interactive checks](interactive-retest.md) · [AI change mapping](ai-assisted-development-log.md). The manual peer sheet is separate. TC-29 retains the earlier provider layout check.

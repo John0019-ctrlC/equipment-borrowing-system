@@ -1,3 +1,5 @@
+[Laboratories 1.1–1.4 • Submission index](docs/SUBMISSION.md) · [Live BorrowBuddy](https://equipment-borrowing-system-huoq.onrender.com/login)
+
 # BorrowBuddy | Campus Equipment Borrowing System
 
 [Group repository](https://github.com/John0019-ctrlC/equipment-borrowing-system).
@@ -31,7 +33,7 @@ The demo starts on loopback, generates a temporary session secret and uses the s
 1. Create an empty MySQL or MariaDB database with utf8mb4. Use a dedicated database account with access to this schema. The server creates app_state automatically. No SQL dump import is needed.
 2. Copy .env.example to .env and set DB_NAME, DB_USER, DB_PASS, DB_HOST and DB_PORT. Set SESSION_SECRET to the output of `node -p "require('crypto').randomBytes(32).toString('hex')"`. Set ADMIN_EMAIL and a unique ADMIN_PASSWORD of 12–72 ASCII characters for the first launch. Keep DEMO_MODE and IMPORT_LEGACY at 0.
 3. Run `npm.cmd start`. Once the account has been created, remove ADMIN_PASSWORD from .env. Sign in and create inventory. Students register under Campus. Set the server timezone to campus local time. Keep .env private.
-4. Existing installations should back up app_state and uploads first. Test a copy before switching databases. Existing credentials are retained. Replace any old demo or shared credentials before deployment. The optional legacy import reads data/store.json only when explicitly enabled on an empty database. The source ZIP omits that snapshot and the original SQL dump.
+4. Existing installations should back up app_state and uploads first. Test a copy before switching databases. Existing credentials are retained. Replace any old demo or shared credentials before the presentation. The optional legacy import reads data/store.json only when explicitly enabled on an empty database. The source ZIP omits that snapshot and the original SQL dump.
 5. For production set NODE_ENV=production and configure both reCAPTCHA keys. Google sign-in is optional and needs its own client and exact callback URL. Use HTTPS and only set TRUST_PROXY=1 behind a trusted single proxy. The default bind address is loopback. Before campus-wide use, add rate limiting and arrange backups and an administrator recovery procedure.
 
 ## Student guide
@@ -56,7 +58,7 @@ See [test evidence](TESTING.md) and [presentation guide](ROUND-2.md).
 
 ## Scope and live URL
 
-Students request, receive and return equipment. Administrators manage stock. Officers submit plans and advisers review them. Public HTTPS deployment is pending. Local development uses Node.js 24, Express, EJS, MySQL or MariaDB, express-mysql-session, Vitest and Supertest.
+Students request, receive and return equipment. Administrators manage stock. Officers submit plans and advisers review them. [Live login](https://equipment-borrowing-system-huoq.onrender.com/login) on Render. [Release verification](docs/deployment/smoke-test.md) remains open. Local development uses Node.js 24, Express, EJS, MySQL or MariaDB, express-mysql-session, Vitest and Supertest.
 
 ## Clean clone
 
@@ -98,7 +100,7 @@ GET /approvals | Officer, adviser or administrator
 
 ## Deployment
 
-Approved host pending. Use npm ci and npm start with a managed MySQL database and stable environment settings. Apply reviewed schema changes once after backup. Check hosting logs and [turnover procedure](docs/deployment/turnover.md) before rollback. [Database](docs/schema.md) · [Architecture](docs/architecture.md) · [Guide](docs/deployment/user-guide.md).
+The public site is hosted on Render. Use npm ci and npm start with a managed MySQL database and stable environment settings. Apply reviewed schema changes once after backup. Check hosting logs and [turnover procedure](docs/deployment/turnover.md) before rollback. [Database](docs/schema.md) · [Architecture](docs/architecture.md) · [Guide](docs/deployment/user-guide.md).
 
 ## Student dashboard and registration
 
@@ -114,7 +116,7 @@ Students can like a published announcement, remove their own like and see recent
 
 ## Known issues
 
-The localhost CAPTCHA key requires localhost. The demo redirects login and signup from the loopback IP. Complete Google sign-in and CAPTCHA verification with a real authorized account before deployment. The dedicated database account still requires a host-level check. Single-instance storage limits scaling. Uploads need persistent storage. Offline notifications and admin self-service recovery remain unavailable. These require infrastructure and identity policy beyond the local rehearsal. The public deployment, independent clone, accessibility sign-off and UAT remain unverified. No real counterpart findings have been supplied.
+The localhost CAPTCHA key requires localhost. The demo redirects login and signup from the loopback IP. Complete Google sign-in and CAPTCHA verification with a real authorized account before the presentation. The dedicated database account still requires a host-level check. Single-instance storage limits scaling. Uploads need persistent storage. Offline notifications and admin self-service recovery remain unavailable. These require infrastructure and identity policy beyond the local rehearsal. The authenticated live workflows, independent clone, accessibility sign-off and UAT remain unverified. No real counterpart findings have been supplied.
 
 ## AI-use disclosure
 

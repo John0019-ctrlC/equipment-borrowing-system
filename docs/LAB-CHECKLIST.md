@@ -1,3 +1,5 @@
+[Current submission index](SUBMISSION.md) • For dates and evidence, use the linked run records.
+
 # BorrowBuddy | Labs 1.1–1.4
 
 Gamitin ang bawat row para hanapin ang ebidensiya sa ZIP. Ang Local ay resulta sa laptop. Ang Draft at Partial ay kailangan pang repasuhin o kumpletuhin. Ang Missing ay walang kumpirmadong ebidensiya. Walang ipinapalagay na naipasa na sa GitHub o Classroom.
@@ -23,7 +25,7 @@ app.js exports the app; server.js starts it | Local | [app.js](../app.js) — Se
 Separate test database; .env.test ignored, .env.test.example committed | Local | [.env.test.example](../.env.test.example) — Use an isolated test database.
 At least 10 unit tests, including the four-value boundary set | Local | [test-run.txt](testing/test-run.txt) — Review boundary assertions.
 At least 6 route tests covering all six required cases | Local | [test-run.txt](testing/test-run.txt) — Check the six required route scenarios against the suite.
-docs/testing/test-run.txt — verbose output, zero failures, run twice | Local | [test-run.txt](testing/test-run.txt) — Two fresh local runs for TC-01–28 and TC-30–36. TC-29 has separate browser evidence. [History scan](deployment/history-review.txt) and [two local starts](deployment/release-check.txt). Repeat after integration.
+docs/testing/test-run.txt — verbose output, zero failures, run twice | Local | [test-run.txt](testing/test-run.txt) — Two fresh local runs for TC-01–28 and TC-30–36. TC-29 has separate browser evidence. [History scan](deployment/history-review.txt) and [two local starts](deployment/release-check.txt). Repeated twice on main b14a1cb.
 docs/testing/mutation-check.md — three mutations, each caught | Local | [mutation-check.md](testing/mutation-check.md) — Three disposable mutations with logs.
 docs/testing/inspection-report.md — your report on the counterpart repository | Missing | [inspection-report.md](testing/inspection-report.md) — Confirm the linked revision and complete the group inspection.
 One GitHub issue opened per finding you received | Missing | [inspection-report.md](testing/inspection-report.md) — Attach issue URLs after receiving findings.
@@ -36,8 +38,8 @@ Instructor deliverable | Status | Evidence or next step
 Portability: process.env.PORT, no hard-coded host or credentials, no absolute paths, engines declared | Partial | [audit.txt](deployment/audit.txt) — Recheck the production configuration on the target host.
 Database-backed session store; survives a restart | Local | [smoke-test.md](deployment/smoke-test.md) — Repeat the session restart check on the host.
 .env.example complete; real SESSION_SECRET stored only on the host | Partial | [.env.example](../.env.example) — Host configuration unverified. Never upload .env.
-docs/deployment/audit.txt | Local | [audit.txt](deployment/audit.txt) — [History scan](deployment/history-review.txt) and [two local starts](deployment/release-check.txt). Repeat after integration.
-A live, reachable HTTPS URL | Missing | [deployment-record.md](deployment/deployment-record.md) — Record the approved HTTPS address.
+docs/deployment/audit.txt | Local | [audit.txt](deployment/audit.txt) — [History scan](deployment/history-review.txt) and [two local starts](deployment/release-check.txt). Repeated twice on main b14a1cb.
+A live, reachable HTTPS URL | Verified | [Render login](https://equipment-borrowing-system-huoq.onrender.com/login) — [HTTP checks passed](deployment/smoke-test.md).
 docs/deployment/smoke-test.md — two curl results and five browser checks | Partial | [smoke-test.md](deployment/smoke-test.md) — Replace pending live checks with dated evidence.
 README.md with every required section | Partial | [README.md](../README.md) — Add the confirmed live link and deployment limitations.
 docs/deployment/user-guide.md — by task, invented data only | Draft | [user-guide.md](deployment/user-guide.md) — Validate instructions on the hosted build.
@@ -51,7 +53,7 @@ Instructor deliverable | Status | Evidence or next step
 docs/round2/critique-to-change.md — every Round 1 item, with issue and pull-request links and evidence | Draft | [critique-to-change.md](round2/critique-to-change.md) — No specific Round 1 feedback reported. Confirm with the instructor how to record this. Link only genuine issues and PRs.
 All Critical and P1 defects closed; npm test green on main | Partial | [role-regression.txt](testing/role-regression.txt) — Local runs only. Verify main and Critical or P1 closure.
 docs/round2/uat.md — at least two intended users, with completion, time, findings, and the defects produced | Missing | [uat.md](round2/uat.md) — Observe two intended users and record actual outcomes.
-Deployed URL working and rehearsed on the venue network | Missing | [deployment-record.md](deployment/deployment-record.md) — Rehearse on the venue network.
+Deployed URL working and rehearsed on the venue network | Partial | [deployment-record.md](deployment/deployment-record.md) — Rehearse on the venue network.
 README Known issues updated | Draft | [README.md](../README.md) — Update after UAT.
 docs/round2/critique-draft.md — the Round 2 critique of the counterpart group's system | Draft | [critique-draft.md](round2/critique-draft.md) — Use [Group 5 comparison](round2/comparison.md) and verify live observations.
 Peer evaluation submitted individually and privately | Private | [SUBMISSION.md](SUBMISSION.md) — Each member submits privately to the instructor. Keep ratings out of Git.

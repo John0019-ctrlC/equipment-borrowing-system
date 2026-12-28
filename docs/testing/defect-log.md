@@ -1,6 +1,6 @@
 # DEF register
 
-Local source inspection before changes, 27 December 2026. Windows, Node 24 and MariaDB. Found by Codex. Owner, branch, PR, reviewer and human retest missing for each entry. No Git history supplied. Priority order follows the table. These are project observations, separate from hypothetical H cases.
+Local source inspection before changes, 27 December 2026. Windows, Node 24 and MariaDB. Found by Codex. [Integration PR #9](https://github.com/John0019-ctrlC/equipment-borrowing-system/pull/9) brought the project changes into main. Individual owners, reviewers and independent retests remain unconfirmed. Priority order follows the table. These are project observations, separate from hypothetical H cases.
 
 ID | Severity | Priority | Steps and earlier result | Expected | Local fix and automated retest
 ---|---|---|---|---|---

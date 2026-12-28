@@ -10,7 +10,10 @@ Check SQL parameters, escaping, validation, ownership and roles, safe errors, se
 
 Finding | File and line | Checklist item | Severity | Observation | Evidence | Issue
 ---|---|---|---|---|---|---
-Pending | — | — | — | — | — | —
+SRC-01 | routes/requests.js 191–193 | Traceability | Minor | The confirmation names the item and quantity. Two requests for the same item may be difficult to distinguish. Include the request number or a direct link. | [Source comparison](../round2/lab-1.4.md#group-5-source-review) | Internal observation
+SRC-02 | views/dashboard.ejs 194–197 | Usability | Minor | The due-date label is visually hidden. A visible label would distinguish it from the pickup date. | [Date input](../round2/lab-1.4.md#group-5-source-review) | Internal observation
+
+These two observations are from AI-assisted source review. Severity is provisional. The formal inspection and counterpart response are outstanding.
 
 Exchange reports, then log one inspection-labelled GitHub issue per received finding. No exchange or issue creation claimed.
 

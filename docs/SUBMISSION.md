@@ -1,20 +1,38 @@
-# CCIT 106 • Gabay sa pagpasa
+# BorrowBuddy · Equipment Borrowing System
+**BSIT 3A · Group 6**
 
-[Checklist ng bawat deliverable](LAB-CHECKLIST.md) · [Manual testing](testing/manual-guide.md) · [Review](testing/review.md)
+Johnlery Abarro · Ian Nash Antioquia · Rosie Coronel · Roselle Ramboyong
 
-[BorrowBuddy GitHub](https://github.com/John0019-ctrlC/equipment-borrowing-system). Magkaiba ang GitHub version at local build. I-review muna ang integration bago ipasa.
+[Live application](https://equipment-borrowing-system-huoq.onrender.com/login) · [Repository](https://github.com/John0019-ctrlC/equipment-borrowing-system) · [Evidence checklist](LAB-CHECKLIST.md)
 
-Iisang group repository ang gamitin. Sa bawat assignment na binuksan ng instructor, bawat member ang mag-attach ng repository link at mag-click ng Turn in. Kung pinagsama sa isang assignment ang Lab 1.1 at 1.2, isang Turn in doon bawat member. Huwag mag-upload ng passwords, database dumps o private peer ratings.
+## Lab 1.1 · Manual testing and defect triage
 
-Lab | Nasa project | Sa Classroom | Kulang pa
----|---|---|---
-1.1 | [Cases](testing/test-cases.md), [DEF](testing/defect-log.md), [triage](testing/triage.md), evidence | Repo link | Priority confirmation, AI log, manual field runs, peer checks, group triage, PRs
-1.2 | [Two runs](testing/test-run.txt), [mutations](testing/mutation-check.md), [inspection](testing/inspection-report.md) | Repo link after merge to main | Counterpart review, GitHub issues, review and merge, Week 13 materials
-1.3 | [Guide](deployment/user-guide.md), [local smoke test](deployment/smoke-test.md), [architecture](architecture.md), [schema](schema.md), deployment records | Repo link and HTTPS URL in private comment | Approved host, managed DB, live evidence, signed clean-clone record
-1.4 | [Changes](round2/critique-to-change.md), [UAT](round2/uat.md), [critique](round2/critique-draft.md), [comparison](round2/comparison.md), [review](round2/sprint-review.md) | Repo link. Private peer evaluation directly to instructor. | Real participants, live counterpart verification, sprint review and rehearsal
+The purpose field accepts 5 through 255 characters after trimming. The boundary tests distinguish 4 from 5 and 255 from 256. An invalid request must preserve input for correction. The ownership test uses a second student to verify that another student's request stays private. Missing form tokens must stop submission. These checks protect request accuracy and student records.
 
-## Recap study drafts
+- [Requirements](testing/requirements.md) · [Case matrix](testing/test-cases.md) · [36 case evidence links](testing/lab-1.1.md)
+- [AI assistance mapping](testing/ai-assisted-development-log.md) · [Defects](testing/defect-log.md) · [16-hour triage](testing/triage.md) · [Interactive checks](testing/interactive-retest.md)
+- **Evidence pending** — [team retest sheet](testing/manual-retest.csv), independent repetition, confirmed priorities and original AI log. The retrospective log covers documented changes only.
 
-[1.1](recap/lab-1.1.md) · [1.2](recap/lab-1.2.md) · [1.3](recap/lab-1.3.md) · [1.4](recap/lab-1.4.md)
+## Lab 1.2 · Automated testing and inspection
 
-Sagutin sa sariling salita. Walang nakasulat na kailangang magpasa ng hiwalay na Word document bawat tanong. Ang ZIP ay working copy para sa grupo. Hindi pa ito naipush o naipasa.
+On 28 December 2026, two runs of npm test on main b14a1cb each passed 43 Vitest tests and 10 Node test results. Each run used a disposable schema. The intentional write failure verifies that a failed approval rolls back stock and loan changes together. All three earlier mutations were caught.
+
+- [Verbose runs](testing/test-run.txt) · [Mutation checks](testing/mutation-check.md) · [Route and boundary coverage](testing/lab-1.2.md) · [Inspection report](testing/inspection-report.md)
+- Group 5 supports request tracking. Showing the ID immediately after submission would help distinguish duplicate requests. A visible due-date label would clarify which date the borrower must enter.
+- **Evidence pending** — team walkthrough, timed inspection and exchanged report. No received findings are documented. Open one issue per actual finding received. Verify the separate Week 13 and Laboratory 14 prerequisites with the instructor.
+
+## Lab 1.3 · Deployment and turnover
+
+[Render](https://equipment-borrowing-system-huoq.onrender.com/) returned healthy JSON and redirected a signed-out visitor from personal loans to login. Login and signup forms also loaded. These checks verify public access. An authenticated transaction requires a separate browser run.
+
+- [Deployment record](deployment/deployment-record.md) · [HTTP and browser results](deployment/smoke-test.md) · [Audit](deployment/audit.txt) · [User guide](deployment/user-guide.md)
+- [Setup](../README.md) · [Architecture](architecture.md) · [Schema](schema.md) · [Turnover](deployment/turnover.md)
+- **Evidence pending** — five live browser steps, release and rollback details, and another group's [signed clean-clone record](deployment/clean-clone.md).
+
+## Lab 1.4 · Round 2 evaluation
+
+BorrowBuddy separates stock reservation from physical receipt. This allows staff to distinguish an approved request awaiting pickup from an item already in use. Group 5 describes checkout at approval. That design may suit immediate pickup. Compare the same delayed-pickup scenario during the live review before deciding which process better matches the counter.
+
+- [Change history](round2/critique-to-change.md) · [Critique](round2/critique-draft.md) · [Comparison](round2/comparison.md) · [Source evidence](round2/lab-1.4.md)
+- [Acceptance tasks](round2/uat.md) · [Observation sheet](round2/uat-observations.csv) · [Sprint review](round2/sprint-review.md) · [Presentation](../ROUND-2.md)
+- **Evidence pending** — no confirmed Round 1 comments or participant observations. Run tasks with at least two intended users outside the team, record actual timings and findings, and rehearse on the venue network. Each member sends a private peer evaluation directly to the instructor.
