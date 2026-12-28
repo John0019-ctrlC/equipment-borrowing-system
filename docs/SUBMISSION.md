@@ -27,7 +27,8 @@ On 28 December 2026, two runs of npm test on main b14a1cb each passed 43 Vitest 
 
 - [Deployment record](deployment/deployment-record.md) · [HTTP and browser results](deployment/smoke-test.md) · [Audit](deployment/audit.txt) · [User guide](deployment/user-guide.md)
 - [Setup](../README.md) · [Architecture](architecture.md) · [Schema](schema.md) · [Turnover](deployment/turnover.md)
-- **Evidence pending** — live registration, member request and matching admin decision, release and rollback details, and another group's [signed clean-clone record](deployment/clean-clone.md).
+- **Additional live evidence** — [BR-0004 return lifecycle](deployment/smoke-test.md): team member confirmed return closure and stock reconciliation (8/10 to 9/10). This is not UAT.
+- **Evidence pending** — original live registration, member request and matching approval evidence, release and rollback details, and another group's [signed clean-clone record](deployment/clean-clone.md).
 
 ## Lab 1.4 · Round 2 evaluation
 
