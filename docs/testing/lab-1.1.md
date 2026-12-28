@@ -2,6 +2,8 @@
 
 The [test matrix](test-cases.md) records earlier automated checks. The table below indexes local artifacts for each case. A linked file does not establish that a classmate performed a manual run.
 
+[Interactive retest observations](interactive-retest.md) • keyboard login, operations and inventory.
+
 ## Coverage by category
 
 - Boundary — 14 cases
