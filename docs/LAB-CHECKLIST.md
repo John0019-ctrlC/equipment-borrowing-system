@@ -27,7 +27,7 @@ At least 10 unit tests, including the four-value boundary set | Local | [test-ru
 At least 6 route tests covering all six required cases | Local | [test-run.txt](testing/test-run.txt) — Check the six required route scenarios against the suite.
 docs/testing/test-run.txt — verbose output, zero failures, run twice | Local | [test-run.txt](testing/test-run.txt) — Two fresh local runs for TC-01–28 and TC-30–36. TC-29 has separate browser evidence. [History scan](deployment/history-review.txt) and [two local starts](deployment/release-check.txt). Repeated twice on main b14a1cb.
 docs/testing/mutation-check.md — three mutations, each caught | Local | [mutation-check.md](testing/mutation-check.md) — Three disposable mutations with logs.
-docs/testing/inspection-report.md — your report on the counterpart repository | Missing | [inspection-report.md](testing/inspection-report.md) — Confirm the linked revision and complete the group inspection.
+docs/testing/inspection-report.md — your report on the counterpart repository | Partial | [inspection-report.md](testing/inspection-report.md) — Two preliminary source findings; formal inspection and exchange pending.
 One GitHub issue opened per finding you received | Missing | [inspection-report.md](testing/inspection-report.md) — Attach issue URLs after receiving findings.
 Week 13 and Laboratory 14 deliverables in the repository (graded together in Laboratory Task 5) | Partial | [review.md](testing/review.md) — Collect Week 13 evidence and verify the merged branch.
 
@@ -52,7 +52,7 @@ Instructor deliverable | Status | Evidence or next step
 ---|---|---
 docs/round2/critique-to-change.md — every Round 1 item, with issue and pull-request links and evidence | Draft | [critique-to-change.md](round2/critique-to-change.md) — No specific Round 1 feedback reported. Confirm with the instructor how to record this. Link only genuine issues and PRs.
 All Critical and P1 defects closed; npm test green on main | Partial | [role-regression.txt](testing/role-regression.txt) — Local runs only. Verify main and Critical or P1 closure.
-docs/round2/uat.md — at least two intended users, with completion, time, findings, and the defects produced | Missing | [uat.md](round2/uat.md) — Observe two intended users and record actual outcomes.
+docs/round2/uat.md — at least two intended users, with completion, time, findings, and the defects produced | Partial | [uat.md](round2/uat.md) — Two reported completed sessions; eligibility and task-level observations pending.
 Deployed URL working and rehearsed on the venue network | Partial | [deployment-record.md](deployment/deployment-record.md) — Rehearse on the venue network.
 README Known issues updated | Draft | [README.md](../README.md) — Update after UAT.
 docs/round2/critique-draft.md — the Round 2 critique of the counterpart group's system | Draft | [critique-draft.md](round2/critique-draft.md) — Use [Group 5 comparison](round2/comparison.md) and verify live observations.
