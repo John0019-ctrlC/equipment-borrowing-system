@@ -1,5 +1,7 @@
 # BorrowBuddy and Group 5 | Lab 1.4 comparison
 
+**Source update** • [Group 5 code review](lab-1.4.md#group-5-source-review) confirms that tracking exists through the dashboard and request details. The video notes below refer to the recorded build.
+
 [Video evidence and findings](critique-draft.md) · [BorrowBuddy test results](../testing/test-run.txt) · [Local browser evidence](../deployment/smoke-test.md)
 
 | Task | Group 5 recording | BorrowBuddy ZIP build | Practical trade-off |
