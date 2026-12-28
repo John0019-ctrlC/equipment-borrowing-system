@@ -18,6 +18,6 @@ Zero units | 422 | Inventory unchanged
 
 1. Run npm test in a disposable checkout with a test-only database account. The suite refreshes local evidence files.
 2. During the 15-minute walkthrough, trace the handler in routes/borrowing.js, validation and storage. Compare the resulting record with the expectations above.
-3. Obtain the assigned Group 5 repository and commit before the 35-minute inspection. Record roles, observations and findings in the inspection report. Open issues for actual findings received.
+3. Confirm the [Group 5 revision](inspection-report.md) with their author before the 35-minute inspection. Record roles, observations and findings in the inspection report. Open issues for actual findings received.
 
 No counterpart inspection, human test or merged-main rerun of these five new checks is claimed here.

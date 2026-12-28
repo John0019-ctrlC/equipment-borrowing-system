@@ -17,7 +17,7 @@ May [36 test cases](testing/test-cases.md), [defect log](testing/defect-log.md),
 Dalawang [npm test runs](testing/test-run.txt) ang pumasa. May [tatlong mutation checks](testing/mutation-check.md) at [role checks](testing/role-current.txt). Hiwalay ang TC-29 browser check.
 
 - [ ] I-run ulit ang npm test sa merged main gamit ang hiwalay na test DB. I-check ang Week 13 at Lab 1.1 deliverables. I-attach ang tunay na output at review links.
-- [ ] Gawin ang 15-minute walkthrough ng sariling code. Kunin ang repo at commit ng assigned counterpart. Magdaos ng 35-minute inspection kasama ang author nila. Punan ang [report](testing/inspection-report.md) at magpalitan ng findings.
+- [ ] Gawin ang 15-minute walkthrough ng sariling code. I-confirm sa Group 5 ang commit sa inspection report. Magdaos ng 35-minute inspection kasama ang author nila. Punan ang [report](testing/inspection-report.md) at magpalitan ng findings.
 - [ ] Para sa bawat finding na natanggap, gumawa ng issue, gamitin ang finding ID sa title at label na inspection. Itala ang aktuwal na links. Walang kailangang imbentuhing finding.
 
 ## Lab 1.3 — Deployment at turnover
