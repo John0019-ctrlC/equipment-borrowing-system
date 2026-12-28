@@ -32,4 +32,4 @@ python scripts/uat-summary.py "path/to/private-observations.csv"
 
 The calculator counts unaided successes over attempted tasks, includes timeouts in median elapsed time, and counts distinct linked DEF IDs. A blank sheet produces no rate. Resolve missing fields and duplicate attempts before copying the summary to uat.md. Review quotes and link all actual findings manually.
 
-Finish the [sprint review](sprint-review.md) and [recording checklist](../../ROUND-2.md). Submit individual peer evaluations privately to the instructor.
+Finish the [sprint review](sprint-review.md) and [recording checklist](ROUND-2.md). Submit individual peer evaluations privately to the instructor.

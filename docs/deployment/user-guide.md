@@ -64,7 +64,7 @@ Reconcile damaged or missing stock.
 
 Only usable units return to circulation.
 
-![Inspect returns](../../operations-1440.png)
+![Inspect returns](../evidence/operations-1440.png)
 
 ## Submit a plan
 
