@@ -28,3 +28,7 @@ Author from counterpart ____ · Reader ____ · Inspector ____ · Recorder ____ �
 Critical ____ · Major ____ · Minor ____ · Report exchanged on ____ · Received findings and issue links ____
 
 Keep a separate row per observation with a precise file and line number. The Campus Lost and Found repository is a formatting reference. It has not been identified as the assigned counterpart.
+
+## Submission status
+
+The two existing AI-assisted source findings above are retained as preliminary inspection evidence. Recommended changes: include a request reference or tracking link in the confirmation and make the due-date label visible. Formal team inspection, report exchange and received findings remain unconfirmed; no counterpart issue or attendance is claimed.
